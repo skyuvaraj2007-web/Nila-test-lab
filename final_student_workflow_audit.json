@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-11-19T10:25:51.567Z",
+  "allPassed": true,
+  "stepsReport": [
+    {
+      "step": 1,
+      "name": "Open website without logging in",
+      "passed": true,
+      "detail": "Title: \"Nila TestLab — Deterministic Educational Workbench\", No auth wall detected."
+    },
+    {
+      "step": 2,
+      "name": "Enter programming question",
+      "passed": true,
+      "detail": "Statement loaded in dashboard input textarea."
+    },
+    {
+      "step": 3,
+      "name": "Analyze the question",
+      "passed": true,
+      "detail": "Analysis rendered with complexity metrics."
+    },
+    {
+      "step": 4,
+      "name": "Generate 5, 10, 15, and 20 test cases",
+      "passed": true,
+      "detail": "Counts generated: 5 -> 5 rows, 10 -> 10 rows, 15 -> 15 rows, 20 -> 20 rows"
+    },
+    {
+      "step": 5,
+      "name": "Inspect inputs and expected outputs",
+      "passed": true,
+      "detail": "All 20 -> 20 rows cases correctly marked UNVERIFIED with advisory banner."
+    },
+    {
+      "step": 6,
+      "name": "Add reference solution & approve outputs",
+      "passed": true,
+      "detail": "Modal executed cleanly (20 / 20 Executed Cleanly), outputs approved and marked VERIFIED."
+    },
+    {
+      "step": 7,
+      "name": "Open code playground",
+      "passed": true,
+      "detail": "Playground loaded with code editor, STDIN panel, and terminal."
+    },
+    {
+      "step": 8,
+      "name": "Select each of the 7 supported languages",
+      "passed": true,
+      "detail": "Tested: python, javascript, typescript, sql, c, cpp, java. All templates & WASM active."
+    },
+    {
+      "step": 9,
+      "name": "Write and execute a correct solution",
+      "passed": true,
+      "detail": "Terminal output: \"30\" with status SUCCESS."
+    },
+    {
+      "step": 10,
+      "name": "Test incorrect code in Playground",
+      "passed": true,
+      "detail": "Terminal output: \"999\" successfully captured."
+    },
+    {
+      "step": 11,
+      "name": "Run complete test suite",
+      "passed": true,
+      "detail": "Test suite executed via browser Pyodide WASM."
+    },
+    {
+      "step": 12,
+      "name": "Inspect evaluation results",
+      "passed": true,
+      "detail": "Total: 20, Passed: 20/20 (100% Score)."
+    },
+    {
+      "step": 13,
+      "name": "Navigate between pages & return",
+      "passed": true,
+      "detail": "Evaluation results & score preserved across view navigation."
+    },
+    {
+      "step": 14,
+      "name": "Refresh browser and verify persistence",
+      "passed": true,
+      "detail": "Session restored from sessionStorage: statement intact, 20 test rows preserved."
+    },
+    {
+      "step": 15,
+      "name": "Test Desktop, Tablet, and Mobile widths",
+      "passed": true,
+      "detail": "Desktop (1366px), Tablet (768px), and Mobile (375px) screenshots verified."
+    }
+  ],
+  "consoleErrors": [],
+  "networkErrors": [],
+  "screenshots": [
+    "01_dashboard_open.png",
+    "02_question_analysis.png",
+    "03_test_cases_unverified.png",
+    "04_reference_solution_modal.png",
+    "05_test_cases_verified.png",
+    "06_playground_7_languages.png",
+    "07_playground_correct_execution.png",
+    "08_playground_incorrect_execution.png",
+    "09_test_execution_results.png",
+    "10_after_refresh_preserved.png",
+    "11_responsive_desktop.png",
+    "12_responsive_tablet.png",
+    "13_responsive_mobile.png"
+  ]
+}

@@ -1,0 +1,1201 @@
+{
+  "problems": [
+    {
+      "num": 1,
+      "id": "matrix_transpose_js",
+      "title": "Matrix Transpose",
+      "language": "javascript",
+      "statement": "Given an R by C 2D matrix of integers, compute and print its transpose matrix.\n\nInput Format:\nFirst line contains two integers R and C.\nNext R lines contain C space-separated integers.\n\nOutput Format:\nC lines containing R space-separated integers representing the transpose matrix.\n\nConstraints:\n1 <= R, C <= 50\n\nInput:\n2 3\n1 2 3\n4 5 6\nOutput:\n1 4\n2 5\n3 6",
+      "inputFormat": "First line contains R and C. Next R lines contain C space-separated integers.",
+      "outputFormat": "C lines containing R space-separated integers representing the transpose matrix.",
+      "constraints": "1 <= R, C <= 50",
+      "analysis": {
+        "identified_pattern": "2D Linear Algebra / Dimension Inversion",
+        "problem_key": "matrix_transpose",
+        "input_signature": "solve(R: int, C: int, matrix: List[List[int]])",
+        "time_complexity": "O(R * C)"
+      },
+      "generatedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2 3\n1 2 3\n4 5 6",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=2, C=3."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3 2\n10 20\n30 40\n50 60",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=3, C=2."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 4\n5 10 15 20",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=1, C=4."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "4 1\n7\n14\n21\n28",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=4, C=1."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=3, C=4."
+        }
+      ],
+      "referenceExecution": {
+        "ok": true,
+        "language": "JavaScript",
+        "overall_status": "SUCCESS",
+        "compilation_error": null,
+        "duration_ms": 81,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2 3\n1 2 3\n4 5 6",
+            "proposed_output": "1 4\n2 5\n3 6",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid rectangular matrix with dimensions R=2, C=3.",
+            "error_message": null,
+            "duration_ms": 23
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3 2\n10 20\n30 40\n50 60",
+            "proposed_output": "10 30 50\n20 40 60",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid rectangular matrix with dimensions R=3, C=2.",
+            "error_message": null,
+            "duration_ms": 34
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 4\n5 10 15 20",
+            "proposed_output": "5\n10\n15\n20",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid rectangular matrix with dimensions R=1, C=4.",
+            "error_message": null,
+            "duration_ms": 9
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "4 1\n7\n14\n21\n28",
+            "proposed_output": "7 14 21 28",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid rectangular matrix with dimensions R=4, C=1.",
+            "error_message": null,
+            "duration_ms": 9
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+            "proposed_output": "1 5 9\n2 6 10\n3 7 11\n4 8 12",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid rectangular matrix with dimensions R=3, C=4.",
+            "error_message": null,
+            "duration_ms": 6
+          }
+        ]
+      },
+      "verifiedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2 3\n1 2 3\n4 5 6",
+          "expected_output": "1 4\n2 5\n3 6",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3 2\n10 20\n30 40\n50 60",
+          "expected_output": "10 30 50\n20 40 60",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 4\n5 10 15 20",
+          "expected_output": "5\n10\n15\n20",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "4 1\n7\n14\n21\n28",
+          "expected_output": "7 14 21 28",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+          "expected_output": "1 5 9\n2 6 10\n3 7 11\n4 8 12",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        }
+      ],
+      "correctStudentEval": {
+        "language": "JavaScript",
+        "overall_status": "PASSED",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "duration_ms": 38,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2 3\n1 2 3\n4 5 6",
+            "expected_output": "1 4\n2 5\n3 6",
+            "actual_output": "1 4\n2 5\n3 6",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 16
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3 2\n10 20\n30 40\n50 60",
+            "expected_output": "10 30 50\n20 40 60",
+            "actual_output": "10 30 50\n20 40 60",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 6
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 4\n5 10 15 20",
+            "expected_output": "5\n10\n15\n20",
+            "actual_output": "5\n10\n15\n20",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 6
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "4 1\n7\n14\n21\n28",
+            "expected_output": "7 14 21 28",
+            "actual_output": "7 14 21 28",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+            "expected_output": "1 5 9\n2 6 10\n3 7 11\n4 8 12",
+            "actual_output": "1 5 9\n2 6 10\n3 7 11\n4 8 12",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 6
+          }
+        ]
+      },
+      "incorrectStudentEval": {
+        "language": "JavaScript",
+        "overall_status": "WRONG_ANSWER",
+        "total": 5,
+        "passed": 2,
+        "failed": 3,
+        "duration_ms": 46,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2 3\n1 2 3\n4 5 6",
+            "expected_output": "1 4\n2 5\n3 6",
+            "actual_output": "1 2 3\n4 5 6",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 1 4\n2 5\n3 6, Got: 1 2 3\n4 5 6",
+            "duration_ms": 24
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3 2\n10 20\n30 40\n50 60",
+            "expected_output": "10 30 50\n20 40 60",
+            "actual_output": "10 20\n30 40\n50 60",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 10 30 50\n20 40 60, Got: 10 20\n30 40\n50 60",
+            "duration_ms": 6
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 4\n5 10 15 20",
+            "expected_output": "5\n10\n15\n20",
+            "actual_output": "5 10 15 20",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "4 1\n7\n14\n21\n28",
+            "expected_output": "7 14 21 28",
+            "actual_output": "7\n14\n21\n28",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+            "expected_output": "1 5 9\n2 6 10\n3 7 11\n4 8 12",
+            "actual_output": "1 2 3 4\n5 6 7 8\n9 10 11 12",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 1 5 9\n2 6 10\n3 7 11\n4 8 12, Got: 1 2 3 4\n5 6 7 8\n9 10 11 12",
+            "duration_ms": 5
+          }
+        ]
+      },
+      "status": "PASSED"
+    },
+    {
+      "num": 2,
+      "id": "graph_cycle_cpp",
+      "title": "Graph Cycle Detection",
+      "language": "cpp",
+      "statement": "Given an undirected graph with V vertices and E edges, determine if the graph contains any cycle. Output 'YES' if a cycle exists, 'NO' otherwise.\n\nInput Format:\nFirst line contains two integers V (vertices) and E (edges).\nNext E lines contain two integers u and v denoting an edge between vertex u and vertex v.\n\nOutput Format:\nYES or NO.\n\nConstraints:\n1 <= V <= 1000, 0 <= E <= 2000\n\nInput:\n4 4\n1 2\n2 3\n3 4\n4 1\nOutput:\nYES",
+      "inputFormat": "First line contains V and E. Next E lines contain u and v.",
+      "outputFormat": "YES or NO.",
+      "constraints": "1 <= V <= 1000, 0 <= E <= 2000",
+      "analysis": {
+        "identified_pattern": "Dynamic Algorithmic Transformation",
+        "problem_key": "generalized_algorithm",
+        "input_signature": "solve(N: int, arr: List[int])",
+        "time_complexity": "O(N)"
+      },
+      "generatedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid graph edge list with V=4, E=4."
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "3 2\n1 2\n2 3",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid graph edge list with V=3, E=2."
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "6 4\n1 2\n3 4\n4 5\n5 3",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid graph edge list with V=6, E=4."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "2 1\n1 2",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid graph edge list with V=2, E=1."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "5 3\n1 2\n3 4\n4 5",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid graph edge list with V=5, E=3."
+        }
+      ],
+      "referenceExecution": {
+        "ok": true,
+        "language": "C++",
+        "overall_status": "SUCCESS",
+        "compilation_error": null,
+        "duration_ms": 3307,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+            "proposed_output": "YES",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid graph edge list with V=4, E=4.",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_002_BAS",
+            "category": "Basic",
+            "input": "3 2\n1 2\n2 3",
+            "proposed_output": "NO",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid graph edge list with V=3, E=2.",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_003_NOR",
+            "category": "Normal",
+            "input": "6 4\n1 2\n3 4\n4 5\n5 3",
+            "proposed_output": "YES",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid graph edge list with V=6, E=4.",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "2 1\n1 2",
+            "proposed_output": "NO",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid graph edge list with V=2, E=1.",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "5 3\n1 2\n3 4\n4 5",
+            "proposed_output": "NO",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid graph edge list with V=5, E=3.",
+            "error_message": null,
+            "duration_ms": 0
+          }
+        ]
+      },
+      "verifiedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+          "expected_output": "YES",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "3 2\n1 2\n2 3",
+          "expected_output": "NO",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "6 4\n1 2\n3 4\n4 5\n5 3",
+          "expected_output": "YES",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "2 1\n1 2",
+          "expected_output": "NO",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "5 3\n1 2\n3 4\n4 5",
+          "expected_output": "NO",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        }
+      ],
+      "correctStudentEval": {
+        "type": "test_suite_result",
+        "id": "clang-1795231222513-0.3279231993645517",
+        "language": "C++",
+        "overall_status": "PASSED",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "duration_ms": 5,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+            "expected_output": "YES",
+            "actual_output": "YES",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 4
+          },
+          {
+            "id": "TC_002_BAS",
+            "category": "Basic",
+            "input": "3 2\n1 2\n2 3",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_003_NOR",
+            "category": "Normal",
+            "input": "6 4\n1 2\n3 4\n4 5\n5 3",
+            "expected_output": "YES",
+            "actual_output": "YES",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "2 1\n1 2",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "5 3\n1 2\n3 4\n4 5",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          }
+        ]
+      },
+      "incorrectStudentEval": {
+        "type": "test_suite_result",
+        "id": "clang-1795231226944-0.6997860447139607",
+        "language": "C++",
+        "overall_status": "WRONG_ANSWER",
+        "total": 5,
+        "passed": 3,
+        "failed": 2,
+        "duration_ms": 3,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "4 4\n1 2\n2 3\n3 4\n4 1",
+            "expected_output": "YES",
+            "actual_output": "NO",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: YES, Got: NO",
+            "duration_ms": 2
+          },
+          {
+            "id": "TC_002_BAS",
+            "category": "Basic",
+            "input": "3 2\n1 2\n2 3",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_003_NOR",
+            "category": "Normal",
+            "input": "6 4\n1 2\n3 4\n4 5\n5 3",
+            "expected_output": "YES",
+            "actual_output": "NO",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: YES, Got: NO",
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_004_BOU",
+            "category": "Boundary",
+            "input": "2 1\n1 2",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_005_EDG",
+            "category": "Edge",
+            "input": "5 3\n1 2\n3 4\n4 5",
+            "expected_output": "NO",
+            "actual_output": "NO",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 0
+          }
+        ]
+      },
+      "status": "PASSED"
+    },
+    {
+      "num": 3,
+      "id": "knapsack_java",
+      "title": "0/1 Knapsack Problem",
+      "language": "java",
+      "statement": "Given N items, each with a weight and a value, determine the maximum value that can be put in a knapsack of capacity W.\n\nInput Format:\nFirst line contains two integers N (number of items) and W (knapsack capacity).\nSecond line contains N integers representing the values of items.\nThird line contains N integers representing the weights of items.\n\nOutput Format:\nSingle integer representing the maximum value.\n\nConstraints:\n1 <= N <= 100, 1 <= W <= 1000\n\nInput:\n3 4\n1 2 3\n4 5 1\nOutput:\n3",
+      "inputFormat": "First line: N and W. Second line: N values. Third line: N weights.",
+      "outputFormat": "Single integer representing maximum value.",
+      "constraints": "1 <= N <= 100, 1 <= W <= 1000",
+      "analysis": {
+        "identified_pattern": "Dynamic Algorithmic Transformation",
+        "problem_key": "generalized_algorithm",
+        "input_signature": "solve(N: int, arr: List[int])",
+        "time_complexity": "O(N)"
+      },
+      "generatedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "3 4\n1 2 3\n4 5 1",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "4 40\n30 20 50 40\n15 10 25 20",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=4."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 10\n20\n10",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=1."
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "3 5\n10 20 30\n10 15 20",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special",
+          "input": "3 50\n60 100 120\n10 20 30",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        }
+      ],
+      "referenceExecution": {
+        "ok": true,
+        "language": "Java",
+        "overall_status": "SUCCESS",
+        "compilation_error": null,
+        "duration_ms": 6586,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "3 4\n1 2 3\n4 5 1",
+            "proposed_output": "3",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multi-array structure with N=3.",
+            "error_message": null,
+            "duration_ms": 0
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "4 40\n30 20 50 40\n15 10 25 20",
+            "proposed_output": "80",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multi-array structure with N=4.",
+            "error_message": null,
+            "duration_ms": 1255
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 10\n20\n10",
+            "proposed_output": "20",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multi-array structure with N=1.",
+            "error_message": null,
+            "duration_ms": 1134
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "3 5\n10 20 30\n10 15 20",
+            "proposed_output": "0",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multi-array structure with N=3.",
+            "error_message": null,
+            "duration_ms": 1113
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special",
+            "input": "3 50\n60 100 120\n10 20 30",
+            "proposed_output": "220",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multi-array structure with N=3.",
+            "error_message": null,
+            "duration_ms": 1140
+          }
+        ]
+      },
+      "verifiedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "3 4\n1 2 3\n4 5 1",
+          "expected_output": "3",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "4 40\n30 20 50 40\n15 10 25 20",
+          "expected_output": "80",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 10\n20\n10",
+          "expected_output": "20",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "3 5\n10 20 30\n10 15 20",
+          "expected_output": "0",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special",
+          "input": "3 50\n60 100 120\n10 20 30",
+          "expected_output": "220",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        }
+      ],
+      "correctStudentEval": {
+        "language": "Java",
+        "overall_status": "PASSED",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "duration_ms": 5482,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "3 4\n1 2 3\n4 5 1",
+            "expected_output": "3",
+            "actual_output": "3",
+            "status": "PASSED",
+            "duration_ms": 0,
+            "error_message": null
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "4 40\n30 20 50 40\n15 10 25 20",
+            "expected_output": "80",
+            "actual_output": "80",
+            "status": "PASSED",
+            "duration_ms": 1118,
+            "error_message": null
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 10\n20\n10",
+            "expected_output": "20",
+            "actual_output": "20",
+            "status": "PASSED",
+            "duration_ms": 1059,
+            "error_message": null
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "3 5\n10 20 30\n10 15 20",
+            "expected_output": "0",
+            "actual_output": "0",
+            "status": "PASSED",
+            "duration_ms": 1121,
+            "error_message": null
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special",
+            "input": "3 50\n60 100 120\n10 20 30",
+            "expected_output": "220",
+            "actual_output": "220",
+            "status": "PASSED",
+            "duration_ms": 1084,
+            "error_message": null
+          }
+        ]
+      },
+      "incorrectStudentEval": {
+        "language": "Java",
+        "overall_status": "WRONG_ANSWER",
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "duration_ms": 5408,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "3 4\n1 2 3\n4 5 1",
+            "expected_output": "3",
+            "actual_output": "6",
+            "status": "WRONG_ANSWER",
+            "duration_ms": 0,
+            "error_message": "Expected: 3, Got: 6"
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "4 40\n30 20 50 40\n15 10 25 20",
+            "expected_output": "80",
+            "actual_output": "140",
+            "status": "WRONG_ANSWER",
+            "duration_ms": 1095,
+            "error_message": "Expected: 80, Got: 140"
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1 10\n20\n10",
+            "expected_output": "20",
+            "actual_output": "20",
+            "status": "PASSED",
+            "duration_ms": 1065,
+            "error_message": null
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "3 5\n10 20 30\n10 15 20",
+            "expected_output": "0",
+            "actual_output": "60",
+            "status": "WRONG_ANSWER",
+            "duration_ms": 1044,
+            "error_message": "Expected: 0, Got: 60"
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special",
+            "input": "3 50\n60 100 120\n10 20 30",
+            "expected_output": "220",
+            "actual_output": "280",
+            "status": "WRONG_ANSWER",
+            "duration_ms": 1057,
+            "error_message": "Expected: 220, Got: 280"
+          }
+        ]
+      },
+      "status": "PASSED"
+    },
+    {
+      "num": 4,
+      "id": "multiple_test_cases_js",
+      "title": "Multiple Test-Case Processing",
+      "language": "javascript",
+      "statement": "Process multiple test cases. First line contains integer T denoting number of test cases. Each subsequent test case consists of two integers A and B on a single line. For each test case, print the sum A + B on a new line.\n\nInput Format:\nFirst line contains an integer T.\nNext T lines contain two integers A and B.\n\nOutput Format:\nT lines, each containing the sum A + B for that testcase.\n\nConstraints:\n1 <= T <= 50\n\nInput:\n2\n3 5\n10 20\nOutput:\n8\n30",
+      "inputFormat": "First line: T. Next T lines: two integers A and B.",
+      "outputFormat": "T lines: sum A + B for each testcase.",
+      "constraints": "1 <= T <= 50",
+      "analysis": {
+        "identified_pattern": "Batch Processing / Multi-Query Invariant",
+        "problem_key": "multiple_test_cases",
+        "input_signature": "solve(T: int, test_cases: List[Tuple[int, int]])",
+        "time_complexity": "O(T)"
+      },
+      "generatedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2\n10 20\n30 40",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=2 test cases."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3\n1 2\n3 4\n5 6",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=3 test cases."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1\n100 200",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=1 test cases."
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=4 test cases."
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special-Condition",
+          "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+          "expected_output": "UNVERIFIED (Requires Reference Solution)",
+          "is_valid": false,
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=5 test cases."
+        }
+      ],
+      "referenceExecution": {
+        "ok": true,
+        "language": "JavaScript",
+        "overall_status": "SUCCESS",
+        "compilation_error": null,
+        "duration_ms": 41,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2\n10 20\n30 40",
+            "proposed_output": "30\n70",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multiple test case input with T=2 test cases.",
+            "error_message": null,
+            "duration_ms": 19
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3\n1 2\n3 4\n5 6",
+            "proposed_output": "3\n7\n11",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multiple test case input with T=3 test cases.",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1\n100 200",
+            "proposed_output": "300",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multiple test case input with T=1 test cases.",
+            "error_message": null,
+            "duration_ms": 6
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+            "proposed_output": "0\n0\n-10\n100",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multiple test case input with T=4 test cases.",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special-Condition",
+            "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+            "proposed_output": "15\n27\n50\n150\n3000",
+            "status": "SUCCESS",
+            "validation_status": "VALID",
+            "validation_message": "Valid multiple test case input with T=5 test cases.",
+            "error_message": null,
+            "duration_ms": 5
+          }
+        ]
+      },
+      "verifiedCases": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2\n10 20\n30 40",
+          "expected_output": "30\n70",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3\n1 2\n3 4\n5 6",
+          "expected_output": "3\n7\n11",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1\n100 200",
+          "expected_output": "300",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+          "expected_output": "0\n0\n-10\n100",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special-Condition",
+          "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+          "expected_output": "15\n27\n50\n150\n3000",
+          "is_valid": true,
+          "validation_status": "VALID",
+          "reference_verified": true
+        }
+      ],
+      "correctStudentEval": {
+        "language": "JavaScript",
+        "overall_status": "PASSED",
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "duration_ms": 34,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2\n10 20\n30 40",
+            "expected_output": "30\n70",
+            "actual_output": "30\n70",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 13
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3\n1 2\n3 4\n5 6",
+            "expected_output": "3\n7\n11",
+            "actual_output": "3\n7\n11",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 6
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1\n100 200",
+            "expected_output": "300",
+            "actual_output": "300",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+            "expected_output": "0\n0\n-10\n100",
+            "actual_output": "0\n0\n-10\n100",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special-Condition",
+            "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+            "expected_output": "15\n27\n50\n150\n3000",
+            "actual_output": "15\n27\n50\n150\n3000",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          }
+        ]
+      },
+      "incorrectStudentEval": {
+        "language": "JavaScript",
+        "overall_status": "WRONG_ANSWER",
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "duration_ms": 57,
+        "compilation_error": null,
+        "results": [
+          {
+            "id": "TC_001_BAS",
+            "category": "Basic",
+            "input": "2\n10 20\n30 40",
+            "expected_output": "30\n70",
+            "actual_output": "30",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 30\n70, Got: 30",
+            "duration_ms": 28
+          },
+          {
+            "id": "TC_002_NOR",
+            "category": "Normal",
+            "input": "3\n1 2\n3 4\n5 6",
+            "expected_output": "3\n7\n11",
+            "actual_output": "3",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 3\n7\n11, Got: 3",
+            "duration_ms": 14
+          },
+          {
+            "id": "TC_003_BOU",
+            "category": "Boundary",
+            "input": "1\n100 200",
+            "expected_output": "300",
+            "actual_output": "300",
+            "status": "PASSED",
+            "error_message": null,
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_004_EDG",
+            "category": "Edge",
+            "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+            "expected_output": "0\n0\n-10\n100",
+            "actual_output": "0",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 0\n0\n-10\n100, Got: 0",
+            "duration_ms": 5
+          },
+          {
+            "id": "TC_005_SPE",
+            "category": "Special-Condition",
+            "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+            "expected_output": "15\n27\n50\n150\n3000",
+            "actual_output": "15",
+            "status": "WRONG_ANSWER",
+            "error_message": "Expected: 15\n27\n50\n150\n3000, Got: 15",
+            "duration_ms": 5
+          }
+        ]
+      },
+      "status": "PASSED"
+    }
+  ],
+  "theme": {
+    "isDarkInitial": false,
+    "isDarkToggled": true,
+    "hasThemeSupport": true
+  }
+}

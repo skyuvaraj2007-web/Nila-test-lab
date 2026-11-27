@@ -1,0 +1,202 @@
+[
+  {
+    "num": 1,
+    "question_id": "UNSEEN_Q_001",
+    "title": "Case-Insensitive Alphanumeric Palindrome",
+    "language": "python",
+    "language_name": "Python 3",
+    "category": "String palindrome",
+    "input_contract": "Single-line string with punctuation and spaces",
+    "test_case_count": 5
+  },
+  {
+    "num": 2,
+    "question_id": "UNSEEN_Q_002",
+    "title": "Target Word Frequency Counter",
+    "language": "python",
+    "language_name": "Python 3",
+    "category": "Word frequency counting",
+    "input_contract": "Two lines: Line 1 target word, Line 2 sentence",
+    "test_case_count": 5
+  },
+  {
+    "num": 3,
+    "question_id": "UNSEEN_Q_003",
+    "title": "Highest Frequency Character",
+    "language": "python",
+    "language_name": "Python 3",
+    "category": "Character frequency",
+    "input_contract": "Single-line lowercase alphabetic string",
+    "test_case_count": 5
+  },
+  {
+    "num": 4,
+    "question_id": "UNSEEN_Q_004",
+    "title": "Left Rotate Array by K Positions",
+    "language": "javascript",
+    "language_name": "JavaScript",
+    "category": "Array rotation",
+    "input_contract": "Line 1: N K, Line 2: N space-separated integers",
+    "test_case_count": 5
+  },
+  {
+    "num": 5,
+    "question_id": "UNSEEN_Q_005",
+    "title": "Square Matrix Diagonal Sum",
+    "language": "javascript",
+    "language_name": "JavaScript",
+    "category": "Matrix diagonal sum",
+    "input_contract": "Line 1: N, Next N lines: N integers each",
+    "test_case_count": 5
+  },
+  {
+    "num": 6,
+    "question_id": "UNSEEN_Q_006",
+    "title": "Graph BFS Node Traversal Order",
+    "language": "javascript",
+    "language_name": "JavaScript",
+    "category": "Graph BFS traversal",
+    "input_contract": "Line 1: V E, Next E lines: u v (undirected edges)",
+    "test_case_count": 5
+  },
+  {
+    "num": 7,
+    "question_id": "UNSEEN_Q_007",
+    "title": "Evaluate Postfix Expression",
+    "language": "typescript",
+    "language_name": "TypeScript",
+    "category": "Stack operations",
+    "input_contract": "Single line of space-separated integers and operators (+, -, *)",
+    "test_case_count": 5
+  },
+  {
+    "num": 8,
+    "question_id": "UNSEEN_Q_008",
+    "title": "First Non-Repeating Character in Stream",
+    "language": "typescript",
+    "language_name": "TypeScript",
+    "category": "Queue operations",
+    "input_contract": "Single-line string S",
+    "test_case_count": 5
+  },
+  {
+    "num": 9,
+    "question_id": "UNSEEN_Q_009",
+    "title": "Coin Change Minimum Coins",
+    "language": "typescript",
+    "language_name": "TypeScript",
+    "category": "Dynamic programming problem",
+    "input_contract": "Line 1: N A, Line 2: N coin values",
+    "test_case_count": 5
+  },
+  {
+    "num": 10,
+    "question_id": "UNSEEN_Q_010",
+    "title": "Second Highest Value in SQL Table",
+    "language": "sql",
+    "language_name": "SQL (SQLite)",
+    "category": "Second-largest element",
+    "input_contract": "SQL table and relational query",
+    "test_case_count": 5
+  },
+  {
+    "num": 11,
+    "question_id": "UNSEEN_Q_011",
+    "title": "Department Total Salary and Headcount",
+    "language": "sql",
+    "language_name": "SQL (SQLite)",
+    "category": "SQL aggregation and grouping",
+    "input_contract": "SQL table with department and salary",
+    "test_case_count": 5
+  },
+  {
+    "num": 12,
+    "question_id": "UNSEEN_Q_012",
+    "title": "Multi-Type Bracket Validator",
+    "language": "c",
+    "language_name": "C",
+    "category": "Balanced parentheses",
+    "input_contract": "Single-line string containing bracket characters",
+    "test_case_count": 5
+  },
+  {
+    "num": 13,
+    "question_id": "UNSEEN_Q_013",
+    "title": "Find Middle Node in Array-Modeled Linked List",
+    "language": "c",
+    "language_name": "C",
+    "category": "Linked-list traversal",
+    "input_contract": "Line 1: N, Line 2: N integers",
+    "test_case_count": 5
+  },
+  {
+    "num": 14,
+    "question_id": "UNSEEN_Q_014",
+    "title": "Recursive Greatest Common Divisor",
+    "language": "c",
+    "language_name": "C",
+    "category": "Recursion-based problem",
+    "input_contract": "Single line with two integers A and B",
+    "test_case_count": 5
+  },
+  {
+    "num": 15,
+    "question_id": "UNSEEN_Q_015",
+    "title": "Lower Bound Index in Sorted Array",
+    "language": "cpp",
+    "language_name": "C++",
+    "category": "Binary search",
+    "input_contract": "Line 1: N K, Line 2: N sorted integers",
+    "test_case_count": 5
+  },
+  {
+    "num": 16,
+    "question_id": "UNSEEN_Q_016",
+    "title": "Shortest Path in Unweighted Graph via BFS",
+    "language": "cpp",
+    "language_name": "C++",
+    "category": "Unweighted graph shortest path",
+    "input_contract": "Line 1: V E, Next E lines: u v, Last line: S D",
+    "test_case_count": 5
+  },
+  {
+    "num": 17,
+    "question_id": "UNSEEN_Q_017",
+    "title": "Undirected Graph Cycle Detection",
+    "language": "cpp",
+    "language_name": "C++",
+    "category": "Graph cycle detection",
+    "input_contract": "Line 1: V E, Next E lines: u v",
+    "test_case_count": 5
+  },
+  {
+    "num": 18,
+    "question_id": "UNSEEN_Q_018",
+    "title": "Non-Square Matrix Transposition",
+    "language": "java",
+    "language_name": "Java",
+    "category": "Matrix transpose",
+    "input_contract": "Line 1: M N, Next M lines: N integers each",
+    "test_case_count": 5
+  },
+  {
+    "num": 19,
+    "question_id": "UNSEEN_Q_019",
+    "title": "Strict Binary Search Tree Inorder Sequence Validator",
+    "language": "java",
+    "language_name": "Java",
+    "category": "Binary search tree validation",
+    "input_contract": "Line 1: N, Line 2: N space-separated integers",
+    "test_case_count": 5
+  },
+  {
+    "num": 20,
+    "question_id": "UNSEEN_Q_020",
+    "title": "Multi-Case Maximum Integer in Array",
+    "language": "java",
+    "language_name": "Java",
+    "category": "Multiple test-case processing",
+    "input_contract": "Line 1: T, For each test case: Line 1 N, Line 2 N integers",
+    "test_case_count": 5
+  }
+]

@@ -1,0 +1,125 @@
+{
+  "languages": {
+    "python": [
+      {
+        "name": "Problem 1: Factorial",
+        "passed": true,
+        "details": "Captured: [120, 1, 720]"
+      },
+      {
+        "name": "Problem 2: Count Even Numbers",
+        "passed": true,
+        "details": "Captured: [2, 4, 0]"
+      },
+      {
+        "name": "Error Mode: Compilation / Syntax Error",
+        "passed": true,
+        "details": "Status: COMPILATION_ERROR"
+      },
+      {
+        "name": "Error Mode: Runtime Error",
+        "passed": true,
+        "details": "Status: RUNTIME_ERROR"
+      },
+      {
+        "name": "Error Mode: Empty Output Trapped",
+        "passed": true,
+        "details": "Status: EMPTY_OUTPUT"
+      }
+    ],
+    "javascript": [
+      {
+        "name": "Problem 1: Array Sum",
+        "passed": true,
+        "details": "Captured: [15, 75]"
+      },
+      {
+        "name": "Problem 2: Reverse String",
+        "passed": true,
+        "details": "Captured: [olleh, racecar]"
+      },
+      {
+        "name": "Error Mode: Runtime Exception",
+        "passed": true,
+        "details": "Status: RUNTIME_ERROR"
+      },
+      {
+        "name": "Error Mode: Empty Output Trapped",
+        "passed": true,
+        "details": "Status: EMPTY_OUTPUT"
+      }
+    ],
+    "c": [
+      {
+        "name": "Problem 1: Factorial",
+        "passed": true,
+        "details": "Captured: [120, 720]"
+      },
+      {
+        "name": "Problem 2: Array Sum",
+        "passed": true,
+        "details": "Captured: [60, 100]"
+      },
+      {
+        "name": "Error Mode: Compilation Error",
+        "passed": true,
+        "details": "Status: COMPILATION_ERROR"
+      },
+      {
+        "name": "Error Mode: Empty Output Trapped",
+        "passed": true,
+        "details": "Status: EMPTY_OUTPUT"
+      }
+    ],
+    "cpp": [
+      {
+        "name": "Problem 1: Reverse String",
+        "passed": true,
+        "details": "Captured: [dlrow, repoleved]"
+      },
+      {
+        "name": "Problem 2: Find Largest Element",
+        "passed": true,
+        "details": "Captured: [50, -1]"
+      },
+      {
+        "name": "Error Mode: Compilation Error",
+        "passed": true,
+        "details": "Status: COMPILATION_ERROR"
+      },
+      {
+        "name": "Error Mode: Empty Output Trapped",
+        "passed": true,
+        "details": "Status: EMPTY_OUTPUT"
+      }
+    ],
+    "java": [
+      {
+        "name": "Problem 1: Factorial",
+        "passed": true,
+        "details": "Captured: [120, 24]"
+      },
+      {
+        "name": "Problem 2: Array Sum",
+        "passed": true,
+        "details": "Captured: [100, 75]"
+      },
+      {
+        "name": "Error Mode: Compilation Error",
+        "passed": true,
+        "details": "Status: COMPILATION_ERROR"
+      },
+      {
+        "name": "Error Mode: Empty Output Trapped",
+        "passed": true,
+        "details": "Status: EMPTY_OUTPUT"
+      }
+    ]
+  },
+  "error_modes": {},
+  "summary": {
+    "total_tests": 21,
+    "passed_tests": 21,
+    "failed_tests": 0
+  }
+}

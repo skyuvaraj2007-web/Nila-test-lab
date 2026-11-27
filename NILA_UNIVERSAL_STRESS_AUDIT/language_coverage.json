@@ -1,0 +1,92 @@
+[
+  {
+    "language_id": "python",
+    "name": "Python 3",
+    "version": "3.12 (Pyodide WASM)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "String palindrome",
+      "Word frequency counting",
+      "Character frequency"
+    ]
+  },
+  {
+    "language_id": "javascript",
+    "name": "JavaScript",
+    "version": "ES2024 (Browser Native)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Array rotation",
+      "Matrix diagonal sum",
+      "Graph BFS traversal"
+    ]
+  },
+  {
+    "language_id": "typescript",
+    "name": "TypeScript",
+    "version": "5.x (Sucrase + Worker)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Stack operations",
+      "Queue operations",
+      "Dynamic programming problem"
+    ]
+  },
+  {
+    "language_id": "sql",
+    "name": "SQL (SQLite)",
+    "version": "SQLite 3.46 (WASM)",
+    "questions_assigned": 2,
+    "questions_passed": 2,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Second-largest element",
+      "SQL aggregation and grouping"
+    ]
+  },
+  {
+    "language_id": "c",
+    "name": "C",
+    "version": "Clang 22 (YoWASP WASM)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Balanced parentheses",
+      "Linked-list traversal",
+      "Recursion-based problem"
+    ]
+  },
+  {
+    "language_id": "cpp",
+    "name": "C++",
+    "version": "Clang++ 22 (YoWASP WASM)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Binary search",
+      "Unweighted graph shortest path",
+      "Graph cycle detection"
+    ]
+  },
+  {
+    "language_id": "java",
+    "name": "Java",
+    "version": "Java 25 (OpenJDK Javac WASM)",
+    "questions_assigned": 3,
+    "questions_passed": 3,
+    "questions_failed": 0,
+    "categories_tested": [
+      "Matrix transpose",
+      "Binary search tree validation",
+      "Multiple test-case processing"
+    ]
+  }
+]

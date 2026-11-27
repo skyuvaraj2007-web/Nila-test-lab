@@ -1,0 +1,130 @@
+{
+  "cinRuns": [
+    {
+      "input": "madam",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "level",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "hello",
+      "stdout": "Not Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "a",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "racecar",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    }
+  ],
+  "getlineRuns": [
+    {
+      "input": "madam",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "level",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "hello",
+      "stdout": "Not Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "a",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    },
+    {
+      "input": "racecar",
+      "stdout": "Palindrome",
+      "status": "SUCCESS",
+      "stderr": ""
+    }
+  ],
+  "suiteRes": {
+    "ok": true,
+    "language": "C++",
+    "overall_status": "SUCCESS",
+    "compilation_error": null,
+    "duration_ms": 3723,
+    "results": [
+      {
+        "id": "TC-1",
+        "category": "General",
+        "input": "madam",
+        "proposed_output": "Palindrome",
+        "status": "SUCCESS",
+        "validation_status": "VALID",
+        "validation_message": null,
+        "error_message": null,
+        "duration_ms": 3
+      },
+      {
+        "id": "TC-2",
+        "category": "General",
+        "input": "level",
+        "proposed_output": "Palindrome",
+        "status": "SUCCESS",
+        "validation_status": "VALID",
+        "validation_message": null,
+        "error_message": null,
+        "duration_ms": 0
+      },
+      {
+        "id": "TC-3",
+        "category": "General",
+        "input": "hello",
+        "proposed_output": "Not Palindrome",
+        "status": "SUCCESS",
+        "validation_status": "VALID",
+        "validation_message": null,
+        "error_message": null,
+        "duration_ms": 0
+      },
+      {
+        "id": "TC-4",
+        "category": "General",
+        "input": "a",
+        "proposed_output": "Palindrome",
+        "status": "SUCCESS",
+        "validation_status": "VALID",
+        "validation_message": null,
+        "error_message": null,
+        "duration_ms": 0
+      },
+      {
+        "id": "TC-5",
+        "category": "General",
+        "input": "racecar",
+        "proposed_output": "Palindrome",
+        "status": "SUCCESS",
+        "validation_status": "VALID",
+        "validation_message": null,
+        "error_message": null,
+        "duration_ms": 0
+      }
+    ]
+  }
+}

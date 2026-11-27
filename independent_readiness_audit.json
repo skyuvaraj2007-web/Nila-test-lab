@@ -1,0 +1,19 @@
+{
+  "findings": {
+    "workflow_15_steps": true,
+    "refresh_persistence": true,
+    "export_verified": true,
+    "empty_code_rejected": true,
+    "syntax_error_rejected": true,
+    "invalid_ref_approval_blocked": true,
+    "timeout_worker_terminated": true,
+    "cross_question_no_leakage": true,
+    "unsupported_lang_rejected": true,
+    "sql_procedural_rejected": true,
+    "dark_light_mode_works": true,
+    "tamil_unicode_preserved": true,
+    "malformed_question_handled": true,
+    "console_errors_count": 0
+  },
+  "consoleErrors": []
+}

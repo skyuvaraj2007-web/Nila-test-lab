@@ -1,0 +1,225 @@
+{
+  "timestamp": "2026-11-19T18:28:20.956Z",
+  "tests": [
+    {
+      "test": "Theme: Light Mode Active by Default (No .dark on html)",
+      "status": "PASSED",
+      "details": "document.documentElement has no .dark class"
+    },
+    {
+      "test": "Light Mode: Body Canvas (#f7f9ff)",
+      "status": "PASSED",
+      "details": "body background: rgb(247, 249, 255)"
+    },
+    {
+      "test": "Light Mode: Sidebar Canvas (#ffffff)",
+      "status": "PASSED",
+      "details": "aside background: rgb(255, 255, 255)"
+    },
+    {
+      "test": "Light Mode: Header Navbar Canvas (#ffffff)",
+      "status": "PASSED",
+      "details": "header background: rgb(255, 255, 255)"
+    },
+    {
+      "test": "Light Mode: Primary Cards (#ffffff)",
+      "status": "PASSED",
+      "details": "card background: rgb(255, 255, 255)"
+    },
+    {
+      "test": "Light Mode: Question Textarea Pure White (#ffffff)",
+      "status": "PASSED",
+      "details": "textarea background: rgb(255, 255, 255)"
+    },
+    {
+      "test": "Light Mode: Workflow Section Pure White (#ffffff)",
+      "status": "PASSED",
+      "details": "workflow background: rgb(255, 255, 255)"
+    },
+    {
+      "test": "Page Light Mode: Dashboard",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Lab Exercise",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Question Analysis",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Test Case Generator",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Test Case Viewer",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Code Playground",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: Test Execution",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: History",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Page Light Mode: About",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(247, 249, 255), .dark class: false"
+    },
+    {
+      "test": "Dark Mode: Successfully Activated via Dashboard Switcher",
+      "status": "PASSED",
+      "details": "document.documentElement.classList contains \"dark\""
+    },
+    {
+      "test": "Dark Mode: Charcoal Canvas (#06070B)",
+      "status": "PASSED",
+      "details": "body background: rgb(6, 7, 11)"
+    },
+    {
+      "test": "Dark Mode: Sidebar Canvas (#0B0D13)",
+      "status": "PASSED",
+      "details": "aside background: rgb(11, 13, 19)"
+    },
+    {
+      "test": "Dark Mode: Header Navbar (#0B0D13)",
+      "status": "PASSED",
+      "details": "header background: rgb(11, 13, 19)"
+    },
+    {
+      "test": "Dark Mode: Card Background (#11141D)",
+      "status": "PASSED",
+      "details": "card background: rgb(17, 20, 29)"
+    },
+    {
+      "test": "Dark Mode: Textarea Background (#171B25)",
+      "status": "PASSED",
+      "details": "textarea background: rgb(23, 27, 37)"
+    },
+    {
+      "test": "Page Dark Mode: Dashboard",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Lab Exercise",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Question Analysis",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Test Case Generator",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Test Case Viewer",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Code Playground",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: Test Execution",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: History",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Page Dark Mode: About",
+      "status": "PASSED",
+      "details": "bodyBg: rgb(6, 7, 11), .dark class: true"
+    },
+    {
+      "test": "Switcher: Restores Light Mode Immediately (No Reload)",
+      "status": "PASSED",
+      "details": "Light mode active immediately"
+    },
+    {
+      "test": "State: Textarea Input Preserved Across Theme Toggle",
+      "status": "PASSED",
+      "details": "User input preserved 100%"
+    },
+    {
+      "test": "Persistence: localStorage correctly set to \"light\"",
+      "status": "PASSED",
+      "details": "localStorage nila_theme: light"
+    },
+    {
+      "test": "Persistence: Light Mode Retained After Hard Page Reload",
+      "status": "PASSED",
+      "details": "Zero dark mode leakage on reload"
+    },
+    {
+      "test": "Responsive Light (Desktop 1920x1080)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Light (Laptop 1366x768)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Light (Tablet 768x1024)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Light (Mobile 375x812)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Dark (Desktop 1920x1080)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Dark (Laptop 1366x768)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Dark (Tablet 768x1024)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    },
+    {
+      "test": "Responsive Dark (Mobile 375x812)",
+      "status": "PASSED",
+      "details": "Zero horizontal overflow: true"
+    }
+  ],
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0
+  }
+}

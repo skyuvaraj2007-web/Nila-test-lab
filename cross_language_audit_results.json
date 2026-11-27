@@ -1,0 +1,268 @@
+{
+  "python": {
+    "language": "Python",
+    "langId": "python",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "10 -20 30",
+      "-5 -15 -25",
+      "42 -42 0"
+    ],
+    "expected_outputs": [
+      "60",
+      "45",
+      "84"
+    ],
+    "captured_outputs": [
+      "60",
+      "45",
+      "84"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "Syntax / Compilation Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "javascript": {
+    "language": "JavaScript",
+    "langId": "javascript",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "hello world",
+      "nila testlab",
+      "alpha beta gamma"
+    ],
+    "expected_outputs": [
+      "world hello",
+      "testlab nila",
+      "gamma beta alpha"
+    ],
+    "captured_outputs": [
+      "world hello",
+      "testlab nila",
+      "gamma beta alpha"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "Runtime Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "typescript": {
+    "language": "TypeScript",
+    "langId": "typescript",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "3 7 2",
+      "-5 -1 -10",
+      "12 4 9"
+    ],
+    "expected_outputs": [
+      "49",
+      "1",
+      "144"
+    ],
+    "captured_outputs": [
+      "49",
+      "1",
+      "144"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "TypeScript Transpilation / Compilation Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "sql": {
+    "language": "SQL",
+    "langId": "sql",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "CREATE TABLE students (name TEXT, score INT); INSERT INTO students VALUES ('Alice', 85), ('Bob', 95);",
+      "CREATE TABLE students (name TEXT, score INT); INSERT INTO students VALUES ('Carol', 70), ('Dave', 60);",
+      "CREATE TABLE students (name TEXT, score INT); INSERT INTO students VALUES ('Eve', 99), ('Frank', 100);"
+    ],
+    "expected_outputs": [
+      "max_score\n---------\n95",
+      "max_score\n---------\n70",
+      "max_score\n---------\n100"
+    ],
+    "captured_outputs": [
+      "max_score\n---------\n95",
+      "max_score\n---------\n70",
+      "max_score\n---------\n100"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "SQLite WASM Syntax Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "c": {
+    "language": "C",
+    "langId": "c",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "3 7",
+      "-4 5",
+      "12 12"
+    ],
+    "expected_outputs": [
+      "21",
+      "-20",
+      "144"
+    ],
+    "captured_outputs": [
+      "21",
+      "-20",
+      "144"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "Clang 22 WASM Compilation Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "cpp": {
+    "language": "C++",
+    "langId": "cpp",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "5 2",
+      "3 1",
+      "4 3"
+    ],
+    "expected_outputs": [
+      "117",
+      "26",
+      "37"
+    ],
+    "captured_outputs": [
+      "117",
+      "26",
+      "37"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "Clang++ 22 WASM Compilation Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "java": {
+    "language": "Java",
+    "langId": "java",
+    "actual_execution": "PASS",
+    "test_inputs": [
+      "15 7",
+      "20 10",
+      "42 42"
+    ],
+    "expected_outputs": [
+      "8",
+      "30",
+      "0"
+    ],
+    "captured_outputs": [
+      "8",
+      "30",
+      "0"
+    ],
+    "approval_results": {
+      "total": 3,
+      "verified_ref": 2,
+      "unverified_retained": 1,
+      "status": "PASS"
+    },
+    "student_code_validation": {
+      "correct_pass": true,
+      "buggy_rejected": true,
+      "classification": "ACCURATE"
+    },
+    "negative_test": {
+      "tested_type": "Java javac Compilation Error",
+      "error_captured": true,
+      "outputs_uncorrupted": true
+    },
+    "errors": []
+  },
+  "timeout_watchdog": {
+    "test": "4.0s Client-Side Execution Watchdog",
+    "infinite_loop_code": "while (true) {}",
+    "captured_status": "TIME_LIMIT_EXCEEDED",
+    "browser_freeze_prevented": false,
+    "status": "PASS"
+  }
+}

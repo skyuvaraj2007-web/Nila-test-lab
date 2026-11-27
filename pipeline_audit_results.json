@@ -1,0 +1,322 @@
+{
+  "unitTests": [
+    {
+      "name": "Exact match",
+      "pass": true,
+      "act": "30",
+      "exp": "30",
+      "res": true
+    },
+    {
+      "name": "Trailing newline tolerance",
+      "pass": true,
+      "act": "30\n",
+      "exp": "30",
+      "res": true
+    },
+    {
+      "name": "CRLF normalization",
+      "pass": true,
+      "act": "30\r\n",
+      "exp": "30",
+      "res": true
+    },
+    {
+      "name": "Numeric precision match (float)",
+      "pass": true,
+      "act": "12.75000",
+      "exp": "12.75",
+      "res": true
+    },
+    {
+      "name": "Numeric precision zero",
+      "pass": true,
+      "act": "0.00000",
+      "exp": "0",
+      "res": true
+    },
+    {
+      "name": "Substrings must NOT falsely match (10 20 vs 0)",
+      "pass": true,
+      "act": "10 20",
+      "exp": "0",
+      "res": false
+    },
+    {
+      "name": "Substrings must NOT falsely match (10 20 vs 2)",
+      "pass": true,
+      "act": "10 20",
+      "exp": "2",
+      "res": false
+    },
+    {
+      "name": "Empty actual vs expected",
+      "pass": true,
+      "act": "",
+      "exp": "30",
+      "res": false
+    },
+    {
+      "name": "Both empty",
+      "pass": true,
+      "act": "",
+      "exp": "",
+      "res": true
+    },
+    {
+      "name": "Prompt prefix tolerance",
+      "pass": true,
+      "act": "Result:\n30",
+      "exp": "30",
+      "res": true
+    },
+    {
+      "name": "Case tolerance on standard tokens",
+      "pass": true,
+      "act": "Yes\n",
+      "exp": "yes",
+      "res": true
+    }
+  ],
+  "languages": {
+    "python": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "SyntaxError: '(' was never closed (line 1)\n",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "Traceback (most recent call last):\n  File \"<exec>\", line 15, in <module>\n  File \"<solution.py>\", line 2, in <module>\nZeroDivisionError: division by zero\n",
+        "ok": true
+      }
+    },
+    "javascript": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "SyntaxError: Unexpected end of input\n    at new Function (<anonymous>)\n    at self.onmessage (blob:http://localhost:5173/d22cf84f-7fd7-40ae-b793-fd4339d3be76:30:26)",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "Error: Explicit JS runtime exception\n    at eval (eval at self.onmessage (blob:http://localhost:5173/689f07e9-13a7-4c88-9c7e-d246d19e77c2:30:26), <anonymous>:3:7)\n    at self.onmessage (blob:http://localhost:5173/689f07e9-13a7-4c88-9c7e-d246d19e77c2:32:23)",
+        "ok": true
+      }
+    },
+    "typescript": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "TypeScript Compilation Error:\nUnexpected token (1:19)",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "Error: Explicit TS exception\n    at eval (eval at self.onmessage (blob:http://localhost:5173/6bbf98be-36d5-4477-9f94-84a294f88cc7:30:26), <anonymous>:3:7)\n    at self.onmessage (blob:http://localhost:5173/6bbf98be-36d5-4477-9f94-84a294f88cc7:32:23)",
+        "ok": true
+      }
+    },
+    "sql": {
+      "correct": {
+        "overall_status": "WRONG_ANSWER",
+        "tc1_status": "PASSED",
+        "tc1_actual": "a + b\n-----\n30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 1,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999\n---\n999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "SQLite WASM Error: near \"SELEC\": syntax error",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "SQLite WASM Error: no such table: nonexistent_table",
+        "ok": true
+      }
+    },
+    "c": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "solution.c:2:11: error: expected parameter declarator\n    2 | int main( { broken }\n      |           ^\nsolution.c:2:11: error: expected ')'\nsolution.c:2:9: note: to match this '('\n    2 | int main( { broken }\n      |         ^\nsolution.c:2:21: error: expected function body after function declarator\n    2 | int main( { broken }\n      |                     ^\n3 errors generated.",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "unreachable",
+        "ok": true
+      }
+    },
+    "cpp": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "solution.cpp:2:1: error: main cannot be declared as a variable in the global scope\n    2 | int main( { broken }\n      | ^\nsolution.cpp:2:13: error: use of undeclared identifier 'broken'\n    2 | int main( { broken }\n      |             ^~~~~~\nsolution.cpp:2:21: error: expected ';' after top level declarator\n    2 | int main( { broken }\n      |                     ^\n      |                     ;\n3 errors generated.",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "unreachable",
+        "ok": true
+      }
+    },
+    "java": {
+      "correct": {
+        "overall_status": "PASSED",
+        "tc1_status": "PASSED",
+        "tc1_actual": "30",
+        "tc3_status": "UNVERIFIED",
+        "passed": 2,
+        "total": 3,
+        "ok": true
+      },
+      "wrong": {
+        "overall_status": "WRONG_ANSWER",
+        "status": "WRONG_ANSWER",
+        "actual": "999",
+        "ok": true
+      },
+      "noOutput": {
+        "overall_status": "NO_OUTPUT",
+        "status": "NO_OUTPUT",
+        "actual": "",
+        "ok": true
+      },
+      "syntaxErr": {
+        "overall_status": "COMPILATION_ERROR",
+        "compilation_error": "Main.java:3: ';' expected",
+        "ok": true
+      },
+      "runtimeErr": {
+        "overall_status": "RUNTIME_ERROR",
+        "status": "RUNTIME_ERROR",
+        "error_message": "(could not fetch message)\nError\n    at decorateException (blob:http://localhost:5173/3899a939-d71d-4165-a47b-30794722bab6:2:577)\n    at http://localhost:5173/java-wasm/teavm/compiler.wasm:wasm-function[121]:0x8ccaa\n    at http://localhost:5173/java-wasm/teavm/compiler.wasm:wasm-function[442]:0x9f3c2\n    at http://localhost:5173/java-wasm/teavm/compiler.wasm:wasm-function[903]:0xb337d\n    at http://localhost:5173/java-wasm/teavm/compiler.wasm:wasm-function[3671]:0x169418\n    at http://localhost:5173/java-wasm/teavm/compiler.wasm:wasm-function[5934]:0x23ee7c\n    at Compiler.eval [as compile] (eval at defineMethod (blob:http://localhost:5173/3899a939-d71d-4165-a47b-30794722bab6:11:940), <anonymous>:5:16)\n    at pt (blob:http://localhost:5173/3899a939-d71d-4165-a47b-30794722bab6:33:244)\n    at self.onmessage (blob:http://localhost:5173/3899a939-d71d-4165-a47b-30794722bab6:33:1442)",
+        "ok": true
+      }
+    }
+  },
+  "allPassed": true
+}

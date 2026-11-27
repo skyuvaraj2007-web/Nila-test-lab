@@ -1,0 +1,448 @@
+{
+  "total_questions": 20,
+  "passed": 20,
+  "failed": 0,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "Q01",
+      "title": "Second Largest",
+      "expected_key": "second_largest",
+      "actual_key": "second_largest",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "10 50 30 20 40",
+        "1 2 3 4 5",
+        "100 20 500 40"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q02",
+      "title": "Armstrong Number",
+      "expected_key": "armstrong",
+      "actual_key": "armstrong",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "153",
+        "370",
+        "371"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q03",
+      "title": "Count Vowels and Consonants",
+      "expected_key": "vowels_consonants",
+      "actual_key": "vowels_consonants",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "Hello World",
+        "Programming",
+        "Quick Brown Fox"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q04",
+      "title": "Greatest Common Divisor",
+      "expected_key": "gcd",
+      "actual_key": "gcd",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "48 18",
+        "60 24",
+        "100 80"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q05",
+      "title": "Reverse Linked List",
+      "expected_key": "reverse_list",
+      "actual_key": "reverse_list",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "1 2 3 4 5",
+        "10 20 30 40",
+        "7 2 9 4 1"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q06",
+      "title": "Balanced Parentheses",
+      "expected_key": "balanced_parentheses",
+      "actual_key": "balanced_parentheses",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "{[()]}",
+        "()()[]{}",
+        "({[]})"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q07",
+      "title": "Longest Word",
+      "expected_key": "longest_word",
+      "actual_key": "longest_word",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "The quick brown fox jumps over the lazy dog",
+        "Data structures and algorithms",
+        "Artificial intelligence changes everything"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q08",
+      "title": "Student Grades",
+      "expected_key": "student_grades",
+      "actual_key": "student_grades",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "95",
+        "85",
+        "75"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q09",
+      "title": "Find Duplicate Elements",
+      "expected_key": "find_duplicates",
+      "actual_key": "find_duplicates",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "1 2 3 2 4 5 1",
+        "10 20 30 20 40 10",
+        "5 8 2 9 5 3 8"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q10",
+      "title": "Binary Search",
+      "expected_key": "binary_search",
+      "actual_key": "binary_search",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "10 20 30 40 50\n30",
+        "1 3 5 7 9\n5",
+        "2 4 6 8 10 12\n8"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q11",
+      "title": "Character Frequency",
+      "expected_key": "character_frequency",
+      "actual_key": "character_frequency",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "banana",
+        "apple",
+        "mississippi"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q12",
+      "title": "Matrix Multiplication",
+      "expected_key": "matrix_multiplication",
+      "actual_key": "matrix_multiplication",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "2 2\n1 2\n3 4\n2 2\n5 6\n7 8",
+        "2 2\n1 0\n0 1\n2 2\n4 7\n2 6",
+        "2 3\n1 2 3\n4 5 6\n3 2\n7 8\n9 1\n2 3"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q13",
+      "title": "Shortest Path Graph",
+      "expected_key": "shortest_path_graph",
+      "actual_key": "shortest_path_graph",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "4 4\n1 2 1\n2 3 2\n3 4 3\n1 4 10\n1 4",
+        "3 3\n1 2 2\n2 3 3\n1 3 4\n1 3",
+        "4 5\n1 2 4\n1 3 2\n3 2 1\n2 4 5\n3 4 8\n1 4"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q14",
+      "title": "Leap Year",
+      "expected_key": "leap_year",
+      "actual_key": "leap_year",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "2024",
+        "2020",
+        "2023"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q15",
+      "title": "Maximum Subarray Sum",
+      "expected_key": "max_subarray_sum",
+      "actual_key": "max_subarray_sum",
+      "is_supported": true,
+      "expected_supported": true,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "-2 1 -3 4 -1 2 1 -5 4",
+        "1 2 3 4 5",
+        "5 4 -1 7 8"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q16",
+      "title": "Progressive Income Tax Bracket",
+      "expected_key": "generalized_algorithm",
+      "actual_key": "generalized_algorithm",
+      "is_supported": false,
+      "expected_supported": false,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "45000",
+        "8",
+        "14"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q17",
+      "title": "String Alternating Case",
+      "expected_key": "generalized_algorithm",
+      "actual_key": "generalized_algorithm",
+      "is_supported": false,
+      "expected_supported": false,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "programming",
+        "hello",
+        "development"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q18",
+      "title": "Collatz Sequence Steps",
+      "expected_key": "generalized_algorithm",
+      "actual_key": "generalized_algorithm",
+      "is_supported": false,
+      "expected_supported": false,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "6",
+        "8",
+        "14"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q19",
+      "title": "Device Electrical Energy Consumption",
+      "expected_key": "generalized_algorithm",
+      "actual_key": "generalized_algorithm",
+      "is_supported": false,
+      "expected_supported": false,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "1500 4",
+        "25 2",
+        "131 28"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    },
+    {
+      "id": "Q20",
+      "title": "Prefix Suffix Palindrome Bridge",
+      "expected_key": "generalized_algorithm",
+      "actual_key": "generalized_algorithm",
+      "is_supported": false,
+      "expected_supported": false,
+      "test_case_count": 5,
+      "sample_inputs": [
+        "abacaba",
+        "hello",
+        "development"
+      ],
+      "sample_outputs": [
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)",
+        "UNVERIFIED (Requires Reference Solution)"
+      ],
+      "has_fallback_0": false,
+      "unverified_correct": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "test_1_palindrome_cpp": {
+    "generated_inputs": [
+      {
+        "id": "TC_001_BAS",
+        "category": "Basic",
+        "input": "madam",
+        "validation_status": "VALID",
+        "validation_message": "Valid string token of length 5.",
+        "expected_output": "UNVERIFIED (Requires Reference Solution)"
+      },
+      {
+        "id": "TC_002_BAS",
+        "category": "Basic",
+        "input": "level",
+        "validation_status": "VALID",
+        "validation_message": "Valid string token of length 5.",
+        "expected_output": "UNVERIFIED (Requires Reference Solution)"
+      },
+      {
+        "id": "TC_003_NOR",
+        "category": "Normal",
+        "input": "hello",
+        "validation_status": "VALID",
+        "validation_message": "Valid string token of length 5.",
+        "expected_output": "UNVERIFIED (Requires Reference Solution)"
+      },
+      {
+        "id": "TC_004_BOU",
+        "category": "Boundary",
+        "input": "a",
+        "validation_status": "VALID",
+        "validation_message": "Valid string token of length 1.",
+        "expected_output": "UNVERIFIED (Requires Reference Solution)"
+      },
+      {
+        "id": "TC_005_EDG",
+        "category": "Edge",
+        "input": "racecar",
+        "validation_status": "VALID",
+        "validation_message": "Valid string token of length 7.",
+        "expected_output": "UNVERIFIED (Requires Reference Solution)"
+      }
+    ],
+    "valid_inputs_count": 5,
+    "reference_execution": {
+      "ok": true,
+      "language": "C++",
+      "overall_status": "SUCCESS",
+      "compilation_error": null,
+      "duration_ms": 3406,
+      "results": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "madam",
+          "proposed_output": "Palindrome",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5.",
+          "error_message": null,
+          "duration_ms": 5
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "level",
+          "proposed_output": "Palindrome",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "hello",
+          "proposed_output": "Not Palindrome",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "a",
+          "proposed_output": "Palindrome",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 1.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "racecar",
+          "proposed_output": "Palindrome",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 7.",
+          "error_message": null,
+          "duration_ms": 0
+        }
+      ]
+    },
+    "outputs_match_expected": true,
+    "approval_state": {
+      "hasApproved": true,
+      "status": "APPROVED",
+      "codeLength": 305,
+      "verifiedCases": [
+        {
+          "id": "TC_001_BAS",
+          "expected": "Palindrome",
+          "is_valid": true
+        },
+        {
+          "id": "TC_002_BAS",
+          "expected": "Palindrome",
+          "is_valid": true
+        },
+        {
+          "id": "TC_003_NOR",
+          "expected": "Not Palindrome",
+          "is_valid": true
+        },
+        {
+          "id": "TC_004_BOU",
+          "expected": "Palindrome",
+          "is_valid": true
+        },
+        {
+          "id": "TC_005_EDG",
+          "expected": "Palindrome",
+          "is_valid": true
+        }
+      ]
+    },
+    "playground_state": {
+      "codeLength": 305,
+      "matchesReference": true,
+      "activeMode": "reference",
+      "bannerVisible": true
+    },
+    "harness_result": {
+      "type": "test_suite_result",
+      "id": "clang-1795240635766-0.49211255256769404",
+      "language": "C++",
+      "overall_status": "PASSED",
+      "total": 5,
+      "passed": 5,
+      "failed": 0,
+      "duration_ms": 11,
+      "compilation_error": null,
+      "results": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "madam",
+          "expected_output": "Palindrome",
+          "actual_output": "Palindrome",
+          "status": "PASSED",
+          "error_message": null,
+          "duration_ms": 3
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "level",
+          "expected_output": "Palindrome",
+          "actual_output": "Palindrome",
+          "status": "PASSED",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "hello",
+          "expected_output": "Not Palindrome",
+          "actual_output": "Not Palindrome",
+          "status": "PASSED",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "a",
+          "expected_output": "Palindrome",
+          "actual_output": "Palindrome",
+          "status": "PASSED",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "racecar",
+          "expected_output": "Palindrome",
+          "actual_output": "Palindrome",
+          "status": "PASSED",
+          "error_message": null,
+          "duration_ms": 0
+        }
+      ]
+    }
+  },
+  "test_2_regression_numeric_cpp": {
+    "cases": [
+      {
+        "id": "TC_001_BAS",
+        "input": "3 5",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_002_BAS",
+        "input": "25 2",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_003_NOR",
+        "input": "131 28",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_004_BOU",
+        "input": "-50 -50",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_005_BOU",
+        "input": "100 100",
+        "status": "VALID"
+      }
+    ],
+    "results": {
+      "ok": true,
+      "language": "C++",
+      "overall_status": "SUCCESS",
+      "compilation_error": null,
+      "duration_ms": 2686,
+      "results": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "3 5",
+          "proposed_output": "8",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements.",
+          "error_message": null,
+          "duration_ms": 3
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "25 2",
+          "proposed_output": "27",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "131 28",
+          "proposed_output": "159",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "-50 -50",
+          "proposed_output": "-100",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_005_BOU",
+          "category": "Boundary",
+          "input": "100 100",
+          "proposed_output": "200",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements.",
+          "error_message": null,
+          "duration_ms": 0
+        }
+      ]
+    },
+    "ok": true
+  },
+  "test_3_regression_space_string": {
+    "cases": [
+      {
+        "id": "TC_001_BAS",
+        "input": "hello world",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_002_NOR",
+        "input": "openai research lab",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_003_BOU",
+        "input": "a",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_004_EDG",
+        "input": "dvqqodgwqej",
+        "status": "VALID"
+      },
+      {
+        "id": "TC_005_EDG",
+        "input": "madam im adam",
+        "status": "VALID"
+      }
+    ],
+    "results": {
+      "ok": true,
+      "language": "C++",
+      "overall_status": "SUCCESS",
+      "compilation_error": null,
+      "duration_ms": 3384,
+      "results": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "hello world",
+          "proposed_output": "world hello",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 11.",
+          "error_message": null,
+          "duration_ms": 3
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "openai research lab",
+          "proposed_output": "lab research openai",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 19.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "a",
+          "proposed_output": "a",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 1.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "dvqqodgwqej",
+          "proposed_output": "dvqqodgwqej",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 11.",
+          "error_message": null,
+          "duration_ms": 0
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "madam im adam",
+          "proposed_output": "adam im madam",
+          "status": "SUCCESS",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 13.",
+          "error_message": null,
+          "duration_ms": 0
+        }
+      ]
+    },
+    "ok": true
+  },
+  "screenshots": []
+}

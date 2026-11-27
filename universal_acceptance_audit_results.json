@@ -1,0 +1,466 @@
+{
+  "discovered_languages": [
+    {
+      "id": "python",
+      "name": "Python 3",
+      "version": "3.12 (Pyodide WASM)",
+      "compiler_path": "browser:pyodide",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "version": "ES2024 (Browser Native)",
+      "compiler_path": "browser:worker",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "version": "5.x (Sucrase + Worker)",
+      "compiler_path": "browser:sucrase-worker",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "sql",
+      "name": "SQL (SQLite)",
+      "version": "SQLite 3.46 (WASM)",
+      "compiler_path": "browser:sqljs",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "version": "Clang 22 (YoWASP WASM)",
+      "compiler_path": "browser:clang-wasi",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "version": "Clang++ 22 (YoWASP WASM)",
+      "compiler_path": "browser:clang-wasi",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "version": "Java 25 (OpenJDK Javac WASM)",
+      "compiler_path": "browser:java-wasm",
+      "status": "AVAILABLE",
+      "execution_mode": "native"
+    }
+  ],
+  "language_matrix_results": [
+    {
+      "num": 1,
+      "language": "python",
+      "name": "Python 3",
+      "category": "Palindrome Checking & String Processing",
+      "title": "Palindrome String Checker",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "madam",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5."
+        },
+        {
+          "id": "TC_002_BAS",
+          "category": "Basic",
+          "input": "level",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5."
+        },
+        {
+          "id": "TC_003_NOR",
+          "category": "Normal",
+          "input": "hello",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 5."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "a",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 1."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "racecar",
+          "validation_status": "VALID",
+          "validation_message": "Valid string token of length 7."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 2,
+      "language": "javascript",
+      "name": "JavaScript",
+      "category": "Matrix Operations & 2D Arrays",
+      "title": "Matrix Transpose",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2 3\n1 2 3\n4 5 6",
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=2, C=3."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3 2\n10 20\n30 40\n50 60",
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=3, C=2."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 4\n5 10 15 20",
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=1, C=4."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "4 1\n7\n14\n21\n28",
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=4, C=1."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "3 4\n1 2 3 4\n5 6 7 8\n9 10 11 12",
+          "validation_status": "VALID",
+          "validation_message": "Valid rectangular matrix with dimensions R=3, C=4."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 3,
+      "language": "typescript",
+      "name": "TypeScript",
+      "category": "Dynamic Programming & Optimization",
+      "title": "0/1 Knapsack Problem",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "3 4\n1 2 3\n4 5 1",
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "4 40\n30 20 50 40\n15 10 25 20",
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=4."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1 10\n20\n10",
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=1."
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "3 5\n10 20 30\n10 15 20",
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special",
+          "input": "3 50\n60 100 120\n10 20 30",
+          "validation_status": "VALID",
+          "validation_message": "Valid multi-array structure with N=3."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 4,
+      "language": "sql",
+      "name": "SQL (SQLite)",
+      "category": "Relational Queries & Group Aggregates",
+      "title": "Compute Maximum Value in Table",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "8",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "14",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "-50",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "100",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "0",
+          "validation_status": "VALID",
+          "validation_message": "Input conforms to general structural requirements."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 5,
+      "language": "c",
+      "name": "C",
+      "category": "Stack and Queue & Balanced Parentheses",
+      "title": "Balanced Parentheses Validator",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "{[()]}",
+          "validation_status": "VALID",
+          "validation_message": "Valid bracket sequence (6 characters)."
+        },
+        {
+          "id": "TC_002_EDG",
+          "category": "Edge",
+          "input": "(]",
+          "validation_status": "VALID",
+          "validation_message": "Valid bracket sequence (2 characters)."
+        },
+        {
+          "id": "TC_003_BAS",
+          "category": "Basic",
+          "input": "()()[]{}",
+          "validation_status": "VALID",
+          "validation_message": "Valid bracket sequence (8 characters)."
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "([)]",
+          "validation_status": "VALID",
+          "validation_message": "Valid bracket sequence (4 characters)."
+        },
+        {
+          "id": "TC_005_BOU",
+          "category": "Boundary",
+          "input": "()",
+          "validation_status": "VALID",
+          "validation_message": "Valid bracket sequence (2 characters)."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 6,
+      "language": "cpp",
+      "name": "C++",
+      "category": "Searching, Binary Search & Sorted Arrays",
+      "title": "Binary Search in Sorted Array",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "5 7\n1 3 5 7 9",
+          "validation_status": "VALID",
+          "validation_message": "Valid binary search input (N=5, K=7, sorted array)."
+        },
+        {
+          "id": "TC_002_EDG",
+          "category": "Edge",
+          "input": "5 6\n1 3 5 7 9",
+          "validation_status": "VALID",
+          "validation_message": "Valid binary search input (N=5, K=6, sorted array)."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "5 1\n1 3 5 7 9",
+          "validation_status": "VALID",
+          "validation_message": "Valid binary search input (N=5, K=1, sorted array)."
+        },
+        {
+          "id": "TC_004_BOU",
+          "category": "Boundary",
+          "input": "5 9\n1 3 5 7 9",
+          "validation_status": "VALID",
+          "validation_message": "Valid binary search input (N=5, K=9, sorted array)."
+        },
+        {
+          "id": "TC_005_EDG",
+          "category": "Edge",
+          "input": "5 99\n1 3 5 7 9",
+          "validation_status": "VALID",
+          "validation_message": "Valid binary search input (N=5, K=99, sorted array)."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    },
+    {
+      "num": 7,
+      "language": "java",
+      "name": "Java",
+      "category": "Multiple Test Cases & Stream Processing",
+      "title": "Multiple Test-Case Processing",
+      "analysis_ok": true,
+      "generated_inputs": [
+        {
+          "id": "TC_001_BAS",
+          "category": "Basic",
+          "input": "2\n10 20\n30 40",
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=2 test cases."
+        },
+        {
+          "id": "TC_002_NOR",
+          "category": "Normal",
+          "input": "3\n1 2\n3 4\n5 6",
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=3 test cases."
+        },
+        {
+          "id": "TC_003_BOU",
+          "category": "Boundary",
+          "input": "1\n100 200",
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=1 test cases."
+        },
+        {
+          "id": "TC_004_EDG",
+          "category": "Edge",
+          "input": "4\n0 0\n-5 5\n10 -20\n99 1",
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=4 test cases."
+        },
+        {
+          "id": "TC_005_SPE",
+          "category": "Special-Condition",
+          "input": "5\n7 8\n12 15\n25 25\n50 100\n1000 2000",
+          "validation_status": "VALID",
+          "validation_message": "Valid multiple test case input with T=5 test cases."
+        }
+      ],
+      "inputs_valid": true,
+      "reference_execution_status": "SUCCESS",
+      "reference_execution_clean": true,
+      "reference_approval_ok": true,
+      "playground_sync_ok": true,
+      "correct_student_pass_rate": "5/5",
+      "correct_student_ok": true,
+      "incorrect_student_failed": true,
+      "incorrect_student_status": "WRONG_ANSWER",
+      "status": "PASSED"
+    }
+  ],
+  "edge_cases_safety_results": {
+    "compilation_error_handling": {
+      "overall_status": "COMPILATION_ERROR",
+      "hasErrorMsg": true
+    },
+    "runtime_error_handling": {
+      "overall_status": "HAS_ERRORS",
+      "anyRuntimeErr": true
+    },
+    "invalid_input_rejection": {
+      "emptyRejected": true,
+      "structuralValidatorActive": true
+    },
+    "stale_reference_isolation": {
+      "hasStaleCode": false,
+      "currentKey": "q_ipabdr"
+    }
+  },
+  "overall_verdict": "PASS"
+}

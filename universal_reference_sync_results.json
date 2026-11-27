@@ -1,0 +1,168 @@
+{
+  "discovered_languages": [
+    {
+      "id": "python",
+      "name": "Python 3",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "sql",
+      "name": "SQL (SQLite)",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "c",
+      "name": "C",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "cpp",
+      "name": "C++",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "status": "AVAILABLE"
+    }
+  ],
+  "tested_languages": [
+    "python",
+    "javascript",
+    "typescript",
+    "sql",
+    "c",
+    "cpp",
+    "java"
+  ],
+  "per_language_results": {
+    "python": {
+      "language": "python",
+      "name": "Python 3",
+      "question_title": "Sum Two Integers",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "javascript": {
+      "language": "javascript",
+      "name": "JavaScript",
+      "question_title": "Multiply Two Numbers",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "typescript": {
+      "language": "typescript",
+      "name": "TypeScript",
+      "question_title": "Subtract Two Integers",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "sql": {
+      "language": "sql",
+      "name": "SQL (SQLite)",
+      "question_title": "Compute Maximum Value",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "c": {
+      "language": "c",
+      "name": "C",
+      "question_title": "Calculate Remainder",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "cpp": {
+      "language": "cpp",
+      "name": "C++",
+      "question_title": "Difference of Squares",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    },
+    "java": {
+      "language": "java",
+      "name": "Java",
+      "question_title": "Double of Product",
+      "analysis_ok": true,
+      "test_generation_ok": true,
+      "reference_execution_ok": true,
+      "reference_approval_ok": true,
+      "playground_loaded_ok": true,
+      "playground_code_matched": true,
+      "playground_sync_badge": true,
+      "test_harness_executed_ok": true,
+      "test_harness_pass_rate": "10/10",
+      "stale_isolation_ok": true,
+      "status": "PASSED"
+    }
+  },
+  "edge_case_results": {
+    "page_refresh_persisted": true,
+    "language_switching_isolated": true,
+    "failed_execution_rejected": true,
+    "unapproved_not_saved": true
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "allPassed": true,
+  "totalCasesGenerated": 105,
+  "totalCasesExecuted": 105,
+  "totalCasesVerified": 105,
+  "resultsSummary": [
+    {
+      "id": 1,
+      "title": "Factorial of a number",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 2,
+      "title": "Reverse a string",
+      "language": "cpp",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 3,
+      "title": "Count even numbers in array",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 4,
+      "title": "Sum of array elements",
+      "language": "c",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 5,
+      "title": "Greatest Common Divisor",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 6,
+      "title": "Find largest element in array",
+      "language": "cpp",
+      "count": 10,
+      "cleanCount": 10,
+      "studentPassed": 10,
+      "status": "PASSED"
+    },
+    {
+      "id": 7,
+      "title": "Valid Palindrome",
+      "language": "javascript",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 8,
+      "title": "Matrix addition",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 9,
+      "title": "Two Sum",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 10,
+      "title": "Sliding window maximum average",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 11,
+      "title": "Fibonacci Number",
+      "language": "java",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 12,
+      "title": "Second Largest Element",
+      "language": "javascript",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 13,
+      "title": "Find minimum element in array",
+      "language": "c",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 14,
+      "title": "Sort an array of integers",
+      "language": "cpp",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 15,
+      "title": "Count odd numbers in an array",
+      "language": "java",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 16,
+      "title": "Device Electrical Energy Consumption",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 17,
+      "title": "Progressive Income Tax Bracket",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 18,
+      "title": "String Alternating Case",
+      "language": "javascript",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 19,
+      "title": "0/1 Knapsack Decision",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    },
+    {
+      "id": 20,
+      "title": "Connected Components in Graph",
+      "language": "python",
+      "count": 5,
+      "cleanCount": 5,
+      "studentPassed": 5,
+      "status": "PASSED"
+    }
+  ]
+}

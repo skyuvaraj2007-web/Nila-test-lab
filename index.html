@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Nila TestLab — Deterministic Educational Workbench</title>
+  <meta content="web_dashboard" name="shell-type"/>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#d1dbe9",
+            "on-surface": "#121c26",
+            "surface-tint": "#0053db",
+            "primary-fixed": "#dbe1ff",
+            "surface-container": "#e4effd",
+            "secondary-container": "#8a4cfc",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#b3fff3",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-primary-fixed": "#00174b",
+            "surface": "#f7f9ff",
+            "inverse-surface": "#27313c",
+            "surface-container-high": "#dfe9f7",
+            "secondary-fixed-dim": "#d2bbff",
+            "on-secondary-fixed": "#25005a",
+            "on-surface-variant": "#434655",
+            "inverse-on-surface": "#e8f2ff",
+            "primary-fixed-dim": "#b4c5ff",
+            "inverse-primary": "#b4c5ff",
+            "surface-variant": "#d9e3f1",
+            "secondary": "#712ae2",
+            "surface-bright": "#f7f9ff",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#fffbff",
+            "on-error": "#ffffff",
+            "background": "#f7f9ff",
+            "secondary-fixed": "#eaddff",
+            "tertiary-container": "#007b71",
+            "on-tertiary-fixed": "#00201d",
+            "surface-container-highest": "#d9e3f1",
+            "on-primary-container": "#eeefff",
+            "on-secondary-fixed-variant": "#5a00c6",
+            "on-primary-fixed-variant": "#003ea8",
+            "error": "#ba1a1a",
+            "on-tertiary": "#ffffff",
+            "primary": "#004ac6",
+            "primary-container": "#2563eb",
+            "on-background": "#121c26",
+            "on-error-container": "#93000a",
+            "on-tertiary-fixed-variant": "#005049",
+            "tertiary-fixed": "#89f5e7",
+            "error-container": "#ffdad6",
+            "tertiary": "#006058",
+            "surface-container-low": "#edf4ff",
+            "on-primary": "#ffffff",
+            "outline": "#737686",
+            "outline-variant": "#c3c6d7"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            sm: "0.125rem",
+            md: "0.25rem",
+            lg: "0.375rem",
+            xl: "0.5rem",
+            "2xl": "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "2rem",
+            "space-xs": "0.25rem",
+            margin: "1rem",
+            "margin-tablet": "1.5rem",
+            "space-lg": "1.5rem",
+            gutter: "1rem"
+          },
+          fontFamily: {
+            "label-md": ["Inter", "sans-serif"],
+            "headline-lg-mobile": ["Manrope", "sans-serif"],
+            "headline-md": ["Manrope", "sans-serif"],
+            "headline-sm": ["Manrope", "sans-serif"],
+            "body-lg": ["Inter", "sans-serif"],
+            "headline-lg": ["Manrope", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-md": ["Inter", "sans-serif"],
+            "headline-xl": ["Manrope", "sans-serif"],
+            "code-md": ["JetBrains Mono", "monospace"],
+            "headline-xl-mobile": ["Manrope", "sans-serif"],
+            "body-sm": ["Inter", "sans-serif"],
+            "code-sm": ["JetBrains Mono", "monospace"]
+          },
+          fontSize: {
+            "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "500" }],
+            "headline-lg-mobile": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-sm": ["16px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }],
+            "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em", fontWeight: "600" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.04em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+            "headline-xl": ["36px", { lineHeight: "44px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "code-md": ["13px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }],
+            "headline-xl-mobile": ["28px", { lineHeight: "36px", letterSpacing: "-0.015em", fontWeight: "700" }],
+            "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }],
+            "code-sm": ["11px", { lineHeight: "16px", letterSpacing: "0em", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom CSS -->
+  <link href="styles/main.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface antialiased overflow-x-hidden min-h-screen">
+
+  <!-- ==================== FIXED SIDEBAR ==================== -->
+  <aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest shadow-[0_1px_4px_rgba(0,0,0,0.03)] z-50 flex flex-col justify-between select-none transition-transform duration-200 -translate-x-full md:translate-x-0">
+    <div class="flex flex-col min-h-0">
+      <!-- Brand Logo / Title Header -->
+      <div class="h-14 px-space-md flex items-center justify-between border-b border-[#F1F5F9]">
+        <a class="flex items-center gap-space-xs min-w-0" href="#dashboard">
+          <div class="w-6 h-6 rounded bg-primary-container flex items-center justify-center shrink-0">
+            <span class="font-code-sm text-code-sm text-on-primary font-bold">N</span>
+          </div>
+          <span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight truncate">Nila TestLab</span>
+        </a>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 overflow-y-auto px-space-xs py-space-xs space-y-0.5" data-active-classes="bg-surface-container text-primary font-semibold rounded">
+        <a aria-current="page" class="flex items-center px-space-sm py-2 transition-colors truncate bg-surface-container text-primary font-semibold rounded" data-path="dashboard" href="#dashboard">
+          <span class="material-symbols-outlined text-[18px] mr-2 text-primary">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="lab-exercise" href="#lab-exercise">
+          <span class="material-symbols-outlined text-[18px] mr-2">edit_document</span>
+          <span>Lab Exercise</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="question-analysis" href="#question-analysis">
+          <span class="material-symbols-outlined text-[18px] mr-2">account_tree</span>
+          <span>Question Analysis</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="test-case-generator" href="#test-case-generator">
+          <span class="material-symbols-outlined text-[18px] mr-2">tune</span>
+          <span>Test Case Generator</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="test-case-viewer" href="#test-case-viewer">
+          <span class="material-symbols-outlined text-[18px] mr-2">table_chart</span>
+          <span>Test Case Viewer</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="code-playground" href="#code-playground">
+          <span class="material-symbols-outlined text-[18px] mr-2">code</span>
+          <span>Code Playground</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="test-execution" href="#test-execution">
+          <span class="material-symbols-outlined text-[18px] mr-2">play_circle</span>
+          <span>Test Execution</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="history" href="#history">
+          <span class="material-symbols-outlined text-[18px] mr-2">history</span>
+          <span>History</span>
+        </a>
+        <a class="flex items-center px-space-sm py-2 rounded text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-low hover:text-on-surface transition-colors truncate" data-path="about" href="#about">
+          <span class="material-symbols-outlined text-[18px] mr-2">info</span>
+          <span>About</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer Telemetry -->
+    <div class="p-space-sm border-t border-[#F1F5F9] flex items-center justify-between text-on-surface-variant font-code-sm text-code-sm">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-[11px] text-outline">Deterministic Engine</span>
+      </div>
+      <span class="text-[10px] bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant">v2.4.0</span>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN SHELL WRAPPER ==================== -->
+  <div class="md:pl-60 min-h-screen flex flex-col">
+
+    <!-- ==================== FIXED TOP HEADER ==================== -->
+    <header class="fixed top-0 left-0 md:left-60 right-0 h-14 bg-surface-container-lowest shadow-[0_1px_3px_rgba(0,0,0,0.02)] z-40 flex items-center justify-between px-space-lg border-b border-[#F1F5F9]">
+      <div class="flex items-center gap-space-xs min-w-0">
+        <!-- Mobile Drawer Toggle -->
+        <button class="md:hidden mr-1 text-on-surface-variant hover:text-on-surface p-1" id="btn-mobile-sidebar-toggle" title="Toggle Navigation Menu" type="button">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Workbench</span>
+        <span class="material-symbols-outlined text-outline-variant text-[16px]">chevron_right</span>
+        <span class="font-code-sm text-code-sm text-on-surface font-medium truncate" id="header-breadcrumb-label">Dashboard</span>
+      </div>
+
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button class="w-8 h-8 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" id="btn-header-help" title="Documentation & Help" type="button">
+          <span class="material-symbols-outlined text-[20px]">help_outline</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== CANVAS WORKBENCH ==================== -->
+    <main class="w-full pt-14 bg-surface min-h-screen px-space-lg py-space-lg flex-1">
+
+      <!-- ==================== SCREEN 1: DASHBOARD ==================== -->
+      <section class="screen-view active flex-col w-full" id="view-dashboard">
+        <!-- Top Command Context Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-lg gap-space-sm">
+          <div class="flex flex-col">
+            <div class="flex items-center gap-space-xs">
+              <h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Nila TestLab</h1>
+              <span class="inline-flex items-center px-space-xs py-0.5 rounded bg-surface-container text-on-surface-variant font-code-sm text-code-sm uppercase tracking-wide">v2.4.0</span>
+            </div>
+            <p class="font-body-md text-body-md text-on-surface-variant">Generate programming test cases easily.</p>
+          </div>
+          <div class="flex items-center gap-space-sm shrink-0">
+            <button class="inline-flex items-center gap-space-xs px-space-md py-2 rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="btn-quick-focus" type="button">
+              <span class="material-symbols-outlined text-[18px]">add_task</span>
+              <span>Create Test Cases</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary Input Workspace Card -->
+        <div class="w-full bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden">
+          <!-- Configuration Strip -->
+          <div class="px-space-lg py-3 bg-[#F8FAFC] border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-space-sm">
+            <div class="flex items-center gap-space-md min-w-0">
+              <div class="flex items-center gap-space-xs">
+                <label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold" for="language-select">Target Environment</label>
+              </div>
+              <div class="relative inline-block">
+                <select class="appearance-none bg-surface-container-lowest border border-[#CBD5E1] text-on-surface font-code-md text-code-md rounded px-space-md py-1.5 pr-8 hover:border-outline focus:outline-none focus:border-primary-container transition-colors cursor-pointer" id="language-select">
+                  <option value="python">Python 3.11</option>
+                  <option value="cpp">C++ 20 (GCC)</option>
+                  <option value="java">Java 21 (OpenJDK)</option>
+                  <option value="c">C17 (Clang)</option>
+                  <option value="rust">Rust 1.75</option>
+                  <option value="go">Go 1.22</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Telemetry -->
+            <div class="flex items-center gap-space-md text-on-surface-variant font-code-sm text-code-sm">
+              <span class="flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Ready for input
+              </span>
+              <span class="hidden sm:inline-block text-[#CBD5E1]">|</span>
+              <span class="hidden sm:inline-block" id="char-counter">0 chars</span>
+            </div>
+          </div>
+
+          <!-- Active Text Input Area -->
+          <div class="p-space-lg">
+            <label class="sr-only" for="question-input">Programming Lab Exercise Question</label>
+            <textarea class="w-full p-space-md rounded bg-[#F8FAFC] text-on-surface font-code-md text-code-md placeholder:text-outline border border-[#E2E8F0] focus:bg-surface-container-lowest focus:border-primary-container focus:outline-none transition-all resize-y" id="question-input" placeholder="Paste your programming lab exercise question here (e.g. constraints, input/output requirements)..." rows="15"></textarea>
+          </div>
+
+          <!-- File and Action Toolbar -->
+          <div class="px-space-lg py-space-md bg-surface-container-lowest border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-space-md">
+            <!-- Auxiliary File Actions -->
+            <div class="flex flex-wrap items-center gap-space-xs w-full sm:w-auto">
+              <input accept=".pdf" class="hidden" id="file-pdf" onchange="app.handleDashboardFileUpload(this, 'PDF')" type="file"/>
+              <button class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded border border-[#CBD5E1] bg-surface-container-lowest hover:bg-[#F8FAFC] text-on-surface font-label-md text-label-md transition-colors" onclick="document.getElementById('file-pdf').click()" type="button">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">picture_as_pdf</span>
+                <span>Upload PDF</span>
+              </button>
+
+              <input accept="image/*" class="hidden" id="file-image" onchange="app.handleDashboardFileUpload(this, 'Image')" type="file"/>
+              <button class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded border border-[#CBD5E1] bg-surface-container-lowest hover:bg-[#F8FAFC] text-on-surface font-label-md text-label-md transition-colors" onclick="document.getElementById('file-image').click()" type="button">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant">image</span>
+                <span>Upload Image</span>
+              </button>
+
+              <button class="inline-flex items-center gap-space-xs px-space-sm py-1.5 rounded text-on-surface-variant hover:text-error hover:bg-[#FEF2F2] font-label-md text-label-md transition-colors ml-auto sm:ml-0" onclick="document.getElementById('question-input').value=''; document.getElementById('char-counter').textContent='0 chars';" type="button">
+                <span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <!-- Execution CTA -->
+            <div class="flex items-center gap-space-sm w-full sm:w-auto justify-end">
+              <span class="font-code-sm text-code-sm text-on-surface-variant hidden" id="upload-status"></span>
+              <button class="w-full sm:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-2 rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="btn-analyze" type="button">
+                <span>Analyze Question</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational Footer Context -->
+        <div class="mt-space-md flex items-center justify-between text-on-surface-variant px-space-xs font-code-sm text-code-sm">
+          <div class="flex items-center gap-space-md">
+            <span class="inline-flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">terminal</span>
+              Direct AST Parsing Engine
+            </span>
+            <span class="hidden md:inline-flex items-center gap-1 text-outline">
+              Supports stdin/stdout specifications & boundary extraction
+            </span>
+          </div>
+          <div class="flex items-center gap-space-xs">
+            <span>Auto-save draft:</span>
+            <span class="text-tertiary font-semibold" id="draft-status">Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: LAB EXERCISE ==================== -->
+      <section class="screen-view flex-col w-full" id="view-lab-exercise">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm mb-space-lg">
+          <div>
+            <div class="flex items-center gap-space-xs mb-1">
+              <span class="font-code-sm text-code-sm text-primary uppercase font-semibold tracking-wider">Workspace / Lab Configuration</span>
+              <span class="text-outline-variant text-[12px]">•</span>
+              <span class="font-code-sm text-code-sm text-on-surface-variant">Session #8042</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Lab Exercise Input</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Enter the exercise details and constraints to synthesize test cases.</p>
+          </div>
+          <div class="flex items-center gap-space-sm">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container text-on-surface-variant font-code-sm text-code-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+              Parser Engine: v2.4.0
+            </span>
+          </div>
+        </div>
+
+        <form class="space-y-space-lg" id="lab-exercise-form">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-space-md">
+            <!-- Exercise Title -->
+            <div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0]">
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="exercise-title">
+                Exercise Title <span class="text-outline text-body-sm font-normal">(Optional)</span>
+              </label>
+              <div class="relative">
+                <input class="w-full h-10 px-3 rounded bg-surface text-on-surface placeholder:text-outline font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] border border-[#CBD5E1] transition-all" id="exercise-title" name="exercise_title" placeholder="e.g., Dynamic Range Minimum Query with Updates" type="text"/>
+              </div>
+            </div>
+
+            <!-- Target Language -->
+            <div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col justify-between">
+              <label class="block font-label-md text-label-md text-on-surface mb-1.5" for="programming-language">
+                Target Language <span class="text-error text-body-sm font-bold">*</span>
+              </label>
+              <div class="relative">
+                <select class="w-full h-10 px-3 pr-8 rounded bg-surface text-on-surface font-code-md text-code-md border border-[#CBD5E1] appearance-none focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] transition-all cursor-pointer" id="programming-language" name="language" required="">
+                  <option value="python">Python 3 (CPython 3.11)</option>
+                  <option value="c">C (GCC 13.2)</option>
+                  <option value="cpp">C++ (GCC C++20)</option>
+                  <option value="java">Java (OpenJDK 21)</option>
+                  <option value="rust">Rust (1.75 Stable)</option>
+                  <option value="go">Go (1.22)</option>
+                  <option value="javascript">JavaScript (Node.js LTS)</option>
+                  <option value="typescript">TypeScript (5.3 Node)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]">expand_more</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Problem Statement -->
+            <div class="md:col-span-12 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col gap-space-sm">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+                <div>
+                  <label class="block font-label-md text-label-md text-on-surface" for="problem-statement">
+                    Problem Statement <span class="text-error text-body-sm font-bold">*</span>
+                  </label>
+                  <span class="font-body-sm text-body-sm text-on-surface-variant">Include background context, problem specifications, and formal definitions.</span>
+                </div>
+                <div class="flex items-center gap-space-xs self-start sm:self-auto">
+                  <input accept=".pdf" class="hidden" id="pdf-input" onchange="app.handleExerciseFileSelect(this, 'pdf-badge')" type="file"/>
+                  <input accept="image/*" class="hidden" id="image-input" onchange="app.handleExerciseFileSelect(this, 'image-badge')" type="file"/>
+                  <button class="h-8 px-2.5 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-1.5 cursor-pointer" onclick="document.getElementById('pdf-input').click()" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-primary">picture_as_pdf</span>
+                    <span>Upload PDF</span>
+                  </button>
+                  <button class="h-8 px-2.5 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md flex items-center gap-1.5 cursor-pointer" onclick="document.getElementById('image-input').click()" type="button">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">image</span>
+                    <span>Upload Image</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- File Badges -->
+              <div class="hidden flex items-center gap-2 pt-1 pb-0.5" id="file-attachment-bar">
+                <div class="hidden items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-code-sm text-code-sm" id="pdf-badge">
+                  <span class="material-symbols-outlined text-[14px] text-primary">attach_file</span>
+                  <span class="filename font-medium truncate max-w-[180px]">document.pdf</span>
+                  <button class="hover:text-error ml-1 flex items-center" onclick="document.getElementById('pdf-badge').classList.add('hidden')" type="button">
+                    <span class="material-symbols-outlined text-[14px]">close</span>
+                  </button>
+                </div>
+                <div class="hidden items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-code-sm text-code-sm" id="image-badge">
+                  <span class="material-symbols-outlined text-[14px] text-tertiary">attach_file</span>
+                  <span class="filename font-medium truncate max-w-[180px]">capture.png</span>
+                  <button class="hover:text-error ml-1 flex items-center" onclick="document.getElementById('image-badge').classList.add('hidden')" type="button">
+                    <span class="material-symbols-outlined text-[14px]">close</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative">
+                <textarea class="w-full p-3 rounded bg-surface text-on-surface placeholder:text-outline font-body-md text-body-md border border-[#CBD5E1] focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] transition-all resize-y" id="problem-statement" name="problem_statement" placeholder="Enter or paste problem statement..." required="" rows="8"></textarea>
+              </div>
+            </div>
+
+            <!-- Input Format -->
+            <div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block font-label-md text-label-md text-on-surface" for="input-format">Input Format</label>
+                <span class="font-code-sm text-code-sm text-outline">stdin</span>
+              </div>
+              <textarea class="w-full flex-1 p-2.5 rounded bg-surface text-on-surface placeholder:text-outline font-code-md text-code-md border border-[#CBD5E1] focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] transition-all resize-none" id="input-format" name="input_format" placeholder="First line contains integer N denoting array length. Next line contains N space-separated integers..." rows="4"></textarea>
+            </div>
+
+            <!-- Output Format -->
+            <div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block font-label-md text-label-md text-on-surface" for="output-format">Output Format</label>
+                <span class="font-code-sm text-code-sm text-outline">stdout</span>
+              </div>
+              <textarea class="w-full flex-1 p-2.5 rounded bg-surface text-on-surface placeholder:text-outline font-code-md text-code-md border border-[#CBD5E1] focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] transition-all resize-none" id="output-format" name="output_format" placeholder="Single integer denoting maximum subarray sum, or -1 if no valid window exists..." rows="4"></textarea>
+            </div>
+
+            <!-- Constraints -->
+            <div class="md:col-span-4 bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col">
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="block font-label-md text-label-md text-on-surface" for="constraints">Constraints</label>
+                <span class="font-code-sm text-code-sm text-outline">bounds</span>
+              </div>
+              <textarea class="w-full flex-1 p-2.5 rounded bg-surface text-on-surface placeholder:text-outline font-code-md text-code-md border border-[#CBD5E1] focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#2563eb] transition-all resize-none" id="constraints" name="constraints" placeholder="1 <= N <= 10^5&#10;-10^9 <= A[i] <= 10^9&#10;Time Limit: 2.0s" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-space-sm pt-space-xs pb-space-lg">
+            <div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+              <span class="material-symbols-outlined text-[16px] text-tertiary-container">verified</span>
+              <span>Deterministic Rule Engine Ready</span>
+            </div>
+            <div class="flex items-center gap-space-sm w-full sm:w-auto">
+              <button class="flex-1 sm:flex-initial h-10 px-5 rounded bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md text-center cursor-pointer" onclick="document.getElementById('lab-exercise-form').reset()" type="button">
+                Clear
+              </button>
+              <button class="flex-1 sm:flex-initial h-10 px-6 rounded bg-primary-container text-on-primary hover:bg-primary shadow-sm transition-all font-label-md text-label-md flex items-center justify-center gap-2 cursor-pointer" id="submit-btn" type="submit">
+                <span>Analyze Question</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== SCREEN 3: QUESTION ANALYSIS ==================== -->
+      <section class="screen-view flex-col w-full gap-space-lg" id="view-question-analysis">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-high text-primary font-medium tracking-wide">AST: PARSED</span>
+              <span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">LAB EXERCISE #4092</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Question Analysis</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Review extracted parameters and verified constraints from the submitted question.
+            </p>
+          </div>
+          <div class="flex items-center gap-space-sm shrink-0">
+            <button class="px-space-md h-9 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1.5" id="btn-toggle-edit-summary" type="button">
+              <span class="material-symbols-outlined text-[18px]">edit_note</span>
+              <span>Edit Details</span>
+            </button>
+            <a class="px-space-md h-9 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1.5" href="#test-case-generator">
+              <span>Proceed to Test Case Generator</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-surface-container-low px-space-md py-space-sm flex items-center gap-space-sm shadow-sm border border-[#E2E8F0]">
+          <span class="material-symbols-outlined text-primary text-[20px] shrink-0">verified_user</span>
+          <p class="font-body-md text-body-md text-on-surface flex-1">
+            If details are missing or ambiguous, correct them below before generating test cases.
+          </p>
+          <div class="flex items-center gap-1 shrink-0 font-code-sm text-code-sm text-outline">
+            <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+            Deterministic Spec Check
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+          <div class="lg:col-span-8 flex flex-col gap-space-lg">
+            <!-- Problem Summary -->
+            <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+              <div class="flex items-center justify-between pb-space-xs">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]">description</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Problem Summary</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-outline">Source: Parsed Docstring</span>
+              </div>
+              <div class="font-body-md text-body-md text-on-surface leading-relaxed bg-surface-container-low/50 p-space-sm rounded" id="summary-display">
+                Given an integer array <code class="font-code-sm text-code-sm px-1 py-0.5 rounded bg-surface-container text-primary font-semibold">nums</code> and an integer <code class="font-code-sm text-code-sm px-1 py-0.5 rounded bg-surface-container text-primary font-semibold">k</code>, return the maximum average value of a contiguous subarray whose length is equal to <code class="font-code-sm text-code-sm px-1 py-0.5 rounded bg-surface-container text-primary font-semibold">k</code>. Any calculated answer with a calculation discrepancy less than <code class="font-code-sm text-code-sm px-1 py-0.5 rounded bg-surface-container text-primary font-semibold">10⁻⁵</code> will be accepted as valid.
+              </div>
+              <textarea class="hidden w-full font-body-md text-body-md text-on-surface bg-surface p-space-sm rounded outline-none border border-[#CBD5E1] shadow-sm resize-y min-h-[96px]" id="summary-edit"></textarea>
+            </div>
+
+            <!-- Input Variables & Data Types -->
+            <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] overflow-hidden flex flex-col">
+              <div class="p-space-md flex items-center justify-between bg-surface-container-low/40 border-b border-[#E2E8F0]">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Input Variables & Data Types</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-on-surface-variant font-medium">3 Variables Extracted</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left font-body-md text-body-md">
+                  <thead>
+                    <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+                      <th class="py-2.5 px-space-md font-semibold">Variable</th>
+                      <th class="py-2.5 px-space-md font-semibold">Detected Type</th>
+                      <th class="py-2.5 px-space-md font-semibold">Domain / Range</th>
+                      <th class="py-2.5 px-space-md font-semibold text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="text-on-surface divide-y-0" id="analysis-variables-tbody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Input & Output Specs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+              <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-on-surface-variant text-[18px]">input</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Input Specification</span>
+                </div>
+                <div class="bg-surface-container-low p-space-sm rounded flex flex-col gap-1 font-code-sm text-code-sm">
+                  <div class="text-outline uppercase text-[10px] font-semibold tracking-wider">Format Standard</div>
+                  <div class="text-on-surface font-medium">Standard stdin / Function arguments:</div>
+                  <div class="text-primary font-semibold">maxAverageSubarray(nums: List[int], k: int)</div>
+                  <div class="mt-2 text-on-surface-variant text-body-sm font-body-sm leading-normal">
+                    Input array comma-separated without trailing delimiter. Sequence bounds are invariant.
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-on-surface-variant text-[18px]">output</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Output Specification</span>
+                </div>
+                <div class="bg-surface-container-low p-space-sm rounded flex flex-col gap-1 font-code-sm text-code-sm">
+                  <div class="text-outline uppercase text-[10px] font-semibold tracking-wider">Return Value</div>
+                  <div class="text-on-surface font-medium">Floating point scalar:</div>
+                  <div class="text-tertiary font-semibold">double precision float</div>
+                  <div class="mt-2 text-on-surface-variant text-body-sm font-body-sm leading-normal">
+                    Precision verified up to 5 fractional digits. Must not round to integer representation.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-space-lg">
+            <!-- Algorithmic Pattern -->
+            <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">Identified Algorithmic Pattern</span>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded bg-surface-container text-primary font-headline-sm text-headline-sm font-semibold tracking-tight" id="analysis-pattern-badge">
+                  Array Iteration / Sliding Window
+                </span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant" id="analysis-pattern-desc">
+                Structural analysis detected continuous subarray boundary tracking over fixed window size <span class="font-code-sm text-code-sm text-on-surface font-semibold">k</span>.
+              </p>
+            </div>
+
+            <!-- Constraints -->
+            <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[18px]">rule</span>
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Constraints</span>
+                </div>
+                <span class="font-code-sm text-code-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-medium">3 Validated</span>
+              </div>
+              <ul class="flex flex-col gap-2 pt-1" id="analysis-constraints-list">
+                <!-- Dynamically populated -->
+              </ul>
+            </div>
+
+            <!-- Assumptions -->
+            <div class="rounded-xl bg-surface-container-lowest shadow-sm border border-[#E2E8F0] p-space-md flex flex-col gap-space-sm">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary text-[18px]">assignment_turned_in</span>
+                <span class="font-headline-sm text-headline-sm text-on-surface">Assumptions Requiring Confirmation</span>
+              </div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">
+                Confirm or toggle inferred assumptions to configure test matrix synthesis.
+              </p>
+              <div class="flex flex-col gap-2 pt-1">
+                <label class="flex items-start gap-3 p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+                  <input checked="" class="mt-0.5 h-4 w-4 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+                  <div class="flex flex-col">
+                    <span class="font-label-md text-label-md text-on-surface font-medium">Negative Sum Windows Allowed</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Array may evaluate to strictly negative optimal average.</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+                  <input checked="" class="mt-0.5 h-4 w-4 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+                  <div class="flex flex-col">
+                    <span class="font-label-md text-label-md text-on-surface font-medium">Strict Contiguity</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Elements must be adjacent in original sequence order.</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-space-sm rounded bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer select-none">
+                  <input checked="" class="mt-0.5 h-4 w-4 rounded accent-primary cursor-pointer shrink-0" type="checkbox"/>
+                  <div class="flex flex-col">
+                    <span class="font-label-md text-label-md text-on-surface font-medium">Single Element Boundary when k = 1</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Subarray length can degrade to single unit evaluation.</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-space-sm pb-space-lg">
+          <div class="flex items-center gap-2 text-outline font-code-sm text-code-sm">
+            <span class="material-symbols-outlined text-[16px]">info</span>
+            <span>Test engine will synthesize corner, boundary, and fuzz cases based on these parameters.</span>
+          </div>
+          <div class="flex items-center gap-space-sm">
+            <a class="px-space-md h-9 rounded bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors shadow-sm flex items-center gap-1.5" href="#test-case-generator">
+              <span>Proceed to Test Case Generator</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 4: TEST CASE GENERATOR ==================== -->
+      <section class="screen-view flex-col w-full" id="view-test-case-generator">
+        <div class="max-w-4xl mx-auto w-full flex flex-col gap-space-lg">
+          <!-- Header Section -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-sm pb-space-sm">
+            <div class="space-y-1">
+              <div class="flex items-center gap-space-xs text-primary font-code-sm text-code-sm uppercase tracking-wider font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+                <span>Suite Orchestration</span>
+              </div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Test Case Generator</h1>
+              <p class="font-body-md text-body-md text-on-surface-variant">Configure rule-based generation categories and test suite parameters.</p>
+            </div>
+            <div class="flex items-center gap-space-xs self-start md:self-auto bg-surface-container px-3 py-1.5 rounded text-on-surface font-code-sm text-code-sm">
+              <span class="material-symbols-outlined text-[16px] text-primary">terminal</span>
+              <span class="text-on-surface-variant">Target Spec:</span>
+              <span class="font-semibold text-primary">K-Sum-Subarray.spec</span>
+            </div>
+          </div>
+
+          <!-- Main Config Card -->
+          <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] p-space-lg flex flex-col gap-space-lg">
+            <!-- Category Selection Area -->
+            <div class="flex flex-col gap-space-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline-sm text-headline-sm text-on-surface">Categories & Sampling Bounds</span>
+                  <span class="font-code-sm text-code-sm bg-surface-container-low text-on-surface-variant px-2 py-0.5 rounded">5 rulesets available</span>
+                </div>
+                <button class="font-label-md text-label-md text-primary hover:text-primary-container transition-colors" id="toggle-all-btn" type="button">
+                  Deselect All
+                </button>
+              </div>
+
+              <div class="flex flex-col gap-space-xs" id="categories-container">
+                <!-- Category 1: Basic -->
+                <div class="category-row group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg gap-space-sm" data-category="basic">
+                  <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <label class="relative flex items-center justify-center cursor-pointer shrink-0 mt-0.5 sm:mt-0">
+                      <input checked="" class="category-checkbox sr-only peer" data-target="count-basic" type="checkbox"/>
+                      <div class="w-4 h-4 rounded bg-surface-container-lowest peer-checked:bg-primary transition-all flex items-center justify-center text-on-primary">
+                        <span class="material-symbols-outlined text-[14px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                      </div>
+                    </label>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md text-on-surface font-semibold truncate">Basic Test Cases</span>
+                        <span class="font-code-sm text-code-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-medium">rule: nominal_eval</span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Standard nominal problem assertions and functional baselines</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 shrink-0 sm:self-center self-end">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Count</span>
+                    <div class="flex items-center bg-surface-container-lowest rounded p-1 shadow-sm border border-[#CBD5E1]">
+                      <button class="btn-step-dec w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-basic" type="button">
+                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <input class="category-count w-12 text-center font-code-sm text-code-sm font-semibold bg-transparent text-on-surface focus:outline-none [appearance:textfield]" id="count-basic" max="100" min="1" type="number" value="5"/>
+                      <button class="btn-step-inc w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-basic" type="button">
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Category 2: Boundary -->
+                <div class="category-row group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg gap-space-sm" data-category="boundary">
+                  <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <label class="relative flex items-center justify-center cursor-pointer shrink-0 mt-0.5 sm:mt-0">
+                      <input checked="" class="category-checkbox sr-only peer" data-target="count-boundary" type="checkbox"/>
+                      <div class="w-4 h-4 rounded bg-surface-container-lowest peer-checked:bg-primary transition-all flex items-center justify-center text-on-primary">
+                        <span class="material-symbols-outlined text-[14px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                      </div>
+                    </label>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md text-on-surface font-semibold truncate">Boundary Test Cases</span>
+                        <span class="font-code-sm text-code-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-medium">rule: limit_constraints</span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Minimum and maximum constraint limits (e.g. N=1, N=10^5, INT_MAX)</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 shrink-0 sm:self-center self-end">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Count</span>
+                    <div class="flex items-center bg-surface-container-lowest rounded p-1 shadow-sm border border-[#CBD5E1]">
+                      <button class="btn-step-dec w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-boundary" type="button">
+                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <input class="category-count w-12 text-center font-code-sm text-code-sm font-semibold bg-transparent text-on-surface focus:outline-none [appearance:textfield]" id="count-boundary" max="100" min="1" type="number" value="4"/>
+                      <button class="btn-step-inc w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-boundary" type="button">
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Category 3: Edge -->
+                <div class="category-row group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg gap-space-sm" data-category="edge">
+                  <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <label class="relative flex items-center justify-center cursor-pointer shrink-0 mt-0.5 sm:mt-0">
+                      <input checked="" class="category-checkbox sr-only peer" data-target="count-edge" type="checkbox"/>
+                      <div class="w-4 h-4 rounded bg-surface-container-lowest peer-checked:bg-primary transition-all flex items-center justify-center text-on-primary">
+                        <span class="material-symbols-outlined text-[14px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                      </div>
+                    </label>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md text-on-surface font-semibold truncate">Edge Test Cases</span>
+                        <span class="font-code-sm text-code-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-medium">rule: singularity_check</span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Zero values, empty/single element arrays, and polarity reversals</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 shrink-0 sm:self-center self-end">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Count</span>
+                    <div class="flex items-center bg-surface-container-lowest rounded p-1 shadow-sm border border-[#CBD5E1]">
+                      <button class="btn-step-dec w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-edge" type="button">
+                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <input class="category-count w-12 text-center font-code-sm text-code-sm font-semibold bg-transparent text-on-surface focus:outline-none [appearance:textfield]" id="count-edge" max="100" min="1" type="number" value="3"/>
+                      <button class="btn-step-inc w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-edge" type="button">
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Category 4: Invalid -->
+                <div class="category-row group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg gap-space-sm" data-category="invalid">
+                  <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <label class="relative flex items-center justify-center cursor-pointer shrink-0 mt-0.5 sm:mt-0">
+                      <input checked="" class="category-checkbox sr-only peer" data-target="count-invalid" type="checkbox"/>
+                      <div class="w-4 h-4 rounded bg-surface-container-lowest peer-checked:bg-primary transition-all flex items-center justify-center text-on-primary">
+                        <span class="material-symbols-outlined text-[14px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                      </div>
+                    </label>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md text-on-surface font-semibold truncate">Invalid Input Test Cases</span>
+                        <span class="font-code-sm text-code-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-medium">rule: defensive_guard</span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Malformed data, negative indices, overflow sequences, defensive checks</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 shrink-0 sm:self-center self-end">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Count</span>
+                    <div class="flex items-center bg-surface-container-lowest rounded p-1 shadow-sm border border-[#CBD5E1]">
+                      <button class="btn-step-dec w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-invalid" type="button">
+                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <input class="category-count w-12 text-center font-code-sm text-code-sm font-semibold bg-transparent text-on-surface focus:outline-none [appearance:textfield]" id="count-invalid" max="100" min="1" type="number" value="2"/>
+                      <button class="btn-step-inc w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-invalid" type="button">
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Category 5: Random -->
+                <div class="category-row group flex flex-col sm:flex-row sm:items-center justify-between p-3.5 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg gap-space-sm" data-category="random">
+                  <div class="flex items-start sm:items-center gap-3.5 min-w-0">
+                    <label class="relative flex items-center justify-center cursor-pointer shrink-0 mt-0.5 sm:mt-0">
+                      <input checked="" class="category-checkbox sr-only peer" data-target="count-random" type="checkbox"/>
+                      <div class="w-4 h-4 rounded bg-surface-container-lowest peer-checked:bg-primary transition-all flex items-center justify-center text-on-primary">
+                        <span class="material-symbols-outlined text-[14px] font-bold opacity-0 peer-checked:opacity-100 transition-opacity">check</span>
+                      </div>
+                    </label>
+                    <div class="flex flex-col min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-label-md text-label-md text-on-surface font-semibold truncate">Random Test Cases</span>
+                        <span class="font-code-sm text-code-sm px-1.5 py-0.5 bg-surface-container rounded text-on-surface-variant font-medium">rule: pseudo_vector</span>
+                      </div>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Deterministic seeded pseudorandom vectors to stress test heuristic branches</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-2 shrink-0 sm:self-center self-end">
+                    <span class="font-label-sm text-label-sm text-on-surface-variant mr-1">Count</span>
+                    <div class="flex items-center bg-surface-container-lowest rounded p-1 shadow-sm border border-[#CBD5E1]">
+                      <button class="btn-step-dec w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-random" type="button">
+                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                      </button>
+                      <input class="category-count w-12 text-center font-code-sm text-code-sm font-semibold bg-transparent text-on-surface focus:outline-none [appearance:textfield]" id="count-random" max="100" min="1" type="number" value="6"/>
+                      <button class="btn-step-inc w-6 h-6 flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded transition-colors" data-target="count-random" type="button">
+                        <span class="material-symbols-outlined text-[16px]">add</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Controls & Param Bar -->
+            <div class="bg-surface-container-low rounded-lg p-space-md flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+              <div class="flex flex-wrap items-center gap-space-lg">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Total Output:</span>
+                  <div class="flex items-baseline gap-1">
+                    <span class="font-headline-md text-headline-md text-primary font-bold" id="total-cases-counter">20</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">vectors</span>
+                  </div>
+                </div>
+                <div class="h-6 w-px bg-surface-variant hidden md:block"></div>
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                  <div class="relative">
+                    <input checked="" class="sr-only peer" id="avoid-duplicates" type="checkbox"/>
+                    <div class="w-8 h-4 bg-surface-dim rounded-full peer peer-checked:bg-primary transition-colors"></div>
+                    <div class="dot absolute left-0.5 top-0.5 bg-surface-container-lowest w-3 h-3 rounded-full transition-transform peer-checked:translate-x-4"></div>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface">Avoid Duplicate Cases</span>
+                </label>
+              </div>
+
+              <!-- PRNG Seed -->
+              <div class="flex items-center gap-space-xs self-start md:self-auto">
+                <label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider shrink-0" for="generator-seed">PRNG Seed:</label>
+                <div class="relative flex items-center">
+                  <input class="h-9 w-28 bg-surface-container-lowest text-on-surface font-code-sm text-code-sm px-2.5 rounded border border-[#CBD5E1] shadow-sm focus:outline-none focus:ring-1 focus:ring-primary uppercase" id="generator-seed" type="text" value="0x7E3F1A"/>
+                  <button class="absolute right-1 text-on-surface-variant hover:text-primary transition-colors p-1" id="randomize-seed-btn" title="Generate New Seed" type="button">
+                    <span class="material-symbols-outlined text-[16px]">refresh</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-space-sm pt-space-xs">
+              <div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+                <span class="material-symbols-outlined text-[18px] text-tertiary">verified_user</span>
+                <span>Matrix generation runs sandboxed in local WebWorker isolation.</span>
+              </div>
+              <button class="w-full sm:w-auto h-11 px-space-lg bg-primary hover:bg-primary-container text-on-primary rounded font-label-md text-label-md font-semibold transition-all shadow-sm flex items-center justify-center gap-2 active:scale-[0.98]" id="generate-suite-btn" type="button">
+                <span class="material-symbols-outlined text-[20px]">bolt</span>
+                <span>Generate Test Cases</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Micro Specs Reference Accordion -->
+          <div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm border border-[#E2E8F0] flex items-center justify-between text-on-surface-variant">
+            <div class="flex items-center gap-space-sm">
+              <span class="material-symbols-outlined text-outline text-[20px]">data_object</span>
+              <span class="font-body-sm text-body-sm">
+                <strong class="font-medium text-on-surface">Active Bounds:</strong> Max Array Length: <span class="font-code-sm text-code-sm">100,000</span> | Value Range: <span class="font-code-sm text-code-sm">[-10^9, 10^9]</span> | Types: <span class="font-code-sm text-code-sm">int[], int</span>
+              </span>
+            </div>
+            <span class="font-label-sm text-label-sm text-primary uppercase font-semibold">Strict Typing</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 5: TEST CASE VIEWER ==================== -->
+      <section class="screen-view flex-col w-full space-y-space-lg" id="view-test-case-viewer">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div class="space-y-space-xs">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-code-sm text-code-sm uppercase tracking-wider text-primary font-semibold">Test Matrix</span>
+              <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+              <span class="font-code-sm text-code-sm text-on-surface-variant">v2.4 Output Engine</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Test Case Viewer</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+              Inspect, filter, and export generated test vectors. Review boundary coverage and assertion definitions.
+            </p>
+          </div>
+          <div class="flex items-center gap-space-xs self-start md:self-auto">
+            <button aria-pressed="false" class="inline-flex items-center gap-space-xs px-3 py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" id="toggle-preview-btn" type="button">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+              <span id="preview-btn-label">Preview Row Layout</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] p-space-md space-y-space-md">
+          <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+            <div class="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-[18px]">search</span>
+                <input class="w-full h-10 pl-9 pr-3 rounded bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none transition-colors border border-[#CBD5E1]" id="viewer-search-input" placeholder="Search test cases..." type="text"/>
+              </div>
+              <div class="relative shrink-0">
+                <select class="w-full sm:w-auto h-10 pl-3 pr-8 rounded bg-surface-container-low text-on-surface font-label-md text-label-md appearance-none cursor-pointer focus:bg-surface-container-lowest focus:outline-none transition-colors border border-[#CBD5E1]" id="viewer-category-filter">
+                  <option>All Categories</option>
+                  <option>Basic</option>
+                  <option>Boundary</option>
+                  <option>Edge</option>
+                  <option>Invalid</option>
+                  <option>Random</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2.5 top-2.5 pointer-events-none text-on-surface-variant text-[18px]">expand_more</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-space-xs justify-end shrink-0 pt-space-xs lg:pt-0">
+              <span class="font-code-sm text-code-sm text-on-surface-variant mr-1 hidden xl:inline">Export:</span>
+              <button class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" id="btn-export-pdf" title="Export as PDF" type="button">
+                <span class="material-symbols-outlined text-[16px] text-error">picture_as_pdf</span>
+                <span>Export PDF</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" id="btn-export-csv" title="Export as CSV" type="button">
+                <span class="material-symbols-outlined text-[16px] text-primary">grid_on</span>
+                <span>Export CSV</span>
+              </button>
+              <button class="inline-flex items-center gap-1.5 h-9 px-3 rounded bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" id="btn-export-excel" title="Export as Excel" type="button">
+                <span class="material-symbols-outlined text-[16px] text-tertiary">table_chart</span>
+                <span>Export Excel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded">
+            <table class="w-full text-left table-fixed min-w-[760px]">
+              <thead>
+                <tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md">
+                  <th class="w-32 py-3 px-4 font-semibold uppercase tracking-wider font-code-sm text-code-sm">Test Case ID</th>
+                  <th class="w-32 py-3 px-4 font-semibold">Category</th>
+                  <th class="w-48 py-3 px-4 font-semibold">Input</th>
+                  <th class="w-48 py-3 px-4 font-semibold">Expected Output</th>
+                  <th class="py-3 px-4 font-semibold">Explanation</th>
+                  <th class="w-28 py-3 px-4 text-right font-semibold">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-main-body">
+                <!-- Preview Row Sample -->
+                <tr class="hidden bg-surface-container-lowest hover:bg-surface-container-low transition-colors" id="sample-row">
+                  <td class="py-3.5 px-4 font-code-md text-code-md font-medium text-primary">
+                    TC_001_BND
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded font-code-sm text-code-sm bg-surface-container text-on-surface font-medium">
+                      Boundary
+                    </span>
+                  </td>
+                  <td class="py-3.5 px-4 font-code-md text-code-md text-on-surface">
+                    <span class="bg-surface-container px-2 py-0.5 rounded">n = 0</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-code-md text-code-md text-on-surface">
+                    <span class="bg-surface-container px-2 py-0.5 rounded">return 1</span>
+                  </td>
+                  <td class="py-3.5 px-4 font-body-sm text-body-sm text-on-surface-variant truncate">
+                    Edge condition zero check for base mathematical identity (0! = 1).
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <div class="flex items-center justify-end gap-1">
+                      <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Copy Vector" type="button">
+                        <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                      </button>
+                      <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Edit Parameters" type="button">
+                        <span class="material-symbols-outlined text-[16px]">edit</span>
+                      </button>
+                      <button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-error hover:bg-error-container transition-colors" title="Delete Vector" type="button">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Empty State -->
+                <tr id="empty-state-row">
+                  <td class="py-20 px-4" colspan="6">
+                    <div class="flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-space-md">
+                      <div class="w-14 h-14 rounded-xl bg-surface-container-low flex items-center justify-center text-outline">
+                        <span class="material-symbols-outlined text-[32px]">folder_open</span>
+                      </div>
+                      <div class="space-y-1">
+                        <h3 class="font-headline-sm text-headline-sm text-on-surface">No test cases generated yet</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                          Configure and generate test cases in the Test Case Generator to review and export vectors.
+                        </p>
+                      </div>
+                      <a class="inline-flex items-center gap-space-xs px-space-md py-2 rounded bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors shadow-sm" href="#test-case-generator">
+                        <span class="material-symbols-outlined text-[18px]">add_circle</span>
+                        <span>Go to Generator</span>
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex items-center justify-between pt-space-xs text-on-surface-variant font-code-sm text-code-sm border-t border-[#F1F5F9]">
+            <div class="flex items-center gap-space-xs">
+              <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+              <span id="vector-count-display">0 test vectors loaded</span>
+            </div>
+            <div>
+              <span>Encoding: UTF-8</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 6: CODE PLAYGROUND ==================== -->
+      <section class="screen-view flex-col w-full" id="view-code-playground">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mb-space-md">
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-space-xs mb-1">
+              <span class="font-code-sm text-code-sm text-primary uppercase font-semibold tracking-wider">Workspace / Runner</span>
+              <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+              <span class="font-code-sm text-code-sm text-tertiary flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary-container animate-pulse"></span>
+                Ready
+              </span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Code Playground</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Write or paste solution code to test against generated test cases.</p>
+          </div>
+
+          <div class="flex items-center flex-wrap gap-space-sm bg-surface-container-lowest p-space-xs rounded-xl shadow-sm border border-[#E2E8F0]">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-2.5 text-primary text-[18px] pointer-events-none">code_blocks</span>
+              <select class="font-code-sm text-code-sm font-medium pl-8 pr-8 py-1.5 bg-surface-container-low text-on-surface rounded appearance-none cursor-pointer focus:outline-none focus:bg-surface-container transition-colors" id="languageSelect">
+                <option value="python">Python 3.11</option>
+                <option selected="" value="cpp">C++17</option>
+                <option value="java">Java 21</option>
+                <option value="c">C (GCC 12)</option>
+                <option value="rust">Rust 1.75</option>
+                <option value="go">Go 1.22</option>
+                <option value="typescript">TypeScript 5.3</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-2 text-on-surface-variant text-[16px] pointer-events-none">expand_more</span>
+            </div>
+            <div class="h-4 w-px bg-surface-variant"></div>
+            <button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" id="clearCodeBtn" type="button">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">delete_outline</span>
+              <span>Clear Code</span>
+            </button>
+            <button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors" id="resetCodeBtn" type="button">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant">restart_alt</span>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md w-full items-start">
+          <!-- Editor (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden min-h-[620px] flex-1">
+            <div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low select-none border-b border-[#E2E8F0]">
+              <div class="flex items-center gap-space-sm">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-surface-dim"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-surface-dim"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-surface-dim"></span>
+                </div>
+                <span class="font-code-sm text-code-sm font-medium text-on-surface ml-2" id="tabFilename">solution.cpp</span>
+                <span class="font-label-sm text-label-sm uppercase px-1.5 py-0.5 rounded bg-surface-container text-on-surface-variant">UTF-8</span>
+              </div>
+              <div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+                <span id="editorStats">Ln 1, Col 1</span>
+              </div>
+            </div>
+
+            <div class="relative flex flex-1 w-full bg-surface-container-lowest min-h-[570px] overflow-hidden">
+              <div class="w-12 py-3 bg-surface-container-low/40 select-none text-right pr-3 font-code-sm text-code-sm text-outline flex flex-col gap-0 leading-[22px]" id="gutterNumbers">
+                <span>1</span>
+              </div>
+              <div class="relative flex-1 h-full min-h-[570px]">
+                <textarea class="w-full h-full min-h-[570px] resize-none p-3 font-code-sm text-code-sm leading-[22px] bg-transparent text-on-surface placeholder:text-outline focus:outline-none border-none outline-none font-normal" id="codeEditor" placeholder="// Write or paste your solution here..." spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stdin / Stdout (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-space-md min-h-[620px]">
+            <!-- STDIN -->
+            <div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden flex-1">
+              <div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low select-none border-b border-[#E2E8F0]">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-primary">input</span>
+                  <span class="font-label-md text-label-md font-semibold text-on-surface">STDIN</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-outline">standard input</span>
+              </div>
+              <div class="p-space-sm flex-1 flex flex-col">
+                <textarea class="w-full flex-1 min-h-[140px] resize-none p-2.5 font-code-sm text-code-sm bg-surface rounded text-on-surface placeholder:text-outline focus:outline-none border border-[#CBD5E1] leading-relaxed" id="stdinInput" placeholder="Standard input will appear here or can be entered manually..." spellcheck="false"></textarea>
+              </div>
+            </div>
+
+            <!-- STDOUT -->
+            <div class="flex flex-col bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden flex-[1.4]">
+              <div class="flex items-center justify-between px-space-md py-2.5 bg-surface-container-low select-none border-b border-[#E2E8F0]">
+                <div class="flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px] text-tertiary">terminal</span>
+                  <span class="font-label-md text-label-md font-semibold text-on-surface">STDOUT</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="hidden font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium" id="execBadge"></span>
+                  <button class="text-on-surface-variant hover:text-on-surface transition-colors flex items-center" id="clearOutputBtn" title="Clear Console" type="button">
+                    <span class="material-symbols-outlined text-[16px]">clear_all</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-space-md flex-1 flex flex-col overflow-auto font-code-sm text-code-sm leading-relaxed text-on-surface bg-surface-container-lowest" id="stdoutContainer">
+                <div class="flex-1 flex flex-col items-center justify-center text-center p-space-md select-none" id="stdoutPlaceholder">
+                  <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-outline-variant mb-space-sm">
+                    <span class="material-symbols-outlined text-[22px]">play_disabled</span>
+                  </div>
+                  <p class="font-body-md text-body-md text-outline">Output will appear here after execution.</p>
+                  <span class="font-code-sm text-code-sm text-outline-variant mt-1">Ready for compilation & run</span>
+                </div>
+                <pre class="hidden whitespace-pre-wrap font-code-sm text-code-sm text-on-surface selection:bg-primary-fixed" id="stdoutText"></pre>
+              </div>
+            </div>
+
+            <!-- Run CTA -->
+            <div class="flex items-center justify-between p-space-md bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0]">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[18px] text-tertiary shrink-0">shield</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-label-md text-label-md text-on-surface font-medium truncate">Local sandbox runner</span>
+                  <span class="font-code-sm text-code-sm text-outline truncate">Isolated container • 2.0s limit</span>
+                </div>
+              </div>
+              <button class="flex items-center gap-2 px-space-md py-2.5 rounded bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary-container shadow-sm transition-all active:scale-[0.98] shrink-0" id="runCodeBtn" type="button">
+                <span class="material-symbols-outlined text-[18px]" id="runIcon">play_arrow</span>
+                <span id="runText">Run Code</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 7: TEST EXECUTION ==================== -->
+      <section class="screen-view flex-col w-full gap-space-lg" id="view-test-execution">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div class="flex flex-col gap-space-xs">
+            <div class="flex items-center gap-space-xs">
+              <span class="font-code-sm text-code-sm text-primary tracking-wider uppercase font-semibold">Verification Pipeline</span>
+              <span class="text-on-surface-variant text-[12px]">•</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Session #4092-ENG</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">Test Execution</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Execute student solutions against verified test cases in an isolated evaluation harness.</p>
+          </div>
+          <div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-xl shadow-sm border border-[#E2E8F0]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-code-sm text-code-sm text-on-surface font-medium">Cluster: us-east-worker-04</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-space-md px-space-md py-space-sm bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0]">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
+              <span class="material-symbols-outlined text-[18px]">verified_user</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label-md text-label-md text-on-surface font-semibold">Safe Isolated Execution Mode</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant truncate">Local WebWorker / WebAssembly sandbox active. Backend execution cluster status: <span class="font-medium text-emerald-600">Ready</span>.</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-xs shrink-0">
+            <span class="font-code-sm text-code-sm bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">v8-isolate 12.4.2</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+          <!-- Left: Solution Source (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-space-md">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col gap-space-md">
+              <div class="flex flex-wrap items-center justify-between gap-space-sm">
+                <div class="flex items-center gap-space-sm">
+                  <span class="font-label-md text-label-md text-on-surface font-semibold">Solution Source</span>
+                  <div class="relative inline-block">
+                    <select class="font-code-sm text-code-sm bg-surface-container-low text-on-surface pl-2 pr-7 py-1 rounded cursor-pointer focus:outline-none focus:bg-surface-container appearance-none transition-colors border border-[#CBD5E1]" id="runtime-language">
+                      <option value="python">Python 3.11.4</option>
+                      <option value="javascript">Node.js 20 LTS</option>
+                      <option value="cpp">C++ 20 (GCC 13)</option>
+                      <option value="java">Java 21 (OpenJDK)</option>
+                    </select>
+                    <span class="material-symbols-outlined absolute right-1.5 top-1.5 pointer-events-none text-[14px] text-on-surface-variant">expand_more</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-space-xs">
+                  <button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary hover:text-on-primary-fixed-variant bg-surface-container hover:bg-surface-container-high px-2.5 py-1 rounded transition-colors" id="btn-sync-playground" type="button">
+                    <span class="material-symbols-outlined text-[14px]">sync</span>
+                    <span>Sync from Playground</span>
+                  </button>
+                  <button class="inline-flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface bg-surface-container-low hover:bg-surface-container px-2.5 py-1 rounded transition-colors" id="btn-reset-code-exec" type="button">
+                    <span class="material-symbols-outlined text-[14px]">restart_alt</span>
+                    <span>Reset</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="relative flex flex-col bg-surface-container-low rounded-lg overflow-hidden border border-[#CBD5E1]">
+                <div class="flex items-center justify-between px-space-md py-1.5 bg-surface-container text-on-surface-variant text-[11px] font-code-sm">
+                  <span class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[14px]">terminal</span>
+                    <span id="editor-file-label">solution.py</span>
+                  </span>
+                  <span class="text-on-surface-variant">Ready (ReadOnly preview / Direct edit)</span>
+                </div>
+                <div class="flex min-h-[300px] max-h-[460px] overflow-hidden">
+                  <div class="w-10 select-none bg-surface-container-low py-3 flex flex-col items-center font-code-sm text-code-sm text-outline">
+                    <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span>
+                    <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span>
+                  </div>
+                  <textarea class="w-full h-full p-3 font-code-md text-code-md bg-transparent text-on-surface focus:outline-none resize-none leading-relaxed border-none" id="code-submission-editor" placeholder="# Enter solution source code here" spellcheck="false">def find_max_average(nums: list[int], k: int) -> float:
+    """Finds maximum contiguous subarray mean of length k."""
+    curr_sum = sum(nums[:k])
+    max_sum = curr_sum
+    for i in range(k, len(nums)):
+        curr_sum += nums[i] - nums[i - k]
+        if curr_sum > max_sum:
+            max_sum = curr_sum
+    return max_sum / k
+</textarea>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-space-xs">
+                <div class="flex items-center gap-space-xs text-on-surface-variant font-code-sm text-code-sm">
+                  <span class="material-symbols-outlined text-[16px]">info</span>
+                  <span>Memory limit: 128MB • CPU wall time: 2.0s</span>
+                </div>
+                <span class="font-code-sm text-code-sm text-on-surface-variant" id="char-counter-exec">272 chars</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Test Matrix Selector (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-space-md">
+            <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-[#E2E8F0] flex flex-col gap-space-md">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary text-[18px]">checklist</span>
+                  <span class="font-label-md text-label-md text-on-surface font-semibold">Test Matrix Selector</span>
+                </div>
+                <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium" id="selected-suite-count">5 of 5 selected</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-space-xs">
+                <button class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-primary text-on-primary transition-colors" id="btn-filter-all" type="button">Select All</button>
+                <button class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" id="btn-filter-basic" type="button">Basic Only</button>
+                <button class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" id="btn-filter-boundary" type="button">Boundary Only</button>
+                <button class="font-label-sm text-label-sm px-2.5 py-1 rounded bg-surface-container text-on-surface-variant hover:bg-surface-container-high transition-colors" id="btn-filter-performance" type="button">Edge Cases</button>
+              </div>
+
+              <div class="flex flex-col gap-1.5 max-h-[340px] overflow-y-auto pr-1" id="test-cases-selector-list">
+                <!-- Dynamically populated -->
+              </div>
+
+              <div class="pt-space-xs">
+                <button class="w-full flex items-center justify-center gap-space-xs bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm py-2.5 px-space-md rounded transition-colors shadow-sm cursor-pointer" id="btn-run-tests" type="button">
+                  <span class="material-symbols-outlined text-[20px]" id="run-icon">play_arrow</span>
+                  <span id="run-label">Run Test Cases</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Evaluation Results & Metrics -->
+        <div class="flex flex-col gap-space-md">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md">
+            <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col gap-space-xs">
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Total Tests</span>
+              <div class="flex items-baseline gap-space-xs">
+                <span class="font-headline-lg text-headline-lg text-on-surface font-bold" id="metric-total">5</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">configured</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col gap-space-xs">
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Passed</span>
+              <div class="flex items-baseline gap-space-xs">
+                <span class="font-headline-lg text-headline-lg text-emerald-600 font-bold" id="metric-passed">0</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">cases</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col gap-space-xs">
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Failed</span>
+              <div class="flex items-baseline gap-space-xs">
+                <span class="font-headline-lg text-headline-lg text-error font-bold" id="metric-failed">0</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">assertions</span>
+              </div>
+            </div>
+            <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col gap-space-xs">
+              <span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-semibold tracking-wider">Execution Wall Time</span>
+              <div class="flex items-baseline gap-space-xs">
+                <span class="font-headline-lg text-headline-lg text-on-surface font-bold" id="metric-time">0<span class="text-body-md font-normal">ms</span></span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant" id="metric-time-desc">standby</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden flex flex-col">
+            <div class="flex items-center justify-between px-space-md py-space-sm bg-surface-container-low border-b border-[#E2E8F0]">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">table_chart</span>
+                <span class="font-label-md text-label-md text-on-surface font-semibold">Test Assertions & Evaluation Log</span>
+              </div>
+              <span class="font-code-sm text-code-sm text-on-surface-variant" id="status-badge-pipeline">Awaiting Trigger</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+                    <th class="py-2.5 px-space-md">Test ID</th>
+                    <th class="py-2.5 px-space-md">Status</th>
+                    <th class="py-2.5 px-space-md">Input Parameters</th>
+                    <th class="py-2.5 px-space-md">Expected Output</th>
+                    <th class="py-2.5 px-space-md">Actual Output</th>
+                    <th class="py-2.5 px-space-md">Execution Error</th>
+                  </tr>
+                </thead>
+                <tbody id="results-table-body">
+                  <tr>
+                    <td class="py-16 px-space-md text-center" colspan="6">
+                      <div class="flex flex-col items-center justify-center gap-space-xs max-w-md mx-auto">
+                        <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+                          <span class="material-symbols-outlined text-[24px]">terminal</span>
+                        </div>
+                        <span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Ready for execution</span>
+                        <p class="font-body-md text-body-md text-on-surface-variant text-center">
+                          Click <span class="font-medium text-primary">Run Test Cases</span> above to evaluate the student solution against the selected test suite in the local sandbox.
+                        </p>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 8: LOCAL HISTORY ==================== -->
+      <section class="screen-view flex-col w-full space-y-space-xl" id="view-history">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div class="space-y-space-xs max-w-2xl">
+            <div class="flex items-center gap-space-xs text-primary font-code-sm text-code-sm font-medium tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-primary inline-block"></span>
+              INDEXED_DB // CLIENT_STORAGE
+            </div>
+            <h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Local History</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Saved lab exercises stored locally in your browser IndexedDB. No login or cloud account required.
+            </p>
+          </div>
+
+          <!-- Storage Telemetry Pill -->
+          <div class="flex items-center gap-space-md p-space-sm bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] self-start md:self-auto">
+            <div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container rounded-lg">
+              <span class="material-symbols-outlined text-[16px] text-tertiary">database</span>
+              <span class="font-code-sm text-code-sm text-on-surface font-semibold">IndexedDB</span>
+            </div>
+            <div class="text-right pr-space-xs">
+              <div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Entries</div>
+              <div class="font-code-md text-code-md font-bold text-on-surface" id="storage-counter">0 Records</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Control Station -->
+        <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-[#E2E8F0] overflow-hidden">
+          <div class="p-space-md bg-surface-container-low flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md border-b border-[#E2E8F0]">
+            <!-- Search & Filters -->
+            <div class="flex flex-1 flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+              <div class="relative flex-1 group">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] group-focus-within:text-primary transition-colors">
+                  search
+                </span>
+                <input class="w-full h-10 pl-9 pr-space-md rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-md text-body-md outline-none focus:shadow-[0_0_0_2px_#2563eb] border border-[#CBD5E1] transition-all" id="history-search-input" placeholder="Search saved exercises..." type="text"/>
+              </div>
+
+              <div class="relative min-w-[170px]">
+                <select class="w-full h-10 px-space-md appearance-none rounded-lg bg-surface-container-lowest text-on-surface-variant font-label-md text-label-md outline-none border border-[#CBD5E1] pr-8 cursor-pointer" id="history-language-filter">
+                  <option value="all">All Languages</option>
+                  <option value="cpp">C++ (GCC 13)</option>
+                  <option value="python">Python 3.11</option>
+                  <option value="java">Java 21 LTS</option>
+                  <option value="rust">Rust 1.75</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-outline text-[18px]">
+                  unfold_more
+                </span>
+              </div>
+            </div>
+
+            <!-- Clear Action -->
+            <div class="flex items-center gap-space-sm self-end lg:self-auto">
+              <button class="h-10 px-space-md rounded-lg bg-surface-container-high text-outline cursor-not-allowed font-label-md text-label-md flex items-center gap-space-xs transition-colors" disabled="" id="btn-clear-history" title="No stored entries to clear" type="button">
+                <span class="material-symbols-outlined text-[18px]">delete_sweep</span>
+                <span>Clear History</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left">
+              <thead>
+                <tr class="bg-surface-container-highest/60 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider select-none">
+                  <th class="py-space-md px-space-lg font-semibold">Exercise Name</th>
+                  <th class="py-space-md px-space-md font-semibold">Language</th>
+                  <th class="py-space-md px-space-md font-semibold">Saved Date</th>
+                  <th class="py-space-md px-space-md font-semibold text-center">Generated Cases</th>
+                  <th class="py-space-md px-space-lg font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-rows-container">
+                <!-- Dynamically populated from IndexedDB -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer -->
+          <div class="px-space-lg py-space-sm bg-surface-container-low flex flex-col sm:flex-row items-center justify-between gap-space-xs text-on-surface-variant font-code-sm text-code-sm border-t border-[#E2E8F0]">
+            <div class="flex items-center gap-space-xs">
+              <span class="material-symbols-outlined text-[15px] text-outline">shield</span>
+              <span>Client-side sandboxed: No external synchronization active</span>
+            </div>
+            <div class="text-outline">Local Storage Active</div>
+          </div>
+        </div>
+
+        <!-- Storage Notice -->
+        <div class="rounded-xl bg-surface-container-low p-space-md flex items-start gap-space-md shadow-sm border border-[#E2E8F0]">
+          <div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[20px]">info</span>
+          </div>
+          <div class="space-y-space-xs">
+            <div class="font-headline-sm text-headline-sm text-on-surface">Storage Notice</div>
+            <p class="font-body-md text-body-md text-on-surface-variant">
+              Note: Local history is stored in this browser session (IndexedDB). Clearing your browser cache will erase saved records.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 9: ABOUT ==================== -->
+      <section class="screen-view flex-col w-full" id="view-about">
+        <div class="flex flex-col gap-space-lg max-w-5xl mx-auto w-full pb-space-xl">
+          <!-- Header Block -->
+          <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+            <div class="space-y-space-xs">
+              <div class="flex items-center gap-space-xs">
+                <span class="font-code-sm text-code-sm text-primary uppercase font-semibold tracking-wider">System Specifications</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                <span class="font-code-sm text-code-sm text-outline font-medium">Build v2.4.0</span>
+              </div>
+              <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">About Nila TestLab</h1>
+              <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl leading-relaxed pt-space-xs">
+                Nila TestLab is an open-access, rule-based test case synthesis platform created for computer science students and lab instructors. It enables learners to input programming lab questions and immediately generate deterministic boundary, edge, and functional test vectors without relying on black-box AI APIs or cloud accounts.
+              </p>
+            </div>
+            <div class="shrink-0 flex md:flex-col items-end justify-between md:justify-center gap-space-xs bg-surface-container-low px-space-md py-space-sm rounded-lg self-start md:self-auto border border-[#E2E8F0]">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Engine Integrity</span>
+              <span class="font-code-md text-code-md font-semibold text-tertiary flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span> Deterministic
+              </span>
+            </div>
+          </div>
+
+          <!-- Main Dual Grid Section -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+            <!-- Section 1: Rule-Based Test Generation (7 cols) -->
+            <section class="md:col-span-7 bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-[#E2E8F0] flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between pb-space-sm mb-space-md border-b border-[#F1F5F9]">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary text-[20px]">account_tree</span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Rule-Based Test Generation</h2>
+                  </div>
+                  <span class="font-code-sm text-code-sm text-outline font-medium">5 Synthesis Vectors</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                  The platform compiles input constraints into an intermediate assertion schema rather than approximating outputs via probabilistic models.
+                </p>
+
+                <div class="space-y-space-sm">
+                  <div class="p-space-sm bg-surface-container-low rounded flex items-start gap-space-sm">
+                    <span class="font-code-sm text-code-sm text-primary font-bold shrink-0 mt-0.5">01</span>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold block">Deterministic Constraint Solving</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Evaluates mathematical invariants, data boundaries, and interval bounds across finite domain ranges without non-deterministic deviations.</span>
+                    </div>
+                  </div>
+
+                  <div class="p-space-sm bg-surface-container-low rounded flex items-start gap-space-sm">
+                    <span class="font-code-sm text-code-sm text-primary font-bold shrink-0 mt-0.5">02</span>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold block">AST Grammar Parsing</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Derives input parameter contracts, types, and recursive data definitions straight from raw lab problem signatures.</span>
+                    </div>
+                  </div>
+
+                  <div class="p-space-sm bg-surface-container-low rounded flex items-start gap-space-sm">
+                    <span class="font-code-sm text-code-sm text-primary font-bold shrink-0 mt-0.5">03</span>
+                    <div>
+                      <span class="font-label-md text-label-md text-on-surface font-semibold block">Boundary Permutation Engine</span>
+                      <span class="font-body-sm text-body-sm text-on-surface-variant">Generates combinatorial matrices covering off-by-one errors, empty sets, overflow limits, and memory scale barriers.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-space-md mt-space-md border-t border-[#F1F5F9]">
+                <div class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-space-xs font-semibold">Standard Output Partitions</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container text-on-surface font-medium">Basic</span>
+                  <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-medium">Boundary [Min/Max]</span>
+                  <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-variant text-on-surface font-medium">Edge Cases</span>
+                  <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-error-container text-on-error-container font-medium">Defensive / Invalid</span>
+                  <span class="font-code-sm text-code-sm px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-medium">Deterministic PRNG</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Supported Languages & Architecture (5 cols) -->
+            <div class="md:col-span-5 flex flex-col gap-space-lg">
+              <!-- Supported Languages -->
+              <section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-[#E2E8F0]">
+                <div class="flex items-center justify-between pb-space-sm mb-space-sm border-b border-[#F1F5F9]">
+                  <div class="flex items-center gap-space-xs">
+                    <span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface">Supported Languages</h2>
+                  </div>
+                  <span class="font-code-sm text-code-sm text-outline font-semibold">18 Targets</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
+                  Normalized I/O syntax formatting, automated test assertion wrappers, and mock runners available for:
+                </p>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">C</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">C++</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Java</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Python</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">JavaScript</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">TypeScript</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">C#</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Go</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Rust</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Kotlin</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Swift</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">PHP</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Ruby</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Dart</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">R</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">SQL</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Scala</div>
+                  <div class="font-code-sm text-code-sm px-2 py-1.5 rounded bg-surface-container-low text-on-surface text-center font-medium hover:bg-surface-container transition-colors">Perl</div>
+                </div>
+              </section>
+
+              <!-- Technical Architecture -->
+              <section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm border border-[#E2E8F0]">
+                <div class="flex items-center gap-space-xs mb-space-sm pb-space-sm border-b border-[#F1F5F9]">
+                  <span class="material-symbols-outlined text-primary text-[20px]">memory</span>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">Technical Architecture</h2>
+                </div>
+                <div class="space-y-space-xs font-body-sm text-body-sm text-on-surface-variant">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                    <span class="text-on-surface font-medium">100% Client-Side / Browser-First</span>
+                  </div>
+                  <p class="pl-6 text-outline font-body-sm">
+                    All constraint solvers, AST operations, and matrix reductions execute inside the client's WebAssembly and JavaScript runtimes. No server-side telemetry.
+                  </p>
+
+                  <div class="flex items-center gap-2 pt-space-xs">
+                    <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                    <span class="text-on-surface font-medium">Zero Authentication or Login</span>
+                  </div>
+                  <p class="pl-6 text-outline font-body-sm">
+                    Instant access without credential handshakes, third-party tokens, or institutional barriers. Ready immediately on initial lab load.
+                  </p>
+
+                  <div class="flex items-center gap-2 pt-space-xs">
+                    <span class="material-symbols-outlined text-tertiary text-[16px]">check_circle</span>
+                    <span class="text-on-surface font-medium">Local IndexedDB Storage</span>
+                  </div>
+                  <p class="pl-6 text-outline font-body-sm">
+                    All generated test cases, rule trees, and custom workspace histories persist strictly within browser-isolated client storage.
+                  </p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <!-- Compact Engineering Metadata Footer -->
+          <div class="px-space-md py-space-sm bg-surface-container-low rounded border border-[#E2E8F0] flex flex-wrap items-center justify-between text-outline gap-2 font-code-sm text-code-sm">
+            <div class="flex items-center gap-space-md">
+              <span>RUNTIME: V8 / SpiderMonkey</span>
+              <span>LATENCY: 0ms (Local Execution)</span>
+            </div>
+            <div>
+              <span>NILA TESTLAB CORE • CS EDUCATIONAL TOOLKIT</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== HELP / DOCUMENTATION MODAL ==================== -->
+  <div class="hidden fixed inset-0 bg-[#17212B]/40 backdrop-blur-sm z-50 items-center justify-center p-4" id="help-modal">
+    <div class="bg-surface-container-lowest max-w-lg w-full rounded-xl shadow-xl border border-[#E2E8F0] p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-[#F1F5F9] pb-3">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded bg-primary-container flex items-center justify-center text-white">
+            <span class="material-symbols-outlined text-[18px]">help_outline</span>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Workbench Documentation</h3>
+        </div>
+        <button class="text-on-surface-variant hover:text-on-surface p-1 rounded hover:bg-surface-container" id="btn-close-help" type="button">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-3 font-body-md text-body-md text-on-surface-variant leading-relaxed max-h-[60vh] overflow-y-auto pr-1">
+        <p><strong>Nila TestLab</strong> is an educational workbench designed to help computer science students generate deterministic test cases and validate their programming solutions.</p>
+        
+        <div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 font-body-sm">
+          <div class="font-semibold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-primary">psychology</span>
+            Workflow Guide:
+          </div>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li><strong>Dashboard / Lab Exercise:</strong> Enter problem text, target language, and constraints.</li>
+            <li><strong>Question Analysis:</strong> Review extracted variables, domain boundaries, and sliding window patterns.</li>
+            <li><strong>Test Case Generator:</strong> Configure Basic, Boundary, Edge, Invalid, and Random counts.</li>
+            <li><strong>Test Case Viewer:</strong> Search, filter, and export vectors to CSV or PDF.</li>
+            <li><strong>Code Playground & Execution:</strong> Write or test solution code with real-time assertions.</li>
+            <li><strong>History:</strong> Stored 100% locally in your browser IndexedDB without cloud logins.</li>
+          </ol>
+        </div>
+
+        <p class="text-[12px] text-outline font-code-sm">Keyboard Shortcuts: Tab inside code editor inserts 2 spaces. All tests run safely sandboxed in your browser runtime.</p>
+      </div>
+
+      <div class="pt-2 border-t border-[#F1F5F9] flex justify-end">
+        <button class="px-4 py-2 bg-primary-container text-white rounded font-label-md text-label-md hover:bg-primary transition-colors" onclick="document.getElementById('help-modal').classList.add('hidden'); document.getElementById('help-modal').classList.remove('flex');" type="button">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="scripts/store.js"></script>
+  <script src="scripts/engine.js"></script>
+  <script src="scripts/router.js"></script>
+  <script src="scripts/app.js"></script>
+  <script>
+    // Boot router on DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+      window.router.init();
+    });
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,511 @@
+{
+  "total": 72,
+  "passedCount": 72,
+  "failedCount": 0,
+  "matrix": [
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Character Frequency",
+      "contract": "STRING_SINGLE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Rotation",
+      "contract": "STRING_MULTI",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Run-Length Encoding",
+      "contract": "STRING_SINGLE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Longest Common Prefix",
+      "contract": "STRING_ARRAY",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Pattern Matching",
+      "contract": "STRING_MULTI",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Balanced Brackets",
+      "contract": "BRACKET_SEQUENCE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Subsequence Detection",
+      "contract": "STRING_MULTI",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Anagram Grouping",
+      "contract": "STRING_ARRAY",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Repeated Substring Detection",
+      "contract": "STRING_SINGLE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Lexicographical Comparison",
+      "contract": "STRING_MULTI",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "String Tokenization",
+      "contract": "STRING_SINGLE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "PYTHON",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "JAVASCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "TYPESCRIPT",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "C",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "CPP",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "concept": "Palindrome Partitioning",
+      "contract": "STRING_SINGLE",
+      "language": "JAVA",
+      "status": "PASS",
+      "note": ""
+    }
+  ]
+}

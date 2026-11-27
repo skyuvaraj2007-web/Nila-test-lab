@@ -1,0 +1,779 @@
+{
+  "timestamp": "2026-11-19T17:14:39.416Z",
+  "tests": {
+    "TEST A - ACCESS": [
+      {
+        "test": "Website opens without login",
+        "status": "PASSED",
+        "details": "Loaded URL: http://localhost:5173/",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:49.072Z"
+      },
+      {
+        "test": "Dashboard loads correctly",
+        "status": "PASSED",
+        "details": "Found mode buttons and problem input.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:49.101Z"
+      },
+      {
+        "test": "Sidebar navigation works across all 9 views",
+        "status": "PASSED",
+        "details": "All 9 pages render properly.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:52.022Z"
+      },
+      {
+        "test": "No critical browser console errors",
+        "status": "PASSED",
+        "details": "Console error count: 0",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:52.433Z"
+      },
+      {
+        "test": "No broken network requests",
+        "status": "PASSED",
+        "details": "Failed network requests: 0",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:52.433Z"
+      }
+    ],
+    "TEST B - QUESTION ENTRY": [
+      {
+        "test": "Both Automatic and Manual modes visible",
+        "status": "PASSED",
+        "details": "Both segmented cards rendered in question entry.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:52.576Z"
+      },
+      {
+        "test": "Switch to Manual mode preserves statement",
+        "status": "PASSED",
+        "details": "Mode: manual, Statement intact: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:53.364Z"
+      },
+      {
+        "test": "Switch to Automatic mode preserves statement",
+        "status": "PASSED",
+        "details": "Mode: automatic, Statement intact: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:53.814Z"
+      },
+      {
+        "test": "Refresh preserves workflow mode and statement",
+        "status": "PASSED",
+        "details": "Restored mode: automatic, statement length: 62",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.503Z"
+      }
+    ],
+    "TEST C - AUTOMATIC MODE": [
+      {
+        "test": "Q1 Analysis: Factorial of a number",
+        "status": "PASSED",
+        "details": "Key: factorial (Exp: factorial), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.644Z"
+      },
+      {
+        "test": "Q1 [5 cases] Generation: Factorial of a number",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.680Z"
+      },
+      {
+        "test": "Q1 [10 cases] Generation: Factorial of a number",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.714Z"
+      },
+      {
+        "test": "Q1 [15 cases] Generation: Factorial of a number",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.750Z"
+      },
+      {
+        "test": "Q1 [20 cases] Generation: Factorial of a number",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.803Z"
+      },
+      {
+        "test": "Q2 Analysis: Find largest element in an array",
+        "status": "PASSED",
+        "details": "Key: max_element (Exp: max_element), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.866Z"
+      },
+      {
+        "test": "Q2 [5 cases] Generation: Find largest element in an array",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.894Z"
+      },
+      {
+        "test": "Q2 [10 cases] Generation: Find largest element in an array",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.923Z"
+      },
+      {
+        "test": "Q2 [15 cases] Generation: Find largest element in an array",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.942Z"
+      },
+      {
+        "test": "Q2 [20 cases] Generation: Find largest element in an array",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.959Z"
+      },
+      {
+        "test": "Q3 Analysis: Reverse a string",
+        "status": "PASSED",
+        "details": "Key: reverse_string (Exp: reverse_string), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:55.984Z"
+      },
+      {
+        "test": "Q3 [5 cases] Generation: Reverse a string",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.003Z"
+      },
+      {
+        "test": "Q3 [10 cases] Generation: Reverse a string",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.014Z"
+      },
+      {
+        "test": "Q3 [15 cases] Generation: Reverse a string",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.028Z"
+      },
+      {
+        "test": "Q3 [20 cases] Generation: Reverse a string",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.044Z"
+      },
+      {
+        "test": "Q4 Analysis: Check whether a number is prime",
+        "status": "PASSED",
+        "details": "Key: prime_check (Exp: prime_check), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.062Z"
+      },
+      {
+        "test": "Q4 [5 cases] Generation: Check whether a number is prime",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.088Z"
+      },
+      {
+        "test": "Q4 [10 cases] Generation: Check whether a number is prime",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.105Z"
+      },
+      {
+        "test": "Q4 [15 cases] Generation: Check whether a number is prime",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.119Z"
+      },
+      {
+        "test": "Q4 [20 cases] Generation: Check whether a number is prime",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.135Z"
+      },
+      {
+        "test": "Q5 Analysis: Find GCD of two numbers",
+        "status": "PASSED",
+        "details": "Key: gcd (Exp: gcd), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.156Z"
+      },
+      {
+        "test": "Q5 [5 cases] Generation: Find GCD of two numbers",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.173Z"
+      },
+      {
+        "test": "Q5 [10 cases] Generation: Find GCD of two numbers",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.186Z"
+      },
+      {
+        "test": "Q5 [15 cases] Generation: Find GCD of two numbers",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.202Z"
+      },
+      {
+        "test": "Q5 [20 cases] Generation: Find GCD of two numbers",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.226Z"
+      },
+      {
+        "test": "Q6 Analysis: Find the sum of an array",
+        "status": "PASSED",
+        "details": "Key: array_sum (Exp: array_sum), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.247Z"
+      },
+      {
+        "test": "Q6 [5 cases] Generation: Find the sum of an array",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.263Z"
+      },
+      {
+        "test": "Q6 [10 cases] Generation: Find the sum of an array",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.278Z"
+      },
+      {
+        "test": "Q6 [15 cases] Generation: Find the sum of an array",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.291Z"
+      },
+      {
+        "test": "Q6 [20 cases] Generation: Find the sum of an array",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.308Z"
+      },
+      {
+        "test": "Q7 Analysis: Find the second-largest element",
+        "status": "PASSED",
+        "details": "Key: second_largest (Exp: second_largest), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.323Z"
+      },
+      {
+        "test": "Q7 [5 cases] Generation: Find the second-largest element",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.342Z"
+      },
+      {
+        "test": "Q7 [10 cases] Generation: Find the second-largest element",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.355Z"
+      },
+      {
+        "test": "Q7 [15 cases] Generation: Find the second-largest element",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.369Z"
+      },
+      {
+        "test": "Q7 [20 cases] Generation: Find the second-largest element",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.386Z"
+      },
+      {
+        "test": "Q8 Analysis: Find the maximum subarray sum",
+        "status": "PASSED",
+        "details": "Key: max_subarray_sum (Exp: max_subarray_sum), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.407Z"
+      },
+      {
+        "test": "Q8 [5 cases] Generation: Find the maximum subarray sum",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.426Z"
+      },
+      {
+        "test": "Q8 [10 cases] Generation: Find the maximum subarray sum",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.436Z"
+      },
+      {
+        "test": "Q8 [15 cases] Generation: Find the maximum subarray sum",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.453Z"
+      },
+      {
+        "test": "Q8 [20 cases] Generation: Find the maximum subarray sum",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.472Z"
+      },
+      {
+        "test": "Q9 Analysis: Two Sum problem",
+        "status": "PASSED",
+        "details": "Key: two_sum (Exp: two_sum), Supported: true (Exp: true)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.492Z"
+      },
+      {
+        "test": "Q9 [5 cases] Generation: Two Sum problem",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.511Z"
+      },
+      {
+        "test": "Q9 [10 cases] Generation: Two Sum problem",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.528Z"
+      },
+      {
+        "test": "Q9 [15 cases] Generation: Two Sum problem",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.544Z"
+      },
+      {
+        "test": "Q9 [20 cases] Generation: Two Sum problem",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.560Z"
+      },
+      {
+        "test": "Q10 Analysis: A completely new unsupported programming question",
+        "status": "PASSED",
+        "details": "Key: generalized_algorithm (Exp: generalized_algorithm), Supported: false (Exp: false)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.581Z"
+      },
+      {
+        "test": "Q10 [5 cases] Generation: A completely new unsupported programming question",
+        "status": "PASSED",
+        "details": "Generated 5/5 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.599Z"
+      },
+      {
+        "test": "Q10 [10 cases] Generation: A completely new unsupported programming question",
+        "status": "PASSED",
+        "details": "Generated 10/10 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.616Z"
+      },
+      {
+        "test": "Q10 [15 cases] Generation: A completely new unsupported programming question",
+        "status": "PASSED",
+        "details": "Generated 15/15 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.645Z"
+      },
+      {
+        "test": "Q10 [20 cases] Generation: A completely new unsupported programming question",
+        "status": "PASSED",
+        "details": "Generated 20/20 cases | Valid status: true | No 0.00000: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:56.700Z"
+      }
+    ],
+    "TEST D - MANUAL MODE": [
+      {
+        "test": "Manual mode initializes test cases as UNVERIFIED",
+        "status": "PASSED",
+        "details": "All 5 custom test vectors start unverified pending reference execution.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:57.888Z"
+      },
+      {
+        "test": "Reference Execution: Python",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:14:59.817Z"
+      },
+      {
+        "test": "Reference Execution: JavaScript",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:00.289Z"
+      },
+      {
+        "test": "Reference Execution: TypeScript",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:00.755Z"
+      },
+      {
+        "test": "Reference Execution: SQL",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:01.209Z"
+      },
+      {
+        "test": "Reference Execution: C",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:02.530Z"
+      },
+      {
+        "test": "Reference Execution: C++",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:05.549Z"
+      },
+      {
+        "test": "Reference Execution: Java",
+        "status": "PASSED",
+        "details": "Captured 5/5 outputs via browser sandbox.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:12.597Z"
+      },
+      {
+        "test": "Selective Approval: Cases 1-4 Approved",
+        "status": "PASSED",
+        "details": "Cases 1 to 4 transitioned to VERIFIED status.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:13.014Z"
+      },
+      {
+        "test": "Selective Approval: Case 5 Retains UNVERIFIED",
+        "status": "PASSED",
+        "details": "Unselected Case 5 strictly retained UNVERIFIED status.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:13.014Z"
+      },
+      {
+        "test": "Reference Syntax Error reported",
+        "status": "PASSED",
+        "details": "SyntaxError cleanly returned COMPILATION_ERROR.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:13.018Z"
+      },
+      {
+        "test": "Reference Runtime Error reported",
+        "status": "PASSED",
+        "details": "ZeroDivisionError cleanly returned RUNTIME_ERROR.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:13.040Z"
+      },
+      {
+        "test": "Reference Timeout Watchdog reported",
+        "status": "PASSED",
+        "details": "Infinite loop terminated by watchdog with TIME_LIMIT_EXCEEDED.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:33.085Z"
+      },
+      {
+        "test": "Reference Empty Output rejected as valid expected output",
+        "status": "PASSED",
+        "details": "Handled cleanly as EMPTY_OUTPUT without false verification.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:33.102Z"
+      }
+    ],
+    "TEST E - STUDENT EVALUATION": [
+      {
+        "test": "Python: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:33.893Z"
+      },
+      {
+        "test": "Python: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:34.222Z"
+      },
+      {
+        "test": "Python: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:34.551Z"
+      },
+      {
+        "test": "JavaScript: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:35.261Z"
+      },
+      {
+        "test": "JavaScript: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:35.629Z"
+      },
+      {
+        "test": "JavaScript: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:35.972Z"
+      },
+      {
+        "test": "TypeScript: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:36.687Z"
+      },
+      {
+        "test": "TypeScript: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:37.081Z"
+      },
+      {
+        "test": "TypeScript: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:37.406Z"
+      },
+      {
+        "test": "C: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:38.896Z"
+      },
+      {
+        "test": "C: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:39.969Z"
+      },
+      {
+        "test": "C: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:40.770Z"
+      },
+      {
+        "test": "C++: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:43.963Z"
+      },
+      {
+        "test": "C++: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:46.880Z"
+      },
+      {
+        "test": "C++: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:47.705Z"
+      },
+      {
+        "test": "SQL: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:48.348Z"
+      },
+      {
+        "test": "SQL: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:48.681Z"
+      },
+      {
+        "test": "SQL: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:48.994Z"
+      },
+      {
+        "test": "Java: Correct Code Evaluates to PASSED",
+        "status": "PASSED",
+        "details": "Status: PASSED (Passed: 4/4 verified, Total: 5)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:55.565Z"
+      },
+      {
+        "test": "Java: Wrong Code Evaluates to WRONG_ANSWER",
+        "status": "PASSED",
+        "details": "Status: WRONG_ANSWER",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:57.870Z"
+      },
+      {
+        "test": "Java: Syntax Error Evaluates to COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:58.199Z"
+      },
+      {
+        "test": "Empty Program returns COMPILATION_ERROR",
+        "status": "PASSED",
+        "details": "Status: COMPILATION_ERROR (\"Source code cannot be empty\")",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:15:58.542Z"
+      },
+      {
+        "test": "Infinite Loop returns TIME_LIMIT_EXCEEDED",
+        "status": "PASSED",
+        "details": "Status: TIME_LIMIT_EXCEEDED (Terminated by watchdog)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:13.880Z"
+      }
+    ],
+    "TEST F - ISOLATION": [
+      {
+        "test": "Student code never replaces reference code",
+        "status": "PASSED",
+        "details": "referenceCode and code state variables are strictly segregated.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:14.002Z"
+      },
+      {
+        "test": "Student code changes do not alter approved expected outputs",
+        "status": "PASSED",
+        "details": "Approved expected outputs remain immutable to student playground edits.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:14.002Z"
+      }
+    ],
+    "TEST G - THEMES": [
+      {
+        "test": "Theme toggle button exists in Header",
+        "status": "PASSED",
+        "details": "Found #theme-toggle-btn with responsive accessibility attributes.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:14.019Z"
+      },
+      {
+        "test": "Dark mode activated without page reload",
+        "status": "PASSED",
+        "details": "document.documentElement.classList contains 'dark', body bg: rgb(6, 7, 11) (#06070B)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:14.551Z"
+      },
+      {
+        "test": "Light mode restored without page reload",
+        "status": "PASSED",
+        "details": "Light mode active, body bg: rgb(247, 249, 255) (#f7f9ff)",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:15.106Z"
+      }
+    ],
+    "TEST H - RESPONSIVE": [
+      {
+        "test": "Viewport: Desktop (1920x1080)",
+        "status": "PASSED",
+        "details": "No horizontal overflow: true, Main visible: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:15.524Z"
+      },
+      {
+        "test": "Viewport: Laptop (1366x768)",
+        "status": "PASSED",
+        "details": "No horizontal overflow: true, Main visible: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:16.063Z"
+      },
+      {
+        "test": "Viewport: Tablet (768x1024)",
+        "status": "PASSED",
+        "details": "No horizontal overflow: true, Main visible: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:16.613Z"
+      },
+      {
+        "test": "Viewport: Mobile (375x812)",
+        "status": "PASSED",
+        "details": "No horizontal overflow: true, Main visible: true",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:17.123Z"
+      }
+    ],
+    "TEST I - PERSISTENCE": [
+      {
+        "test": "Navigation retains test cases and execution harness",
+        "status": "PASSED",
+        "details": "Test cases and results intact across routing transitions.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:17.622Z"
+      },
+      {
+        "test": "Corrupted sessionStorage gracefully recovered without crashing",
+        "status": "PASSED",
+        "details": "Invalid JSON caught by exception fallback; app state initialized cleanly.",
+        "metadata": {},
+        "timestamp": "2026-11-19T17:16:17.623Z"
+      }
+    ]
+  },
+  "summary": {
+    "total": 107,
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0,
+    "blocked": 0
+  }
+}

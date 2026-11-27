@@ -1,0 +1,335 @@
+{
+  "timestamp": "2026-11-19T13:42:26.146Z",
+  "tests": {
+    "TEST 1 - QUESTION ENTRY": [
+      {
+        "testName": "Mode Buttons Rendered on Dashboard",
+        "passed": true,
+        "detail": "Both Automatic Mode and Normal / Manual Mode buttons are visible."
+      },
+      {
+        "testName": "Default Mode is Automatic",
+        "passed": true,
+        "detail": "Initial workflowMode: automatic"
+      },
+      {
+        "testName": "Switch to Manual Mode Preserves Question",
+        "passed": true,
+        "detail": "Mode switched to manual, question retained intact: \"Calculate the factorial of a non-ne...\""
+      },
+      {
+        "testName": "Switch back to Automatic Mode Preserves Question",
+        "passed": true,
+        "detail": "Mode switched back to automatic, question retained intact."
+      },
+      {
+        "testName": "Mode Buttons Rendered on Lab Exercise Page",
+        "passed": true,
+        "detail": "Both mode buttons present on Lab Exercise form."
+      }
+    ],
+    "TEST 2 - AUTOMATIC MODE": [
+      {
+        "testName": "Factorial of a number (Analysis)",
+        "passed": true,
+        "detail": "Detected key: factorial, is_supported: true"
+      },
+      {
+        "testName": "Factorial of a number (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Factorial of a number (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Factorial of a number (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Factorial of a number (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find the largest array element (Analysis)",
+        "passed": true,
+        "detail": "Detected key: max_element, is_supported: true"
+      },
+      {
+        "testName": "Find the largest array element (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find the largest array element (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find the largest array element (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find the largest array element (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Reverse a string (Analysis)",
+        "passed": true,
+        "detail": "Detected key: reverse_string, is_supported: true"
+      },
+      {
+        "testName": "Reverse a string (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Reverse a string (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Reverse a string (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Reverse a string (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Check prime number (Analysis)",
+        "passed": true,
+        "detail": "Detected key: prime_check, is_supported: true"
+      },
+      {
+        "testName": "Check prime number (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Check prime number (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Check prime number (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Check prime number (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find GCD (Analysis)",
+        "passed": true,
+        "detail": "Detected key: gcd, is_supported: true"
+      },
+      {
+        "testName": "Find GCD (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find GCD (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find GCD (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Find GCD (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Two Sum (Analysis)",
+        "passed": true,
+        "detail": "Detected key: two_sum, is_supported: true"
+      },
+      {
+        "testName": "Two Sum (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Two Sum (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Two Sum (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "Two Sum (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "A custom unsupported problem (Analysis)",
+        "passed": true,
+        "detail": "Detected key: generalized_algorithm, is_supported: false"
+      },
+      {
+        "testName": "A custom unsupported problem (5 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 5/5, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "A custom unsupported problem (10 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 10/10, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "A custom unsupported problem (15 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 15/15, Fallback 0: false, Verification valid: true"
+      },
+      {
+        "testName": "A custom unsupported problem (20 Test Cases)",
+        "passed": true,
+        "detail": "Generated: 20/20, Fallback 0: false, Verification valid: true"
+      }
+    ],
+    "TEST 3 - MANUAL MODE": [
+      {
+        "testName": "Manual Mode Inputs Start UNVERIFIED",
+        "passed": true,
+        "detail": "All 5 test cases generated with input shapes but require manual reference approval."
+      },
+      {
+        "testName": "Reference Execution: Python",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: JavaScript",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: TypeScript",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: SQL",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: C",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: C++",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Reference Execution: Java",
+        "passed": true,
+        "detail": "Captured 5/5 outputs via browser WASM runner."
+      },
+      {
+        "testName": "Approval & Unverified Retention",
+        "passed": true,
+        "detail": "Test cases 1-4 marked VERIFIED; Case 5 strictly retained UNVERIFIED."
+      },
+      {
+        "testName": "Reference Error: Syntax Error",
+        "passed": true,
+        "detail": "Caught syntax error cleanly as COMPILATION_ERROR across test inputs."
+      },
+      {
+        "testName": "Reference Error: Runtime Error",
+        "passed": true,
+        "detail": "Caught runtime error cleanly as RUNTIME_ERROR."
+      },
+      {
+        "testName": "Reference Error: Timeout Watchdog",
+        "passed": true,
+        "detail": "Caught infinite loop watchdog termination as TIME_LIMIT_EXCEEDED."
+      },
+      {
+        "testName": "Reference Error: Empty Output",
+        "passed": true,
+        "detail": "Handled empty output safely with EMPTY_OUTPUT classification."
+      }
+    ],
+    "TEST 4 - STUDENT EVALUATION": [
+      {
+        "testName": "Correct Student Submission",
+        "passed": true,
+        "detail": "Overall: PASSED, Cases 1-4 PASSED, Case 5 UNVERIFIED."
+      },
+      {
+        "testName": "Incorrect Student Submission",
+        "passed": true,
+        "detail": "Overall: WRONG_ANSWER (Accurately identified wrong answer)."
+      },
+      {
+        "testName": "Syntax Error Student Submission",
+        "passed": true,
+        "detail": "Overall: COMPILATION_ERROR with compiler diagnostic."
+      },
+      {
+        "testName": "Runtime Error Student Submission",
+        "passed": true,
+        "detail": "Overall: RUNTIME_ERROR (ZeroDivisionError caught)."
+      },
+      {
+        "testName": "Empty Student Submission",
+        "passed": true,
+        "detail": "Overall: COMPILATION_ERROR (\"Source code cannot be empty\")."
+      },
+      {
+        "testName": "Timeout Student Submission",
+        "passed": true,
+        "detail": "Overall: TIME_LIMIT_EXCEEDED (Time limit watchdog triggered)."
+      }
+    ],
+    "TEST 5 - UI AND STATE": [
+      {
+        "testName": "Selected Mode Retained After Reload",
+        "passed": true,
+        "detail": "Restored workflowMode: manual"
+      },
+      {
+        "testName": "Reference & Student Code Strict Isolation",
+        "passed": true,
+        "detail": "Reference solution code is strictly separated from student playground code."
+      },
+      {
+        "testName": "Test Results Preserved During Navigation",
+        "passed": true,
+        "detail": "Execution results remain loaded in state across view transitions."
+      },
+      {
+        "testName": "Responsive Layouts Verified",
+        "passed": true,
+        "detail": "Screenshots captured for Desktop (1920x1080), Tablet (768x1024), and Mobile (375x812)."
+      }
+    ]
+  },
+  "summary": {
+    "total": 63,
+    "passed": 63,
+    "failed": 0
+  }
+}

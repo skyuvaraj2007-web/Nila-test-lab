@@ -1,0 +1,14 @@
+{
+  "launcher_started": true,
+  "backend_ready": true,
+  "frontend_ready": true,
+  "banner_matched": true,
+  "browser_page_loaded": true,
+  "theme_toggle_works": true,
+  "mode_verified": "Normal Mode (100% Client-Side WASM / Web Workers)",
+  "question_submitted": true,
+  "analysis_completed": true,
+  "test_generation_completed": true,
+  "shutdown_clean": true,
+  "ports_released": true
+}
