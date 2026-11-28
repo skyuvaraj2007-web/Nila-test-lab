@@ -85,7 +85,12 @@ class TestProductionAuthAndSecurity(unittest.TestCase):
         async def run():
             s1, _, b1 = await asgi_request("GET", "/api/health")
             self.assertEqual(s1, 200)
-            self.assertEqual(json.loads(b1)["status"], "healthy")
+            health_data = json.loads(b1)
+            self.assertEqual(health_data["status"], "healthy")
+            self.assertFalse(health_data["execution_sandbox_available"])
+            self.assertFalse(health_data["server_execution_enabled"])
+            self.assertEqual(health_data["execution_mode"], "browser-wasm")
+            self.assertIn("Server-side code execution is disabled", health_data["message"])
 
             s2, _, b2 = await asgi_request("GET", "/api/languages")
             self.assertEqual(s2, 200)
@@ -134,15 +139,48 @@ class TestProductionAuthAndSecurity(unittest.TestCase):
                 "stdin": "",
             }).encode("utf-8")
 
-            # Missing token -> 401
-            s_missing, _, b_missing = await asgi_request(
-                "POST",
-                "/api/execute",
-                headers={"Content-Type": "application/json"},
-                body=payload,
-            )
-            self.assertEqual(s_missing, 401)
-            self.assertIn("Invalid or missing authentication token", b_missing.decode("utf-8"))
+            # All 4 execute endpoints: missing token -> 401; valid token -> 403 when disabled
+            execute_routes = [
+                ("/api/execute", payload),
+                ("/api/execute/code", payload),
+                (
+                    "/api/execute-tests",
+                    json.dumps({
+                        "language": "python",
+                        "source_code": "print('hi')",
+                        "test_cases": [],
+                    }).encode("utf-8"),
+                ),
+                (
+                    "/api/execute/test-suite",
+                    json.dumps({
+                        "language": "python",
+                        "source_code": "print('hi')",
+                        "test_cases": [],
+                    }).encode("utf-8"),
+                ),
+            ]
+            for route_path, route_body in execute_routes:
+                s_unauth, _, b_unauth = await asgi_request(
+                    "POST",
+                    route_path,
+                    headers={"Content-Type": "application/json"},
+                    body=route_body,
+                )
+                self.assertEqual(s_unauth, 401, route_path)
+                self.assertIn("Invalid or missing authentication token", b_unauth.decode("utf-8"))
+
+                s_authed, _, b_authed = await asgi_request(
+                    "POST",
+                    route_path,
+                    headers={
+                        "Content-Type": "application/json",
+                        "Authorization": "Bearer test-prod-secret-token-value",
+                    },
+                    body=route_body,
+                )
+                self.assertEqual(s_authed, 403, route_path)
+                self.assertIn("disabled in Normal Mode", b_authed.decode("utf-8"))
 
             # Wrong token -> 401
             s_wrong, _, _ = await asgi_request(

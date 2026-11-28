@@ -8,6 +8,8 @@ class HealthResponse(BaseModel):
     version: str
     service: str
     execution_sandbox_available: bool
+    server_execution_enabled: bool = False
+    execution_mode: str = "browser-wasm"
     message: str
 
 # ----------------- Languages -----------------
