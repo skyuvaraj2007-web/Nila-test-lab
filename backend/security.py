@@ -28,7 +28,7 @@ def is_auth_required() -> bool:
 def get_allowed_origins() -> List[str]:
     raw = os.getenv("NILA_ALLOWED_ORIGINS", "")
     configured = [
-        o.strip()
+        o.strip().rstrip("/")
         for o in raw.split(",")
         if o.strip() and o.strip() != "*"
     ]

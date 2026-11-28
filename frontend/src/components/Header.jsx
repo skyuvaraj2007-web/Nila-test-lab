@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
+import { getBackendTargetLabel } from '../services/api';
 
 const viewTitles = {
   dashboard: 'Workspace Dashboard',
@@ -95,7 +96,7 @@ export const Header = ({ setMobileOpen }) => {
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                 : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
             }`}
-            title={isBackendHealthy ? 'Connected to FastAPI backend' : 'Backend connection error (Port 8000)'}
+            title={isBackendHealthy ? `Connected to FastAPI backend (${getBackendTargetLabel()})` : `Backend connection error (${getBackendTargetLabel()})`}
           >
             <span
               className={`w-2 h-2 rounded-full ${

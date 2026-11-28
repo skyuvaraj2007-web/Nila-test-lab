@@ -1,11 +1,23 @@
 import axios from 'axios';
 
 // Base API URL configured via environment variable (fallback to relative /api using Vite proxy)
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+
+export function getBackendTargetLabel() {
+  if (!API_BASE_URL) return 'Port 8000';
+  try {
+    const parsed = new URL(API_BASE_URL);
+    return parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost'
+      ? `Port ${parsed.port || 8000}`
+      : parsed.hostname;
+  } catch (_) {
+    return API_BASE_URL;
+  }
+}
 
 const client = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 45000,
   headers: {
     'Content-Type': 'application/json'
   }
@@ -32,8 +44,10 @@ client.interceptors.response.use(
       // Backend returned error status
       message = error.response.data?.detail || error.response.data?.message || `Server Error (${error.response.status})`;
     } else if (error.request) {
-      // Request sent but no response (backend down)
-      message = 'Cannot connect to Nila TestLab backend. Please ensure the FastAPI server is running on port 8000.';
+      // Request sent but no response (backend down or CORS blocked)
+      message = API_BASE_URL
+        ? `Cannot connect to Nila TestLab backend at ${API_BASE_URL}.`
+        : 'Cannot connect to Nila TestLab backend. Please ensure the FastAPI server is running on port 8000.';
     } else {
       message = error.message;
     }

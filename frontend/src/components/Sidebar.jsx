@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { getBackendTargetLabel } from '../services/api';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: 'space_dashboard' },
@@ -114,7 +115,9 @@ export const Sidebar = ({ mobileOpen, setMobileOpen }) => {
               />
               {isBackendHealthy === true ? 'FastAPI Active' : isBackendHealthy === false ? 'Backend Offline' : 'Connecting...'}
             </span>
-            <span className="text-slate-400 dark:text-[#C9D2DC]/60">Port 8000</span>
+            <span className="text-slate-400 dark:text-[#C9D2DC]/60 truncate max-w-[115px]" title={getBackendTargetLabel()}>
+              {getBackendTargetLabel()}
+            </span>
           </div>
 
           <div className="text-[10px] text-slate-400 dark:text-[#C9D2DC]/60 leading-tight">

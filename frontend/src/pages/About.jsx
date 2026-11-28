@@ -1,5 +1,6 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
+import { getBackendTargetLabel } from '../services/api';
 
 export const About = () => {
   const { languages, isBackendHealthy, healthInfo } = useApp();
@@ -198,7 +199,7 @@ export const About = () => {
               <div className="flex justify-between py-1 border-b border-slate-100">
                 <span className="text-slate-400 font-mono">Backend Runtime:</span>
                 <span className="font-mono font-semibold text-slate-800">
-                  FastAPI / Uvicorn (Port 8000)
+                  FastAPI / Uvicorn ({getBackendTargetLabel()})
                 </span>
               </div>
               <div className="flex justify-between py-1 border-b border-slate-100">
