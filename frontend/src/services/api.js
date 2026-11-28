@@ -23,17 +23,7 @@ const client = axios.create({
   }
 });
 
-// Attach optional API token from build env or localStorage when configured
-client.interceptors.request.use((config) => {
-  const token =
-    import.meta.env.VITE_API_TOKEN ||
-    (typeof window !== 'undefined' && window.localStorage ? window.localStorage.getItem('nila_api_token') : null);
-  if (token && String(token).trim()) {
-    config.headers = config.headers || {};
-    config.headers.Authorization = `Bearer ${String(token).trim()}`;
-  }
-  return config;
-});
+// Public stateless analysis/generation requests never embed or transmit server secret tokens in browser code
 
 // Interceptor for standard error formatting
 client.interceptors.response.use(

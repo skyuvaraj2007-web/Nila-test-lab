@@ -1,13 +1,18 @@
 """
 Deployment security controls for Nila TestLab AI:
-- Environment-based API token authentication (never hardcoded)
+- Environment-based API token authentication for privileged/legacy routes (never hardcoded or exposed to frontend)
 - Environment-based CORS allowlist (no wildcard '*' in production)
 - Server-side execution disablement guard for Normal Mode
+- Per-IP sliding-window rate limiting and request-size limits for public stateless endpoints
 """
 
+import math
 import os
 import secrets
-from typing import List
+import threading
+import time
+from collections import defaultdict, deque
+from typing import Callable, Deque, Dict, List, Tuple
 from fastapi import HTTPException, Request, status
 
 
@@ -81,3 +86,115 @@ async def require_api_auth(request: Request) -> None:
             detail="Invalid or missing authentication token.",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+
+def get_client_ip(request: Request) -> str:
+    """
+    Extract client IP safely, preferring the leftmost X-Forwarded-For address when behind a proxy (e.g. Render).
+    """
+    forwarded = request.headers.get("X-Forwarded-For", "").strip()
+    if forwarded:
+        first_ip = forwarded.split(",")[0].strip()
+        if first_ip:
+            return first_ip
+    if request.client and request.client.host:
+        return request.client.host
+    return "unknown"
+
+
+class SlidingWindowRateLimiter:
+    """
+    Thread-safe in-memory per-IP sliding-window rate limiter for public stateless endpoints.
+    """
+
+    def __init__(self) -> None:
+        self._lock = threading.Lock()
+        self._hits: Dict[Tuple[str, str], Deque[float]] = defaultdict(deque)
+
+    def reset(self) -> None:
+        with self._lock:
+            self._hits.clear()
+
+    def check(self, bucket: str, client_ip: str, limit: int, window_seconds: int) -> Tuple[bool, int]:
+        now = time.monotonic()
+        cutoff = now - window_seconds
+        key = (bucket, client_ip)
+        with self._lock:
+            dq = self._hits[key]
+            while dq and dq[0] <= cutoff:
+                dq.popleft()
+            if len(dq) >= limit:
+                retry_after = max(1, int(math.ceil(dq[0] + window_seconds - now)))
+                return False, retry_after
+            dq.append(now)
+            # Periodic opportunistic cleanup of stale keys to bound memory
+            if len(self._hits) > 2048:
+                stale_keys = [k for k, v in self._hits.items() if not v or v[-1] <= cutoff]
+                for stale_key in stale_keys:
+                    self._hits.pop(stale_key, None)
+        return True, 0
+
+
+_rate_limiter = SlidingWindowRateLimiter()
+
+
+def reset_rate_limiter() -> None:
+    _rate_limiter.reset()
+
+
+def rate_limit(bucket: str, default_limit: int, env_var: str = "") -> Callable:
+    """
+    FastAPI dependency enforcing per-IP sliding-window rate limiting on public endpoints.
+    """
+    async def _dependency(request: Request) -> None:
+        window_seconds = max(1, int(os.getenv("NILA_RATE_LIMIT_WINDOW_SECONDS", "60") or "60"))
+        limit = default_limit
+        if env_var:
+            raw_limit = os.getenv(env_var, "").strip()
+            if raw_limit:
+                try:
+                    limit = max(1, int(raw_limit))
+                except ValueError:
+                    limit = default_limit
+        client_ip = get_client_ip(request)
+        allowed, retry_after = _rate_limiter.check(bucket, client_ip, limit, window_seconds)
+        if not allowed:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail=f"Rate limit exceeded for {bucket}. Please retry in {retry_after} seconds.",
+                headers={"Retry-After": str(retry_after)},
+            )
+
+    return _dependency
+
+
+_HTTP_413 = getattr(status, "HTTP_413_CONTENT_TOO_LARGE", 413)
+
+
+def enforce_max_body_size(max_bytes: int) -> Callable:
+    """
+    FastAPI dependency rejecting oversized request payloads before handler execution.
+    """
+    async def _dependency(request: Request) -> None:
+        content_length = request.headers.get("Content-Length")
+        if content_length is not None:
+            try:
+                declared_size = int(content_length)
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid Content-Length header.",
+                )
+            if declared_size > max_bytes:
+                raise HTTPException(
+                    status_code=_HTTP_413,
+                    detail=f"Request payload exceeds maximum allowed size of {max_bytes} bytes.",
+                )
+        body = await request.body()
+        if len(body) > max_bytes:
+            raise HTTPException(
+                status_code=_HTTP_413,
+                detail=f"Request payload exceeds maximum allowed size of {max_bytes} bytes.",
+            )
+
+    return _dependency

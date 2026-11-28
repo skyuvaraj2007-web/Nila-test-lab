@@ -43,11 +43,11 @@ class AssumptionModel(BaseModel):
     checked: bool
 
 class AnalyzeRequest(BaseModel):
-    statement: str
-    language: Optional[str] = "python"
-    constraints: Optional[str] = None
-    title: Optional[str] = None
-    mode: Optional[str] = "manual"
+    statement: str = Field(..., min_length=1, max_length=20000)
+    language: Optional[str] = Field("python", max_length=32)
+    constraints: Optional[str] = Field(None, max_length=10000)
+    title: Optional[str] = Field(None, max_length=300)
+    mode: Optional[str] = Field("manual", max_length=32)
 
 class AnalyzeResponse(BaseModel):
     success: bool
@@ -93,35 +93,35 @@ class AnalyzeResponse(BaseModel):
 
 # ----------------- Generation -----------------
 class GenerateCategoryConfig(BaseModel):
-    basic: int = 5
-    boundary: int = 4
-    edge: int = 3
-    invalid: int = 2
-    random: int = 6
+    basic: int = Field(5, ge=0, le=50)
+    boundary: int = Field(4, ge=0, le=50)
+    edge: int = Field(3, ge=0, le=50)
+    invalid: int = Field(2, ge=0, le=50)
+    random: int = Field(6, ge=0, le=50)
 
 class TestCaseModel(BaseModel):
-    id: str
-    category: str
-    rule: str
-    input: str
-    expected: str
-    expected_output: Optional[str] = None
-    explanation: str
+    id: str = Field(..., max_length=64)
+    category: str = Field(..., max_length=64)
+    rule: str = Field(..., max_length=500)
+    input: str = Field(..., max_length=20000)
+    expected: str = Field(..., max_length=20000)
+    expected_output: Optional[str] = Field(None, max_length=20000)
+    explanation: str = Field(..., max_length=2000)
     is_valid: Optional[bool] = True
-    validation_status: Optional[str] = "VALID"
-    validation_message: Optional[str] = None
+    validation_status: Optional[str] = Field("VALID", max_length=32)
+    validation_message: Optional[str] = Field(None, max_length=1000)
 
 class GenerateRequest(BaseModel):
-    statement: str
-    language: str = "python"
+    statement: str = Field(..., min_length=1, max_length=20000)
+    language: str = Field("python", max_length=32)
     analysis: Optional[Dict[str, Any]] = None
     input_schema: Optional[Dict[str, Any]] = None
     categories: Optional[GenerateCategoryConfig] = None
     categories_enabled: Optional[Dict[str, bool]] = None
     avoid_duplicates: bool = True
-    seed: Optional[str] = "0x7E3F1A"
-    test_case_count: Optional[int] = 10
-    mode: Optional[str] = "manual"
+    seed: Optional[str] = Field("0x7E3F1A", max_length=64)
+    test_case_count: Optional[int] = Field(10, ge=1, le=50)
+    mode: Optional[str] = Field("manual", max_length=32)
 
 class GenerateResponse(BaseModel):
     success: bool
@@ -133,11 +133,11 @@ class GenerateResponse(BaseModel):
     question_hash: Optional[str] = None
 
 class ValidateInputsRequest(BaseModel):
-    statement: str
-    test_cases: List[TestCaseModel]
-    language: Optional[str] = "python"
-    constraints: Optional[str] = None
-    title: Optional[str] = None
+    statement: str = Field("", max_length=20000)
+    test_cases: List[TestCaseModel] = Field(..., max_length=100)
+    language: Optional[str] = Field("python", max_length=32)
+    constraints: Optional[str] = Field(None, max_length=10000)
+    title: Optional[str] = Field(None, max_length=300)
     input_schema: Optional[Dict[str, Any]] = None
 
 class ValidateInputsResponse(BaseModel):

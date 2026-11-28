@@ -8,7 +8,12 @@ from .routes import (
     upload_router,
     execute_router
 )
-from .security import get_allowed_origins, require_api_auth
+from .security import (
+    enforce_max_body_size,
+    get_allowed_origins,
+    rate_limit,
+    require_api_auth,
+)
 
 app = FastAPI(
     title="Nila TestLab Deterministic API",
@@ -29,13 +34,25 @@ app.add_middleware(
 app.include_router(health_router, prefix="/api", tags=["System"])
 app.include_router(languages_router, prefix="/api", tags=["Languages"])
 
-# Protected analysis, generation, and upload endpoints
-auth_deps = [Depends(require_api_auth)]
-app.include_router(analyze_router, prefix="/api", tags=["Analysis"], dependencies=auth_deps)
-app.include_router(generate_router, prefix="/api", tags=["Generation"], dependencies=auth_deps)
-app.include_router(upload_router, prefix="/api", tags=["Upload"], dependencies=auth_deps)
+# Public stateless analysis, generation, and upload endpoints (protected by rate limiting + size bounds)
+analyze_deps = [
+    Depends(enforce_max_body_size(128 * 1024)),
+    Depends(rate_limit("analyze", 60, "NILA_RATE_LIMIT_ANALYZE")),
+]
+generate_deps = [
+    Depends(enforce_max_body_size(256 * 1024)),
+    Depends(rate_limit("generate", 45, "NILA_RATE_LIMIT_GENERATE")),
+]
+upload_deps = [
+    Depends(enforce_max_body_size(6 * 1024 * 1024)),
+    Depends(rate_limit("upload", 20, "NILA_RATE_LIMIT_UPLOAD")),
+]
+app.include_router(analyze_router, prefix="/api", tags=["Analysis"], dependencies=analyze_deps)
+app.include_router(generate_router, prefix="/api", tags=["Generation"], dependencies=generate_deps)
+app.include_router(upload_router, prefix="/api", tags=["Upload"], dependencies=upload_deps)
 
-# Legacy execution router (disabled by default in Normal Mode; protected by auth)
+# Legacy execution router (disabled by default in Normal Mode; strictly protected by NILA_API_TOKEN)
+auth_deps = [Depends(require_api_auth)]
 app.include_router(execute_router, prefix="/api", tags=["Execution"], dependencies=auth_deps)
 
 @app.get("/")
