@@ -304,107 +304,115 @@ html.dark ::-webkit-scrollbar-thumb:hover {
    Timeline: 0-1s Trails | 1-2s Logo | 2-3s NILA TESTLAB | 3-4s Tagline | 4-5s Sweep
    ========================================================================== */
 /* ==========================================================================
-   NILA TESTLAB — 5.0s CINEMATIC FULL LOGO REVEAL (EXACT SOURCE IMAGE LAYERS)
-   0.0-0.7s (0%-14%):   Dark intro & central spotlight activation
-   0.7-1.5s (14%-30%):  N emblem + inner checkmark + pixels + sparkle
-   1.5-2.3s (30%-46%):  Orbit reveal + cyan/purple energy trail
-   2.3-3.2s (46%-64%):  "Nila" then "TestLab" masked reveal + light sweep
-   3.2-4.0s (64%-80%):  Laptop </> icon + circular blue checkmark pop-glow
-   4.0-4.6s (80%-92%):  TEST • LEARN • EXCEL & horizontal lines expand
-   4.6-5.0s (92%-100%): Full unclipped logo + final wave + smooth exit
+   NILA TESTLAB — 8.0s BLOCKBUSTER CINEMATIC LOGO REVEAL (EXACT SOURCE LOGO)
+   0.0-1.5s (0%-18.75%):   Scene 1 — Darkness & slow camera push
+   1.5-3.0s (18.75%-37.5%): Scene 2 — Energy awakening, 3D fragments & vortex
+   3.0-4.5s (37.5%-56.25%): Scene 3 — N emblem + checkmark + pixels + orbit + sparkle
+   4.5-6.5s (56.25%-81.25%):Scene 4 — Nila + TestLab + Laptop </> + Checkmark + Tagline
+   6.5-7.5s (81.25%-93.75%):Scene 5 — Final hero pulse & highlight
+   7.5-8.0s (93.75%-100%):  Scene 6 — Push-through transition into dashboard
    ========================================================================== */
-@keyframes nila-dark-spotlight {
-  0% { opacity: 0; transform: scale(0.84); }
-  14% { opacity: 0.92; transform: scale(1); }
-  90% { opacity: 0.96; transform: scale(1.02); }
-  100% { opacity: 0; transform: scale(1.06); }
+@keyframes nila-b8-spotlight {
+  0%, 28% { opacity: 0; transform: scale(0.76); }
+  39% { opacity: 0.96; transform: scale(1.03); }
+  45%, 88% { opacity: 0.98; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(1.12); }
 }
 
-@keyframes nila-seq-emblem {
-  0%, 14% { opacity: 0; clip-path: inset(23% 89% 37% 11%); transform: scale(0.96); }
-  26%, 92% { opacity: 1; clip-path: inset(23% 62% 37% 11%); transform: scale(1); }
-  100% { opacity: 1; clip-path: inset(23% 62% 37% 11%); transform: scale(1); }
+@keyframes nila-b8-camera {
+  0% { transform: scale(0.92); }
+  37.5% { transform: scale(0.97); }
+  43% { transform: scale(1.025); }
+  56% { transform: scale(1); }
+  88% { transform: scale(1.015); }
+  100% { transform: scale(1.08); }
 }
 
-@keyframes nila-seq-pixels {
-  0%, 19% { opacity: 0; transform: translate3d(-10px, 6px, 0) scale(0.85); }
-  27%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+@keyframes nila-b8-emblem {
+  0%, 37.5% { opacity: 0; clip-path: inset(23% 89% 37% 11%); transform: scale(0.92); }
+  46%, 100% { opacity: 1; clip-path: inset(23% 62% 37% 11%); transform: scale(1); }
 }
 
-@keyframes nila-seq-sparkle {
-  0%, 22% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
-  27% { opacity: 1; transform: scale(1.16) rotate(0deg); }
-  31%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+@keyframes nila-b8-pixels {
+  0%, 42% { opacity: 0; transform: translate3d(-14px, 8px, 0) scale(0.82); }
+  49%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
-@keyframes nila-seq-orbit {
-  0%, 30% { opacity: 0; clip-path: inset(21% 96% 33% 4%); }
-  44%, 100% { opacity: 1; clip-path: inset(21% 56% 33% 4%); }
+@keyframes nila-b8-orbit {
+  0%, 44% { opacity: 0; clip-path: inset(21% 96% 33% 4%); }
+  54%, 100% { opacity: 1; clip-path: inset(21% 56% 33% 4%); }
 }
 
-@keyframes nila-orbit-stroke {
-  0%, 30% { opacity: 0; stroke-dashoffset: 380; }
-  33% { opacity: 0.95; }
-  44% { opacity: 0.85; stroke-dashoffset: 0; }
-  48%, 100% { opacity: 0; stroke-dashoffset: -120; }
+@keyframes nila-b8-orbit-stroke {
+  0%, 44% { opacity: 0; stroke-dashoffset: 380; }
+  46% { opacity: 1; }
+  54% { opacity: 0.9; stroke-dashoffset: 0; }
+  58%, 100% { opacity: 0; stroke-dashoffset: -120; }
 }
 
-@keyframes nila-seq-nila {
-  0%, 46% { opacity: 0; clip-path: inset(25% 58% 53% 42%); transform: translate3d(-8px, 0, 0); }
-  55%, 100% { opacity: 1; clip-path: inset(25% 24% 53% 42%); transform: translate3d(0, 0, 0); }
+@keyframes nila-b8-sparkle {
+  0%, 49% { opacity: 0; transform: scale(0.35) rotate(-30deg); }
+  53% { opacity: 1; transform: scale(1.22) rotate(0deg); }
+  57%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
 
-@keyframes nila-seq-testlab {
-  0%, 53% { opacity: 0; clip-path: inset(46% 61% 33% 39%); transform: translate3d(-8px, 0, 0); }
-  63%, 100% { opacity: 1; clip-path: inset(46% 4% 33% 39%); transform: translate3d(0, 0, 0); }
+@keyframes nila-b8-nila {
+  0%, 56.25% { opacity: 0; clip-path: inset(25% 58% 53% 42%); transform: translate3d(-10px, 0, 0); }
+  64%, 100% { opacity: 1; clip-path: inset(25% 24% 53% 42%); transform: translate3d(0, 0, 0); }
 }
 
-@keyframes nila-seq-laptop {
-  0%, 64% { opacity: 0; clip-path: inset(26% 26% 53% 74%); transform: scale(0.92); }
-  74%, 100% { opacity: 1; clip-path: inset(26% 12% 53% 74%); transform: scale(1); }
+@keyframes nila-b8-testlab {
+  0%, 62% { opacity: 0; clip-path: inset(46% 61% 33% 39%); transform: translate3d(-10px, 0, 0); }
+  70%, 100% { opacity: 1; clip-path: inset(46% 4% 33% 39%); transform: translate3d(0, 0, 0); }
 }
 
-@keyframes nila-seq-check {
-  0%, 72% { opacity: 0; transform: scale(0.5); }
-  77% { opacity: 1; transform: scale(1.12); }
-  81%, 100% { opacity: 1; transform: scale(1); }
+@keyframes nila-b8-laptop {
+  0%, 68% { opacity: 0; clip-path: inset(26% 26% 53% 74%); transform: scale(0.9); }
+  75%, 100% { opacity: 1; clip-path: inset(26% 12% 53% 74%); transform: scale(1); }
 }
 
-@keyframes nila-seq-tagline {
-  0%, 78% { opacity: 0; clip-path: inset(65% 50% 18% 50%); }
-  88%, 100% { opacity: 1; clip-path: inset(65% 2% 18% 2%); }
+@keyframes nila-b8-check {
+  0%, 73% { opacity: 0; transform: scale(0.45); }
+  77% { opacity: 1; transform: scale(1.16); }
+  80%, 100% { opacity: 1; transform: scale(1); }
 }
 
-@keyframes nila-seq-complete {
-  0%, 86% { opacity: 0; }
-  90%, 100% { opacity: 1; }
+@keyframes nila-b8-tagline {
+  0%, 76% { opacity: 0; clip-path: inset(65% 50% 18% 50%); }
+  82%, 100% { opacity: 1; clip-path: inset(65% 2% 18% 2%); }
 }
 
-@keyframes nila-final-wave {
-  0%, 56% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-16deg); }
-  61% { opacity: 0.45; }
-  66% { opacity: 0; transform: translate3d(125%, 0, 0) skewX(-16deg); }
-  91% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-16deg); }
-  96% { opacity: 0.55; }
-  100% { opacity: 0; transform: translate3d(130%, 0, 0) skewX(-16deg); }
+@keyframes nila-b8-complete {
+  0%, 81% { opacity: 0; }
+  85%, 100% { opacity: 1; }
 }
 
-@keyframes nila-splash-exit {
-  0%, 92% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; transform: scale(1.018); }
+@keyframes nila-b8-sweep {
+  0%, 60% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-16deg); }
+  65% { opacity: 0.45; }
+  70% { opacity: 0; transform: translate3d(130%, 0, 0) skewX(-16deg); }
+  84% { opacity: 0; transform: translate3d(-120%, 0, 0) skewX(-16deg); }
+  89% { opacity: 0.55; }
+  94%, 100% { opacity: 0; transform: translate3d(135%, 0, 0) skewX(-16deg); }
 }
 
-.nila-dark-spotlight { animation: nila-dark-spotlight 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
-.nila-seq-emblem { animation: nila-seq-emblem 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
-.nila-seq-pixels { clip-path: inset(44% 86% 36% 4%); animation: nila-seq-pixels 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
-.nila-seq-sparkle { clip-path: inset(14% 56% 71% 33%); animation: nila-seq-sparkle 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; transform-origin: 38% 21%; will-change: transform, opacity; }
-.nila-seq-orbit { animation: nila-seq-orbit 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, opacity; }
-.nila-orbit-stroke { stroke-dasharray: 380; animation: nila-orbit-stroke 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.nila-seq-nila { animation: nila-seq-nila 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
-.nila-seq-testlab { animation: nila-seq-testlab 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
-.nila-seq-laptop { animation: nila-seq-laptop 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
-.nila-seq-check { clip-path: inset(37% 4% 51% 87%); transform-origin: 91% 44%; animation: nila-seq-check 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
-.nila-seq-tagline { animation: nila-seq-tagline 5s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, opacity; }
-.nila-seq-complete { animation: nila-seq-complete 5s ease-out forwards; will-change: opacity; }
-.nila-final-wave { animation: nila-final-wave 5s cubic-bezier(0.4, 0, 0.2, 1) forwards; will-change: transform, opacity; }
-.nila-anim-container-exit { animation: nila-splash-exit 5s cubic-bezier(0.4, 0, 0.2, 1) forwards; will-change: transform, opacity; }
+@keyframes nila-b8-exit {
+  0%, 93.75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.nila-b8-spotlight { animation: nila-b8-spotlight 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+.nila-b8-camera { animation: nila-b8-camera 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform; }
+.nila-b8-emblem { animation: nila-b8-emblem 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
+.nila-b8-pixels { clip-path: inset(44% 86% 36% 4%); animation: nila-b8-pixels 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+.nila-b8-orbit { animation: nila-b8-orbit 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, opacity; }
+.nila-b8-orbit-stroke { stroke-dasharray: 380; animation: nila-b8-orbit-stroke 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.nila-b8-sparkle { clip-path: inset(14% 56% 71% 33%); transform-origin: 38% 21%; animation: nila-b8-sparkle 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+.nila-b8-nila { animation: nila-b8-nila 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
+.nila-b8-testlab { animation: nila-b8-testlab 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
+.nila-b8-laptop { animation: nila-b8-laptop 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, transform, opacity; }
+.nila-b8-check { clip-path: inset(37% 4% 51% 87%); transform-origin: 91% 44%; animation: nila-b8-check 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: transform, opacity; }
+.nila-b8-tagline { animation: nila-b8-tagline 8s cubic-bezier(0.22, 1, 0.36, 1) forwards; will-change: clip-path, opacity; }
+.nila-b8-complete { animation: nila-b8-complete 8s ease-out forwards; will-change: opacity; }
+.nila-b8-sweep { animation: nila-b8-sweep 8s cubic-bezier(0.4, 0, 0.2, 1) forwards; will-change: transform, opacity; }
+.nila-b8-exit { animation: nila-b8-exit 8s cubic-bezier(0.4, 0, 0.2, 1) forwards; will-change: opacity; }
