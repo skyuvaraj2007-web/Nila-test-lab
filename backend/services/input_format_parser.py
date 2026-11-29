@@ -247,7 +247,7 @@ class InputFormatParser:
         if any(w in lowered for w in [
             "binary search", "search an element using binary search",
             "bsearch", "binary search in array"
-        ]) and not any(w in lowered for w in ["tree", "bst"]):
+        ]) and not ("tree" in lowered or bool(re.search(r"\bbst\b", lowered))):
             variant = "NK_ARRAY"
             if sample_inputs:
                 sample_lines = [l.strip() for l in sample_inputs[0].split('\n') if l.strip()]

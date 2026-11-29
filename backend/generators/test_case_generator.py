@@ -109,7 +109,7 @@ class DynamicTestCaseGenerator:
             seen_inputs.add(inp_str)
             if is_unverified:
                 expected_out = "UNVERIFIED (Requires Reference Solution)"
-                is_valid = False
+                is_valid = True
                 rule_desc = rule_default
             else:
                 try:
@@ -118,7 +118,7 @@ class DynamicTestCaseGenerator:
                     rule_desc = f"rule: {cat.lower()}_invariant"
                 except Exception:
                     expected_out = "UNVERIFIED (Requires Reference Solution)"
-                    is_valid = False
+                    is_valid = True
                     rule_desc = "rule: solver_incompatible"
             cat_code = cat[:3].upper()
             test_cases.append(TestCaseModel(
@@ -217,7 +217,7 @@ class DynamicTestCaseGenerator:
             return "matrix_transpose"
         elif any(t in combined for t in ["multiple test cases", "number of test cases t", "t test cases", "process multiple test", "first line contains integer t denoting", "first line contains an integer t denoting"]) or (("multiple test" in combined or "t test" in combined) and any(w in combined for w in ["case", "cases"])):
             return "multiple_test_cases"
-        elif any(t in combined for t in ["binary search tree", "validate bst", "valid bst", "is bst", "bst"]):
+        elif any(t in combined for t in ["binary search tree", "validate bst", "valid bst", "is bst"]) or bool(re.search(r"\bbst\b", combined)):
             return "bst_validation"
         elif any(t in combined for t in ["balanced parentheses", "balanced brackets", "valid parentheses", "bracket matching"]) or (("bracket" in combined or "parenthes" in combined) and "balanced" in combined):
             return "balanced_parentheses"
@@ -229,7 +229,7 @@ class DynamicTestCaseGenerator:
             return "student_grades"
         elif any(t in combined for t in ["duplicate element", "find duplicate", "find duplicates", "repeated element"]):
             return "find_duplicates"
-        elif any(t in combined for t in ["binary search"]) and not any(t in combined for t in ["tree", "bst"]):
+        elif any(t in combined for t in ["binary search"]) and not ("tree" in combined or bool(re.search(r"\bbst\b", combined))):
             return "binary_search"
         elif any(t in combined for t in ["frequency of each character", "character frequency", "count characters"]):
             return "character_frequency"

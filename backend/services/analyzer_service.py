@@ -399,10 +399,10 @@ class QuestionUnderstandingEngine:
                 "Tracking element appearance counts to detect non-unique values.",
                 "O(N)", "O(N)"
             )
-        # Distinguish Binary Search Tree (BST) operations from Array Binary Search
-        elif any(term in combined for term in ["binary search tree", "bst"]) or (
+        # Distinguish Binary Search Tree (BST) operations from Array Binary Search (word-boundary \bbst\b avoids 'substring')
+        elif "binary search tree" in combined or bool(re.search(r"\bbst\b", combined)) or (
             ("tree" in combined or "root" in combined or "node" in combined or "leaf" in combined) and
-            ("binary" in combined or "bst" in combined)
+            ("binary" in combined or bool(re.search(r"\bbst\b", combined)))
         ):
             if any(term in combined for term in ["validate", "validation", "is valid", "valid bst", "satisfies", "check bst"]):
                 return (

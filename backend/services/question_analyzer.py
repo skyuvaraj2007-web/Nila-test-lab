@@ -131,7 +131,7 @@ class QuestionAnalyzer:
                 "Vertex adjacency representation with state-space traversal.",
                 "O(V + E)", "O(V)"
             )
-        elif any(w in combined for w in ["tree", "binary tree", "bst", "inorder", "preorder", "postorder", "lowest common ancestor"]):
+        elif any(w in combined for w in ["tree", "binary tree", "inorder", "preorder", "postorder", "lowest common ancestor"]) or bool(re.search(r"\bbst\b", combined)):
             return (
                 "TREE",
                 "Tree Traversal / Hierarchical Recursion",
