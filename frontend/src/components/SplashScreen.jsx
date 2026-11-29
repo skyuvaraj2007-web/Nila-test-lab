@@ -56,6 +56,7 @@ export const SplashScreen = () => {
   const completedRef = useRef(false);
   const canvasRef = useRef(null);
   const audioRef = useRef(null);
+  const mutedRef = useRef(false);
 
   const dismissSplash = () => {
     if (completedRef.current) return;
@@ -115,6 +116,7 @@ export const SplashScreen = () => {
     // Start Web Audio cinematic soundtrack (respecting autoplay rules)
     const audio = createSplashAudioController();
     audioRef.current = audio;
+    audio.setMuted(mutedRef.current);
     audio.start();
     const unlock = () => {
       audio.unlockOnGesture();
@@ -355,11 +357,12 @@ export const SplashScreen = () => {
   }
 
   const toggleMute = () => {
+    const next = !muted;
+    mutedRef.current = next;
+    setMuted(next);
     if (audioRef.current) {
-      const next = !muted;
       audioRef.current.unlockOnGesture();
       audioRef.current.setMuted(next);
-      setMuted(next);
     }
   };
 
