@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nila TestLab</string>
+    <string name="title_activity_main">Nila TestLab</string>
+    <string name="package_name">com.nilatestlab.app</string>
+    <string name="custom_url_scheme">com.nilatestlab.app</string>
+</resources>

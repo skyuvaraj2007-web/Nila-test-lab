@@ -122,7 +122,12 @@ export function generateReportId() {
 /**
  * Triggers browser download for a Blob and revokes temporary ObjectURL safely.
  */
+import { isNativeAndroid, saveAndShareBlobNative } from './nativeAndroidService';
+
 function downloadBlob(blob, filename) {
+  if (isNativeAndroid()) {
+    return saveAndShareBlobNative(blob, filename);
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -133,6 +138,7 @@ function downloadBlob(blob, filename) {
     if (a.parentNode) document.body.removeChild(a);
     URL.revokeObjectURL(url);
   }, 250);
+  return Promise.resolve();
 }
 
 /**
@@ -851,7 +857,7 @@ export async function exportTestCasesToPDF(payload) {
 
   const filename = getExportFilename('pdf', { title: problemTitle, language: langInfo.id, dateStr: generatedIST.dateStr });
   const pdfBlob = doc.output('blob');
-  downloadBlob(pdfBlob, filename);
+  await downloadBlob(pdfBlob, filename);
   return { success: true, reportId, format: 'pdf', filename, generatedAt: generatedIST.full };
 }
 
@@ -1140,7 +1146,7 @@ export async function exportTestCasesToWord(payload) {
 
   const filename = getExportFilename('docx', { title: problemTitle, language: langInfo.id, dateStr: generatedIST.dateStr });
   const wordBlob = await docx.Packer.toBlob(docFile);
-  downloadBlob(wordBlob, filename);
+  await downloadBlob(wordBlob, filename);
   return { success: true, reportId, format: 'docx', filename, generatedAt: generatedIST.full };
 }
 
@@ -1471,6 +1477,6 @@ export async function exportTestCasesToExcel(payload) {
   const excelBlob = new Blob([buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
   });
-  downloadBlob(excelBlob, filename);
+  await downloadBlob(excelBlob, filename);
   return { success: true, reportId, format: 'xlsx', filename, generatedAt: generatedIST.full };
 }

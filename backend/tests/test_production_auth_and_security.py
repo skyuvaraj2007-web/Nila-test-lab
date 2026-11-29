@@ -357,6 +357,19 @@ class TestProductionAuthAndSecurity(unittest.TestCase):
             )
             self.assertNotIn("access-control-allow-origin", h_bad)
 
+            for cap_origin in ("https://localhost", "capacitor://localhost"):
+                s_cap, h_cap, _ = await asgi_request(
+                    "OPTIONS",
+                    "/api/analyze",
+                    headers={
+                        "Origin": cap_origin,
+                        "Access-Control-Request-Method": "POST",
+                    },
+                    asgi_app=reloaded_main.app,
+                )
+                self.assertEqual(s_cap, 200)
+                self.assertEqual(h_cap.get("access-control-allow-origin"), cap_origin)
+
         asyncio.run(run())
 
 

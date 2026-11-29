@@ -37,8 +37,16 @@ def get_allowed_origins() -> List[str]:
         for o in raw.split(",")
         if o.strip() and o.strip() != "*"
     ]
+    capacitor_origins = [
+        "https://localhost",
+        "capacitor://localhost",
+    ]
     if is_production_env():
-        return configured
+        merged_prod = []
+        for origin in configured + capacitor_origins:
+            if origin not in merged_prod:
+                merged_prod.append(origin)
+        return merged_prod
     dev_defaults = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",
@@ -47,7 +55,7 @@ def get_allowed_origins() -> List[str]:
     ]
     # Merge without duplicates, preserving order
     merged = []
-    for origin in configured + dev_defaults:
+    for origin in configured + capacitor_origins + dev_defaults:
         if origin not in merged:
             merged.append(origin)
     return merged

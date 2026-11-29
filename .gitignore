@@ -3,3 +3,12 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
+frontend/android/.gradle/
+frontend/android/**/build/
+frontend/android/local.properties
+frontend/android/app/src/main/assets/public/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
