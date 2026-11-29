@@ -194,7 +194,14 @@ export function prepareExportContext(payload = {}) {
   const problemStatement = String(statement || '').trim() || 'Not Available';
   const resolvedInputFormat = String(inputFormat || analysis?.input_format || '').trim() || 'Not Available';
   const resolvedOutputFormat = String(outputFormat || analysis?.output_format || '').trim() || 'Not Available';
-  const resolvedConstraints = String(constraints || analysis?.constraints || '').trim() || 'Not Available';
+  const rawConstraintsSource = constraints || analysis?.constraints || '';
+  const resolvedConstraints = (Array.isArray(rawConstraintsSource)
+    ? rawConstraintsSource
+        .map((c) => (typeof c === 'string' ? c : [c?.text, c?.note].filter(Boolean).join(' — ')))
+        .filter(Boolean)
+        .join('; ')
+    : String(rawConstraintsSource || '')
+  ).trim() || 'Not Available';
 
   // Exact reference code: ONLY from approved reference solution or explicit referenceCode (never student code)
   const approvedCode = approvedReferenceSolution?.code && String(approvedReferenceSolution.code).trim()
@@ -698,7 +705,7 @@ export async function exportTestCasesToPDF(payload) {
     head: [['ID', 'Category', 'Description', 'Input Data', 'Expected Output', 'Captured Output', 'Exec Status', 'Verification']],
     body: tcRows,
     showHead: 'everyPage',
-    rowPageBreak: 'auto',
+    rowPageBreak: 'avoid',
     theme: 'grid',
     headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold', fontSize: 7.5, cellPadding: 4 },
     bodyStyles: { fontSize: 7.2, textColor: [30, 41, 59], cellPadding: 4, overflow: 'linebreak', valign: 'top' },
