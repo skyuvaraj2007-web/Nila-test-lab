@@ -210,7 +210,25 @@ export function prepareExportContext(payload = {}) {
   const modalRefCode = referenceCode && String(referenceCode).trim() ? String(referenceCode) : '';
   const exactReferenceCode = approvedCode || modalRefCode || '';
   const hasReferenceCode = exactReferenceCode.length > 0;
-  const refLangResolved = approvedReferenceSolution?.language || referenceLanguage || langInfo.id;
+  const inferReferenceLanguage = () => {
+    const trimmed = exactReferenceCode.trim();
+    const rawCandidate = approvedReferenceSolution?.language || referenceLanguage || langInfo.id;
+    if (trimmed && (!approvedReferenceSolution?.language || String(rawCandidate).toLowerCase() === 'python')) {
+      if (/\bpublic\s+class\b|\bSystem\.out\.|import\s+java\./.test(trimmed)) return 'java';
+      if (/#include\s*<iostream>|std::(cout|cin|string|vector)/.test(trimmed)) return 'cpp';
+      if (/#include\s*<stdio\.h>|\bprintf\s*\(/.test(trimmed)) return 'c';
+    }
+    if (
+      !approvedReferenceSolution?.language &&
+      String(referenceLanguage || '').toLowerCase() === 'python' &&
+      langInfo.id !== 'python' &&
+      !/\bdef\s+\w+\s*\(|\bprint\s*\(/.test(trimmed)
+    ) {
+      return langInfo.id;
+    }
+    return rawCandidate;
+  };
+  const refLangResolved = inferReferenceLanguage();
   let refLangLabel = langInfo.label;
   try {
     refLangLabel = resolveSupportedLanguage(refLangResolved).label;

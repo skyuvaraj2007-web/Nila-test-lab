@@ -227,6 +227,18 @@ export function applyPdfHeaderAndFooterAllPages(doc, branding, { reportTitle, pr
     doc.setTextColor(8, 123, 238); // #087BEE Electric Blue
     doc.text('TestLab', brandX + nilaWidth, 38);
 
+    // Right-aligned Generated Date & Time in IST (measure first so subtitle never collides or truncates abruptly)
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    doc.setTextColor(16, 42, 86);
+    const rightTopText = `Generated: ${generatedIST.dateStr}  ${generatedIST.timeStr}`;
+    doc.text(rightTopText, pageWidth - margin, 53, { align: 'right' });
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(100, 116, 139);
+    const rightBottomText = `${generatedIST.timeZone}  |  ${reportId}`;
+    doc.text(rightBottomText, pageWidth - margin, 65, { align: 'right' });
+    const rightBottomWidth = doc.getTextWidth(rightBottomText);
+
     // Report Type & Exercise Subtitle below brand name
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9);
@@ -236,16 +248,30 @@ export function applyPdfHeaderAndFooterAllPages(doc, branding, { reportTitle, pr
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(71, 85, 105);
-    doc.text(String(problemTitle || '').slice(0, 42), brandX, 65);
-
-    // Right-aligned Generated Date & Time in IST
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
-    doc.setTextColor(16, 42, 86);
-    doc.text(`Generated: ${generatedIST.dateStr}  ${generatedIST.timeStr}`, pageWidth - margin, 53, { align: 'right' });
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(100, 116, 139);
-    doc.text(`${generatedIST.timeZone}  |  ${reportId}`, pageWidth - margin, 65, { align: 'right' });
+    const maxSubtitleWidth = Math.max(120, pageWidth - margin - rightBottomWidth - 14 - brandX);
+    const rawSubtitle = String(problemTitle || '').trim();
+    let fittedSubtitle = rawSubtitle;
+    if (doc.getTextWidth(fittedSubtitle) > maxSubtitleWidth) {
+      const words = rawSubtitle.split(/\s+/);
+      let candidate = '';
+      for (const w of words) {
+        const next = candidate ? `${candidate} ${w}` : w;
+        if (doc.getTextWidth(`${next}...`) <= maxSubtitleWidth) {
+          candidate = next;
+        } else {
+          break;
+        }
+      }
+      if (candidate) {
+        fittedSubtitle = `${candidate}...`;
+      } else {
+        while (fittedSubtitle.length > 1 && doc.getTextWidth(`${fittedSubtitle}...`) > maxSubtitleWidth) {
+          fittedSubtitle = fittedSubtitle.slice(0, -1);
+        }
+        fittedSubtitle = `${fittedSubtitle}...`;
+      }
+    }
+    doc.text(fittedSubtitle, brandX, 65);
 
     // Thin navy-blue divider below header
     doc.setDrawColor(16, 42, 86); // #102A56
