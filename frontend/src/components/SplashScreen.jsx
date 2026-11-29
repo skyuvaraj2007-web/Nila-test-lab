@@ -1,172 +1,110 @@
 import React, { useState, useEffect, useRef } from 'react';
 import mainLogoImg from '../assets/splash/main_logo.png';
 import nilaSymbolImg from '../assets/splash/nila_symbol.png';
-import energyOrbitImg from '../assets/splash/energy_orbit.png';
-import starSparkleImg from '../assets/splash/star_sparkle.png';
 
-const SPLASH_DURATION_MS = 5000;
-const REDUCED_DURATION_MS = 650;
-const PALETTE = ['#0066FF', '#00CFFF', '#174BFF', '#7028FF', '#8B20FF'];
+const SPLASH_DURATION_MS = 3800;
+const REDUCED_DURATION_MS = 550;
+const ASSET_LOAD_FALLBACK_MS = 1200;
+const HARD_FAILSAFE_MS = 5500;
+const SESSION_KEY = 'nila_splash_shown';
+
+let splashStartedInMemory = false;
+
+function preloadImage(src) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      resolve(ok);
+    };
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(() => finish(true)).catch(() => finish(true));
+      } else {
+        finish(true);
+      }
+    };
+    img.onerror = () => finish(false);
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) {
+      finish(true);
+    }
+  });
+}
 
 export const SplashScreen = () => {
   const [visible, setVisible] = useState(() => {
+    if (splashStartedInMemory) return false;
     try {
-      return !sessionStorage.getItem('nila_splash_shown');
+      return !sessionStorage.getItem(SESSION_KEY);
     } catch (_) {
       return true;
     }
   });
+  const [assetsReady, setAssetsReady] = useState(false);
+  const [logoError, setLogoError] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const canvasRef = useRef(null);
+  const [isExiting, setIsExiting] = useState(false);
+  const completedRef = useRef(false);
+
+  const dismissSplash = () => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    splashStartedInMemory = true;
+    try {
+      sessionStorage.setItem(SESSION_KEY, 'true');
+    } catch (_) {}
+    setVisible(false);
+  };
 
   useEffect(() => {
     if (!visible) return;
-
-    // Preload transparent logo layers immediately to eliminate flicker
-    [mainLogoImg, nilaSymbolImg, energyOrbitImg, starSparkleImg].forEach((src) => {
-      const img = new Image();
-      img.src = src;
-    });
+    splashStartedInMemory = true;
 
     const prefersReduced = Boolean(
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );
     setReducedMotion(prefersReduced);
 
-    const totalDuration = prefersReduced ? REDUCED_DURATION_MS : SPLASH_DURATION_MS;
-    const dismissTimer = setTimeout(() => {
-      setVisible(false);
-      try {
-        sessionStorage.setItem('nila_splash_shown', 'true');
-      } catch (_) {}
-    }, totalDuration);
+    let cancelled = false;
+    const hardFailsafe = setTimeout(dismissSplash, HARD_FAILSAFE_MS);
 
-    if (prefersReduced) {
-      return () => clearTimeout(dismissTimer);
-    }
+    const loadFallback = setTimeout(() => {
+      if (!cancelled) setAssetsReady(true);
+    }, ASSET_LOAD_FALLBACK_MS);
 
-    // Controlled 60fps Canvas Layer: Energy Trails (0-1s) & Subtle Particles (1-2s, 4-5s)
-    // Strictly rendered behind the logo & typography so text remains 100% crisp and readable
-    const canvas = canvasRef.current;
-    if (!canvas) return () => clearTimeout(dismissTimer);
-    const ctx = canvas.getContext('2d');
-
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-
-    const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener('resize', handleResize);
-
-    const ribbons = Array.from({ length: 4 }, (_, i) => {
-      const angle = (i / 4) * Math.PI * 2 + 0.45;
-      const dist = Math.max(width, height) * 0.65;
-      return {
-        startX: width / 2 + Math.cos(angle) * dist,
-        startY: height / 2 + Math.sin(angle) * dist,
-        ctrlX: width / 2 + Math.cos(angle + 0.75) * (dist * 0.42),
-        ctrlY: height / 2 + Math.sin(angle + 0.75) * (dist * 0.42),
-        color: PALETTE[i % PALETTE.length],
-        width: 2 + (i % 2) * 1.2
-      };
-    });
-
-    const particles = Array.from({ length: 42 }, (_, i) => ({
-      angle: (i / 42) * Math.PI * 2 + (Math.random() - 0.5) * 0.25,
-      speed: 1.1 + Math.random() * 2.8,
-      radius: 1.5 + Math.random() * 2.5,
-      color: PALETTE[i % PALETTE.length],
-      isSweep: i >= 18
-    }));
-
-    const startTime = performance.now();
-    let rafId = 0;
-
-    const renderFrame = (now) => {
-      const elapsed = (now - startTime) / 1000;
-      ctx.clearRect(0, 0, width, height);
-
-      const cx = width / 2;
-      const logoCenterY = height / 2 - 48;
-
-      // 0-1s: Elegant electric-blue & cyan energy trails converging behind logo
-      if (elapsed <= 1.35) {
-        const t = Math.min(1, elapsed / 0.95);
-        const fade = elapsed > 0.9 ? Math.max(0, 1 - (elapsed - 0.9) / 0.45) : 1;
-        ctx.save();
-        ctx.globalAlpha = fade * 0.65;
-        ctx.lineCap = 'round';
-        ribbons.forEach((rb) => {
-          ctx.beginPath();
-          ctx.shadowBlur = 14;
-          ctx.shadowColor = rb.color;
-          ctx.strokeStyle = rb.color;
-          ctx.lineWidth = rb.width;
-
-          const steps = 16;
-          const tailStart = Math.max(0, t - 0.38);
-          for (let s = 0; s <= steps; s++) {
-            const p = tailStart + ((t - tailStart) * s) / steps;
-            const inv = 1 - p;
-            const px = inv * inv * rb.startX + 2 * inv * p * rb.ctrlX + p * p * cx;
-            const py = inv * inv * rb.startY + 2 * inv * p * rb.ctrlY + p * p * logoCenterY;
-            if (s === 0) ctx.moveTo(px, py);
-            else ctx.lineTo(px, py);
-          }
-          ctx.stroke();
-        });
-        ctx.restore();
+    Promise.all([preloadImage(mainLogoImg), preloadImage(nilaSymbolImg)]).then(
+      ([mainOk]) => {
+        if (cancelled) return;
+        clearTimeout(loadFallback);
+        if (!mainOk) setLogoError(true);
+        setAssetsReady(true);
       }
-
-      // Controlled subtle particles behind the composition
-      particles.forEach((pt) => {
-        if (!pt.isSweep && elapsed >= 1.0 && elapsed <= 2.4) {
-          const dt = elapsed - 1.0;
-          const dist = 36 + dt * pt.speed * 42;
-          const px = cx + Math.cos(pt.angle) * dist;
-          const py = logoCenterY + Math.sin(pt.angle) * dist;
-          const alpha = Math.max(0, 1 - dt / 1.4) * 0.55;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(px, py, pt.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-
-        if (pt.isSweep && elapsed >= 4.0 && elapsed <= 5.0) {
-          const dt = elapsed - 4.0;
-          const dist = 48 + dt * pt.speed * 130;
-          const px = cx + Math.cos(pt.angle) * dist;
-          const py = height / 2 + Math.sin(pt.angle) * dist;
-          const alpha = Math.max(0, 1 - dt / 1.0) * 0.5;
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = pt.color;
-          ctx.beginPath();
-          ctx.arc(px, py, pt.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
-      });
-
-      if (elapsed < 5.0) {
-        rafId = requestAnimationFrame(renderFrame);
-      }
-    };
-
-    rafId = requestAnimationFrame(renderFrame);
+    );
 
     return () => {
-      clearTimeout(dismissTimer);
-      cancelAnimationFrame(rafId);
-      window.removeEventListener('resize', handleResize);
+      cancelled = true;
+      clearTimeout(loadFallback);
+      clearTimeout(hardFailsafe);
     };
   }, [visible]);
+
+  useEffect(() => {
+    if (!visible || !assetsReady) return;
+
+    const totalMs = reducedMotion ? REDUCED_DURATION_MS : SPLASH_DURATION_MS;
+    const exitStartMs = Math.max(0, totalMs - 320);
+
+    const exitTimer = setTimeout(() => setIsExiting(true), exitStartMs);
+    const doneTimer = setTimeout(dismissSplash, totalMs);
+
+    return () => {
+      clearTimeout(exitTimer);
+      clearTimeout(doneTimer);
+    };
+  }, [visible, assetsReady, reducedMotion]);
 
   if (!visible) return null;
 
@@ -176,22 +114,26 @@ export const SplashScreen = () => {
         id="nila-splash-screen"
         role="status"
         aria-live="polite"
-        className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6 select-none transition-opacity duration-300"
+        className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6 select-none transition-opacity duration-300 ${
+          isExiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
       >
-        <img
-          src={mainLogoImg}
-          alt="Nila TestLab"
-          className="w-40 sm:w-52 h-auto object-contain mb-4"
-        />
-        <h1
-          className="text-3xl sm:text-5xl font-bold tracking-[0.08em] text-[#071638] text-center"
-          style={{ fontFamily: "'Space Grotesk', 'Manrope', sans-serif" }}
-        >
-          NILA <span className="text-[#0066FF]">TESTLAB</span>
-        </h1>
-        <p className="mt-3 text-xs sm:text-sm font-medium tracking-[0.28em] text-slate-600">
-          TEST <span className="text-[#0066FF]">•</span> LEARN <span className="text-[#0066FF]">•</span> EXCEL
-        </p>
+        {!logoError ? (
+          <img
+            src={mainLogoImg}
+            alt="Nila TestLab"
+            className="w-[min(78vw,320px)] sm:w-[min(65vw,440px)] md:w-[480px] xl:w-[540px] h-auto max-w-full object-contain"
+          />
+        ) : (
+          <div className="text-center">
+            <div className="text-3xl sm:text-5xl font-bold tracking-[0.08em] text-[#07142E]">
+              Nila <span className="text-[#087BFF]">TestLab</span>
+            </div>
+            <p className="mt-3 text-xs sm:text-sm font-semibold tracking-[0.28em] text-[#07142E]/75">
+              TEST <span className="text-[#087BFF]">•</span> LEARN <span className="text-[#6528F5]">•</span> EXCEL
+            </p>
+          </div>
+        )}
       </div>
     );
   }
@@ -201,87 +143,119 @@ export const SplashScreen = () => {
       id="nila-splash-screen"
       role="status"
       aria-live="polite"
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white px-6 overflow-hidden select-none nila-anim-container-exit"
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden select-none px-5 sm:px-8 ${
+        assetsReady ? 'nila-anim-container-exit' : 'opacity-100'
+      } ${isExiting ? 'pointer-events-none' : ''}`}
+      style={{
+        background:
+          'radial-gradient(ellipse at 50% 42%, #FFFFFF 0%, #F7FAFF 56%, #ECF3FF 100%)'
+      }}
     >
-      {/* Soft Background Radial Lighting */}
+      {/* Phase 1 (0–0.7s): Subtle cinematic atmosphere & electric-blue light sweep */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none nila-anim-aura"
+        className={`absolute inset-0 pointer-events-none ${assetsReady ? 'nila-anim-aura' : 'opacity-0'}`}
         style={{
           background:
-            'radial-gradient(circle at 50% 44%, rgba(0,207,255,0.09) 0%, rgba(112,40,255,0.05) 36%, rgba(255,255,255,0) 68%)'
+            'radial-gradient(circle at 50% 46%, rgba(0,200,255,0.12) 0%, rgba(8,123,255,0.08) 32%, rgba(101,40,245,0.05) 54%, rgba(7,20,46,0) 74%)'
         }}
       />
 
-      {/* Canvas Layer (Strictly behind logo and typography) */}
-      <canvas
-        ref={canvasRef}
+      {/* Top & bottom restrained navy/electric-blue architectural accent rules */}
+      <div
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
+        className="absolute top-0 inset-x-0 h-[3px] pointer-events-none"
+        style={{
+          background: 'linear-gradient(90deg, #07142E 0%, #087BFF 38%, #00C8FF 64%, #6528F5 100%)'
+        }}
       />
 
-      {/* Centered Unified Brand Composition */}
-      <div className="relative z-10 flex flex-col items-center text-center max-w-2xl w-full">
-        {/* 1–2s: Centered Original Nila Emblem */}
-        <div className="relative w-36 h-32 sm:w-44 sm:h-38 mb-5 sm:mb-7">
-          <img
-            src={nilaSymbolImg}
-            alt="Nila Symbol"
-            className="relative w-full h-full object-contain nila-anim-emblem"
-          />
-          <img
-            src={starSparkleImg}
-            alt=""
-            className="absolute -top-2 right-0 w-7 h-7 sm:w-9 sm:h-9 object-contain nila-anim-sparkle"
-          />
+      {/* Moving electric-blue light sweep across background */}
+      {assetsReady && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 -left-1/3 w-1/2 pointer-events-none nila-anim-bg-sweep"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(8,123,255,0) 0%, rgba(0,200,255,0.14) 48%, rgba(101,40,245,0.08) 72%, rgba(8,123,255,0) 100%)'
+          }}
+        />
+      )}
+
+      {/* Centered Brand Composition */}
+      <div className="relative z-10 flex flex-col items-center justify-center w-full max-w-[600px] mx-auto">
+        <div className="relative flex items-center justify-center w-full min-h-[150px] sm:min-h-[210px] md:min-h-[240px]">
+          {/* Phase 2 (0.7–1.7s): Official Nila symbol reveal + light reflection */}
+          {assetsReady && !logoError && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center justify-center pointer-events-none nila-anim-symbol"
+            >
+              <div className="relative w-32 h-28 sm:w-44 sm:h-36 md:w-48 md:h-40 overflow-hidden flex items-center justify-center">
+                <img
+                  src={nilaSymbolImg}
+                  alt=""
+                  className="w-full h-full object-contain"
+                />
+                <div
+                  className="absolute inset-y-0 -left-1/2 w-1/2 pointer-events-none nila-anim-symbol-reflect"
+                  style={{
+                    background:
+                      'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%)'
+                  }}
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Phase 3 (1.7–2.7s): Complete official Nila TestLab logo revealed as one coherent composition */}
+          {assetsReady && (
+            <div className="relative flex items-center justify-center w-full overflow-hidden nila-anim-full-logo">
+              {!logoError ? (
+                <div className="relative flex items-center justify-center w-[min(82vw,320px)] sm:w-[min(68vw,440px)] md:w-[480px] xl:w-[540px]">
+                  <img
+                    src={mainLogoImg}
+                    alt="Nila TestLab — Test Learn Excel"
+                    onError={() => setLogoError(true)}
+                    className="w-full h-auto max-w-full object-contain block"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 -left-1/2 w-1/3 pointer-events-none nila-anim-brand-reflect"
+                    style={{
+                      background:
+                        'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 100%)'
+                    }}
+                  />
+                </div>
+              ) : (
+                <div className="text-center py-4">
+                  <div className="text-3xl sm:text-5xl font-bold tracking-[0.08em] text-[#07142E]">
+                    Nila <span className="text-[#087BFF]">TestLab</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        {/* 2–3s: Main Brand Name — Clean Geometric Typography, Staggered Word Reveal */}
-        <div className="relative overflow-hidden py-1">
-          <h1
-            className="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 text-3xl sm:text-5xl font-bold tracking-[0.08em] leading-none text-[#071638]"
-            style={{ fontFamily: "'Space Grotesk', 'Manrope', sans-serif" }}
-          >
-            <span className="inline-block nila-anim-word-1">NILA</span>
-            <span className="inline-block text-[#0066FF] nila-anim-word-2">TESTLAB</span>
-          </h1>
-
-          {/* Subtle non-obscuring gradient light reflection across brand name */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-y-0 left-0 w-1/3 pointer-events-none nila-anim-reflect"
-            style={{
-              background:
-                'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(0,207,255,0.28) 50%, rgba(255,255,255,0) 100%)',
-              mixBlendMode: 'soft-light'
-            }}
-          />
-        </div>
-
-        {/* 3–4s: Tagline — Elegant Medium-Weight Typography with Clean Spacing */}
-        <div className="mt-3 sm:mt-4 flex items-center justify-center gap-3 sm:gap-4 w-full max-w-md">
-          <span className="hidden xs:block sm:block h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#0066FF]/60 origin-right nila-anim-line" />
-          <p
-            className="text-[11px] sm:text-[13px] font-medium tracking-[0.28em] text-[#334155] whitespace-nowrap nila-anim-tagline"
-            style={{ fontFamily: "'Inter', 'Manrope', sans-serif" }}
-          >
-            TEST <span className="text-[#0066FF] mx-1">•</span> LEARN <span className="text-[#0066FF] mx-1">•</span> EXCEL
-          </p>
-          <span className="hidden xs:block sm:block h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#0066FF]/60 origin-left nila-anim-line" />
-        </div>
+        {/* Phase 4 (2.7–3.5s): Tagline with elegant letter spacing & fade-slide */}
+        {assetsReady && (
+          <div className="mt-4 sm:mt-5 flex flex-col items-center">
+            <div
+              aria-hidden="true"
+              className="w-24 sm:w-32 h-[2px] mb-3 rounded-full nila-anim-line"
+              style={{
+                background: 'linear-gradient(90deg, #087BFF 0%, #00C8FF 50%, #6528F5 100%)'
+              }}
+            />
+            <p className="text-[11px] sm:text-xs md:text-sm font-semibold tracking-[0.28em] sm:tracking-[0.34em] text-[#07142E]/80 text-center nila-anim-tagline">
+              TEST <span className="text-[#087BFF] mx-1">•</span> LEARN{' '}
+              <span className="text-[#00C8FF] mx-1">•</span> EXCEL
+            </p>
+          </div>
+        )}
       </div>
-
-      {/* 4–5s: Subtle Full-Screen Flowing Gradient Sweep */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-0 -left-1/4 w-[150%] pointer-events-none z-20 nila-anim-sweep"
-        style={{
-          background:
-            'linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(0,102,255,0.16) 35%, rgba(0,207,255,0.22) 50%, rgba(112,40,255,0.18) 65%, rgba(255,255,255,0) 100%)'
-        }}
-      />
-
-      <span className="sr-only">Initializing Nila TestLab...</span>
     </div>
   );
 };
