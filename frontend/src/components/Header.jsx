@@ -34,27 +34,27 @@ export const Header = ({ setMobileOpen }) => {
 
   return (
     <>
-      <header className="fixed top-0 right-0 left-0 lg:left-60 h-14 bg-white dark:bg-[#11141D] border-b border-[#E2E8F0] dark:border-[#292E3A] z-30 px-2.5 sm:px-4 lg:px-6 flex items-center justify-between gap-2 transition-colors">
+      <header className="fixed top-0 right-0 left-0 lg:left-60 min-h-14 pt-[env(safe-area-inset-top,0px)] bg-white dark:bg-[#11141D] border-b border-[#E2E8F0] dark:border-[#292E3A] z-30 px-2 sm:px-4 lg:px-6 flex items-center justify-between gap-1.5 sm:gap-2 transition-colors">
         {/* Left: Mobile Toggle & Breadcrumbs */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1">
           <button
             onClick={() => setMobileOpen(true)}
-            className="lg:hidden p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-[#171B25] text-slate-600 dark:text-[#C9D2DC] shrink-0"
+            className="lg:hidden p-1.5 rounded-md hover:bg-slate-100 dark:hover:bg-[#171B25] text-slate-600 dark:text-[#C9D2DC] shrink-0 flex items-center justify-center"
             aria-label="Open navigation"
           >
             <span className="material-symbols-outlined text-2xl">menu</span>
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 text-xs min-w-0">
-            <span className="hidden sm:inline text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-[#C9D2DC]/60 font-mono shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 text-xs min-w-0 flex-1">
+            <span className="hidden xl:inline text-[11px] font-bold tracking-wider uppercase text-slate-400 dark:text-[#C9D2DC]/60 font-mono shrink-0">
               WORKBENCH
             </span>
-            <span className="hidden sm:inline text-slate-300 dark:text-[#292E3A] shrink-0">/</span>
-            <span className="font-semibold text-slate-800 dark:text-[#F4F6FA] truncate">
+            <span className="hidden xl:inline text-slate-300 dark:text-[#292E3A] shrink-0">/</span>
+            <span className="font-semibold text-xs sm:text-sm text-slate-800 dark:text-[#F4F6FA] truncate">
               {viewTitles[currentView] || 'Workspace'}
             </span>
             {exerciseId && (
-              <span className="hidden md:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-blue-50 dark:bg-[#1A2030] text-blue-700 dark:text-[#8A6BFF] border border-blue-200 dark:border-[#292E3A] shrink-0">
+              <span className="hidden lg:inline-block px-1.5 py-0.5 rounded text-[10px] font-mono bg-blue-50 dark:bg-[#1A2030] text-blue-700 dark:text-[#8A6BFF] border border-blue-200 dark:border-[#292E3A] shrink-0">
                 Active Session
               </span>
             )}
@@ -62,9 +62,9 @@ export const Header = ({ setMobileOpen }) => {
         </div>
 
         {/* Right: Actions & Status */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
           {/* Active Language Badge */}
-          <div className="hidden sm:flex items-center gap-2 px-2.5 py-1 bg-slate-100 dark:bg-[#171B25] rounded-md border border-slate-200 dark:border-[#292E3A] text-xs font-mono text-slate-700 dark:text-[#C9D2DC]">
+          <div className="hidden lg:flex items-center gap-2 px-2.5 py-1 bg-slate-100 dark:bg-[#171B25] rounded-md border border-slate-200 dark:border-[#292E3A] text-xs font-mono text-slate-700 dark:text-[#C9D2DC]">
             <span
               className={`w-2 h-2 rounded-full ${
                 currentLangObj?.status === 'AVAILABLE' ? 'bg-emerald-500' : 'bg-slate-400'
@@ -72,7 +72,7 @@ export const Header = ({ setMobileOpen }) => {
               title={currentLangObj?.status === 'AVAILABLE' ? 'Browser WASM Active' : 'Browser WASM Unavailable'}
             />
             <span className="font-medium">{currentLangObj ? currentLangObj.name : selectedLanguage}</span>
-            <span className="text-[10px] text-slate-400 dark:text-[#C9D2DC]/60">
+            <span className="hidden xl:inline text-[10px] text-slate-400 dark:text-[#C9D2DC]/60">
               {currentLangObj?.status === 'AVAILABLE' ? 'WASM ONLINE' : 'WASM OFFLINE'}
             </span>
           </div>
@@ -82,16 +82,16 @@ export const Header = ({ setMobileOpen }) => {
             <button
               onClick={saveCurrentToHistory}
               title="Save active exercise to local browser IndexedDB"
-              className="flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-md bg-[#EDF4FF] dark:bg-[#1A2030] text-[#004AC6] dark:text-[#8A6BFF] hover:bg-[#DBE1FF] dark:hover:bg-[#292E3A] transition-colors cursor-pointer"
+              className="flex items-center gap-1 text-xs font-medium px-1.5 sm:px-2.5 py-1 rounded-md bg-[#EDF4FF] dark:bg-[#1A2030] text-[#004AC6] dark:text-[#8A6BFF] hover:bg-[#DBE1FF] dark:hover:bg-[#292E3A] transition-colors cursor-pointer"
             >
               <span className="material-symbols-outlined text-base">bookmark_add</span>
-              <span className="hidden md:inline">Save History</span>
+              <span className="hidden lg:inline">Save History</span>
             </button>
           )}
 
           {/* Backend Status Indicator */}
           <div
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono border ${
+            className={`flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-1 rounded-md text-xs font-mono border ${
               isBackendHealthy
                 ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                 : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'
@@ -108,10 +108,22 @@ export const Header = ({ setMobileOpen }) => {
             </span>
           </div>
 
-          {/* Theme Selector (Dual Buttons: Light Mode / Dark Mode) */}
+          {/* Compact Mobile Single-Button Theme Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="sm:hidden p-1.5 rounded-md bg-slate-100 dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A] text-slate-700 dark:text-[#F4F6FA] flex items-center justify-center"
+          >
+            <span className="material-symbols-outlined text-base">
+              {theme === 'dark' ? 'light_mode' : 'dark_mode'}
+            </span>
+          </button>
+
+          {/* Desktop/Tablet Theme Selector (Dual Buttons: Light Mode / Dark Mode) */}
           <div
             id="header-theme-switcher"
-            className="flex items-center p-0.5 rounded-lg bg-slate-100 dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A]"
+            className="hidden sm:flex items-center p-0.5 rounded-lg bg-slate-100 dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A]"
             role="group"
             aria-label="Theme selector"
           >

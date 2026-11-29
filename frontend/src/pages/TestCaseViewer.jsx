@@ -135,17 +135,17 @@ export const TestCaseViewer = () => {
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-[#292E3A]">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="px-2 py-0.5 text-xs font-mono font-bold bg-blue-100 dark:bg-[#1A2030] text-[#004AC6] dark:text-[#8A6BFF] rounded">
               Step 4 &amp; 5 • Matrix Review
             </span>
-            <span className="text-slate-400 dark:text-[#292E3A]">|</span>
+            <span className="hidden sm:inline text-slate-400 dark:text-[#292E3A]">|</span>
             <span className="px-2 py-0.5 text-xs font-mono font-semibold rounded bg-blue-50 text-[#004AC6] border border-blue-200 dark:bg-[#1A2030] dark:text-[#8A6BFF] dark:border-[#292E3A]">
               Normal Mode • Reference Verified
             </span>
-            <span className="text-slate-400 dark:text-[#292E3A]">|</span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA]">
+            <span className="hidden sm:inline text-slate-400 dark:text-[#292E3A]">|</span>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA] w-full sm:w-auto">
               Test Case Viewer
             </h1>
           </div>

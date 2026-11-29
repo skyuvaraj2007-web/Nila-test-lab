@@ -46,9 +46,69 @@ export const WorkflowProgressBar = () => {
     }
   };
 
+  const activeStepObj = STEPS.find((s) => s.id === activeStep) || STEPS[0];
+  const progressPct = Math.round((activeStep / STEPS.length) * 100);
+
   return (
-    <div className="w-full bg-white dark:bg-[#11141D] border border-slate-200 dark:border-[#292E3A] rounded-xl px-4 py-3 shadow-xs mb-6 overflow-x-auto transition-colors">
-      <div className="flex items-center justify-between min-w-[700px]">
+    <div className="w-full bg-white dark:bg-[#11141D] border border-slate-200 dark:border-[#292E3A] rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 shadow-xs mb-4 sm:mb-6 transition-colors">
+      {/* Compact Mobile & Tablet Stepper (< 1024px) */}
+      <div className="lg:hidden space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="px-2 py-0.5 rounded-md bg-[#004AC6] dark:bg-[#8A6BFF] text-white font-mono text-[11px] font-bold shrink-0">
+              Step {activeStep}/{STEPS.length}
+            </span>
+            <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#F4F6FA] truncate">
+              {activeStepObj.label}
+            </span>
+          </div>
+          <span className="text-[11px] font-mono font-semibold text-slate-500 dark:text-[#C9D2DC] shrink-0">
+            {progressPct}%
+          </span>
+        </div>
+
+        <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-[#292E3A] overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-[#004AC6] to-[#087BFF] dark:from-[#8A6BFF] dark:to-[#00D9FF] transition-all duration-300"
+            style={{ width: `${progressPct}%` }}
+          />
+        </div>
+
+        <div className="grid grid-cols-7 gap-1">
+          {STEPS.map((step) => {
+            const isCompleted = activeStep > step.id;
+            const isCurrent = activeStep === step.id;
+            const isAccessible = canNavigateTo(step.id);
+            return (
+              <button
+                key={step.id}
+                type="button"
+                onClick={() => handleStepClick(step)}
+                disabled={!isAccessible}
+                aria-label={`Step ${step.id}: ${step.label}`}
+                title={`Step ${step.id}: ${step.label}`}
+                className={`h-7 rounded-md font-mono text-[11px] font-bold flex items-center justify-center transition-all ${
+                  isCompleted
+                    ? 'bg-emerald-600 text-white'
+                    : isCurrent
+                    ? 'bg-[#004AC6] dark:bg-[#8A6BFF] text-white ring-2 ring-blue-200 dark:ring-[#8A6BFF]/30'
+                    : 'bg-slate-100 dark:bg-[#171B25] text-slate-500 dark:text-[#C9D2DC] border border-slate-200 dark:border-[#292E3A]'
+                } ${isAccessible ? 'cursor-pointer' : 'cursor-not-allowed opacity-45'}`}
+              >
+                {isCompleted ? (
+                  <span className="material-symbols-outlined text-xs">check</span>
+                ) : (
+                  step.id
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Desktop Stepper (>= 1024px) — Unchanged */}
+      <div className="hidden lg:block overflow-x-auto">
+        <div className="flex items-center justify-between min-w-[680px]">
         {STEPS.map((step, idx) => {
           const isCompleted = activeStep > step.id;
           const isCurrent = activeStep === step.id;
@@ -114,6 +174,7 @@ export const WorkflowProgressBar = () => {
             </React.Fragment>
           );
         })}
+        </div>
       </div>
     </div>
   );

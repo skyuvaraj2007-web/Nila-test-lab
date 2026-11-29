@@ -104,13 +104,13 @@ export const TestExecution = () => {
     <div className="space-y-6 max-w-6xl mx-auto">
       {/* Top Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-[#292E3A]">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 mb-1">
             <span className="px-2 py-0.5 text-xs font-mono font-bold bg-blue-100 dark:bg-[#1A2030] text-[#004AC6] dark:text-[#8A6BFF] rounded">
               Step 6 • Verification Pipeline
             </span>
-            <span className="text-slate-400 dark:text-[#292E3A]">|</span>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA]">
+            <span className="hidden sm:inline text-slate-400 dark:text-[#292E3A]">|</span>
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA] w-full sm:w-auto">
               {activeSolutionMode === 'reference' && approvedSolution
                 ? 'Approved Reference Solution Execution'
                 : 'Student Code Execution'}
@@ -123,7 +123,7 @@ export const TestExecution = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => navigate('code-playground')}
             className="px-3 py-1.5 text-xs font-medium bg-white dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A] text-slate-700 dark:text-[#C9D2DC] rounded-lg hover:bg-slate-50 dark:hover:bg-[#292E3A] transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
@@ -148,7 +148,7 @@ export const TestExecution = () => {
           ? 'bg-blue-50/70 dark:bg-[#111827] border-blue-200 dark:border-[#292E3A] text-blue-900 dark:text-[#C9D2DC]'
           : 'bg-amber-50/80 dark:bg-[#1D1711] border-amber-200 dark:border-amber-700/50 text-amber-950 dark:text-amber-200'
       }`}>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className={`material-symbols-outlined text-base ${
             currentLangObj?.status === 'AVAILABLE' ? 'text-[#004AC6] dark:text-[#8A6BFF]' : 'text-amber-600 dark:text-amber-400'
           }`}>
@@ -174,7 +174,7 @@ export const TestExecution = () => {
         {/* Solution Source Preview (7-col) */}
         <div className="col-span-12 lg:col-span-7 bg-white dark:bg-[#11141D] rounded-xl border border-slate-200 dark:border-[#292E3A] p-4 shadow-xs flex flex-col transition-colors">
           <div className="flex items-center justify-between mb-3 pb-2 border-b border-slate-100 dark:border-[#292E3A]">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="material-symbols-outlined text-sm text-slate-500 dark:text-[#C9D2DC]/60">description</span>
               <span className="text-xs font-bold font-mono text-slate-800 dark:text-[#F4F6FA] uppercase">
                 {activeSolutionMode === 'reference' && approvedSolution
@@ -188,7 +188,7 @@ export const TestExecution = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {approvedSolution && (
                 <div className="inline-flex rounded-md p-0.5 bg-slate-100 dark:bg-[#1A2030] text-[10px] font-mono">
                   <button
@@ -279,7 +279,7 @@ export const TestExecution = () => {
                   key={tc.id}
                   className="flex items-center justify-between p-2 hover:bg-slate-50 dark:hover:bg-[#151923] cursor-pointer text-xs transition-colors"
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="checkbox"
                       checked={selectedCaseIds.has(tc.id)}
@@ -417,13 +417,13 @@ export const TestExecution = () => {
                 return (
                   <div key={r.id} className="p-3.5 space-y-2.5 bg-white dark:bg-[#11141D]">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono font-bold text-xs text-slate-900 dark:text-[#F4F6FA]">{r.id}</span>
                         <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-slate-100 dark:bg-[#171B25] text-slate-700 dark:text-[#C9D2DC] border border-slate-200 dark:border-[#292E3A]">
                           {r.category || 'Basic'}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${isPass ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300' : 'bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300'}`}>
                           {isPass ? 'PASSED' : r.status}
                         </span>

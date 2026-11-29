@@ -36,7 +36,7 @@ const WORKFLOW_ORDER = [
 ];
 
 const MainWorkbench = () => {
-  const { currentView, setCurrentView, testCases, theme, addToast } = useApp();
+  const { currentView, navigate, testCases, theme, addToast } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
   const lastBackPressRef = useRef(0);
@@ -65,11 +65,11 @@ const MainWorkbench = () => {
         }
         const idx = WORKFLOW_ORDER.indexOf(currentView);
         if (idx > 0) {
-          setCurrentView(WORKFLOW_ORDER[idx - 1]);
+          navigate(WORKFLOW_ORDER[idx - 1]);
           return;
         }
         if (currentView !== 'dashboard') {
-          setCurrentView('dashboard');
+          navigate('dashboard');
           return;
         }
         const now = Date.now();
@@ -81,7 +81,7 @@ const MainWorkbench = () => {
         }
       },
     });
-  }, [mobileOpen, currentView, setCurrentView, addToast]);
+  }, [mobileOpen, currentView, navigate, addToast]);
 
   const renderCurrentView = () => {
     switch (currentView) {
@@ -116,7 +116,7 @@ const MainWorkbench = () => {
       <Sidebar mobileOpen={mobileOpen} setMobileOpen={setMobileOpen} />
       <Header setMobileOpen={setMobileOpen} />
 
-      <main className="flex-1 lg:ml-60 pt-20 pb-12 px-3 sm:px-6 lg:px-8 min-w-0 max-w-full overflow-x-hidden">
+      <main className="flex-1 lg:ml-60 pt-[calc(4.25rem+env(safe-area-inset-top,0px))] pb-[calc(2rem+env(safe-area-inset-bottom,0px))] px-3 sm:px-6 lg:px-8 min-w-0 max-w-full overflow-x-hidden">
         <div className="max-w-[1600px] mx-auto w-full">
           {isOffline && isNativeAndroid() && (
             <div className="mb-4 px-4 py-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs font-medium flex items-center justify-between">

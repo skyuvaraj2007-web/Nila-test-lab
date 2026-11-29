@@ -124,27 +124,27 @@ export const Dashboard = () => {
   };
 
   return (
-    <div className="space-y-8 max-w-6xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 max-w-6xl mx-auto">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#292E3A]">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-white border border-slate-200 dark:border-[#292E3A] p-0.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-slate-200 dark:border-[#292E3A]">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-white border border-slate-200 dark:border-[#292E3A] p-0.5 flex items-center justify-center shrink-0 shadow-xs overflow-hidden">
             <img
               src="/nila_logo.jpg"
               alt="Nila TestLab AI Logo"
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <div className="flex items-center gap-2 mb-0.5">
-              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA]">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 mb-0.5">
+              <h1 className="text-lg sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F4F6FA]">
                 Nila TestLab AI
               </h1>
-              <span className="px-2 py-0.5 text-xs font-mono font-semibold bg-blue-100 dark:bg-[#171B25] text-[#004AC6] dark:text-[#8A6BFF] border border-blue-200 dark:border-[#292E3A] rounded-md">
+              <span className="px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-xs font-mono font-semibold bg-blue-100 dark:bg-[#171B25] text-[#004AC6] dark:text-[#8A6BFF] border border-blue-200 dark:border-[#292E3A] rounded-md">
                 v2.4.0
               </span>
             </div>
-            <p className="text-xs text-slate-500 dark:text-[#C9D2DC]">
+            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-[#C9D2DC] leading-snug">
               Deterministic Academic Testing &amp; Reference-Verified Test Suite Platform
             </p>
           </div>
@@ -153,7 +153,7 @@ export const Dashboard = () => {
         {/* Dashboard Theme Switcher */}
         <div
           id="dashboard-theme-switcher"
-          className="flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A] shadow-xs self-start sm:self-auto"
+          className="inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#171B25] border border-slate-200 dark:border-[#292E3A] shadow-xs self-start sm:self-auto shrink-0 max-w-full"
           role="group"
           aria-label="Color Theme Selection"
         >
@@ -161,7 +161,7 @@ export const Dashboard = () => {
             id="dashboard-theme-light-btn"
             type="button"
             onClick={() => setTheme('light')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+            className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
               theme === 'light'
                 ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 ring-1 ring-slate-900/5'
                 : 'text-slate-500 hover:text-slate-800 dark:text-[#C9D2DC] dark:hover:text-[#F4F6FA]'
@@ -169,14 +169,14 @@ export const Dashboard = () => {
             aria-pressed={theme === 'light'}
             title="Activate Light Mode"
           >
-            <span className="material-symbols-outlined text-base">light_mode</span>
+            <span className="material-symbols-outlined text-sm sm:text-base">light_mode</span>
             <span>Light Mode</span>
           </button>
           <button
             id="dashboard-theme-dark-btn"
             type="button"
             onClick={() => setTheme('dark')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all duration-150 ${
+            className={`flex items-center gap-1 px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold whitespace-nowrap transition-all duration-150 ${
               theme === 'dark'
                 ? 'bg-[#8A6BFF] text-white shadow-xs font-semibold'
                 : 'text-slate-500 hover:text-slate-800 dark:text-[#C9D2DC] dark:hover:text-[#F4F6FA]'
@@ -184,21 +184,21 @@ export const Dashboard = () => {
             aria-pressed={theme === 'dark'}
             title="Activate Dark Mode"
           >
-            <span className="material-symbols-outlined text-base">dark_mode</span>
+            <span className="material-symbols-outlined text-sm sm:text-base">dark_mode</span>
             <span>Dark Mode</span>
           </button>
         </div>
       </div>
 
       {/* Main Welcome Hero Section */}
-      <div className="bg-gradient-to-r from-blue-50/70 via-white to-slate-50 dark:from-[#11141D] dark:via-[#151923] dark:to-[#11141D] rounded-2xl border border-slate-200 dark:border-[#292E3A] p-6 sm:p-8 shadow-xs">
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-100 dark:bg-[#8A6BFF]/20 text-[#004AC6] dark:text-[#A18BFF] text-xs font-mono font-bold uppercase tracking-wider">
-            <span className="material-symbols-outlined text-sm">verified</span>
-            <span>Normal Mode • Reference Verified Workflow</span>
+      <div className="bg-gradient-to-r from-blue-50/70 via-white to-slate-50 dark:from-[#11141D] dark:via-[#151923] dark:to-[#11141D] rounded-2xl border border-slate-200 dark:border-[#292E3A] p-4 sm:p-7 shadow-xs">
+        <div className="max-w-3xl space-y-2.5 sm:space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-100 dark:bg-[#8A6BFF]/20 text-[#004AC6] dark:text-[#A18BFF] text-[10px] sm:text-xs font-mono font-bold uppercase tracking-wider">
+            <span className="material-symbols-outlined text-sm shrink-0">verified</span>
+            <span>Normal Mode • Reference Verified</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-[#F4F6FA] tracking-tight">
+          <h2 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-[#F4F6FA] tracking-tight leading-snug">
             Academic Test Case Synthesis &amp; Code Verification
           </h2>
 
@@ -207,12 +207,12 @@ export const Dashboard = () => {
             Define your exercise, parse grammar and invariant bounds, synthesize structural test vectors, and establish verified expected outputs using your trusted client-side reference solution in WebAssembly.
           </p>
 
-          <div className="pt-3 flex flex-wrap items-center gap-3">
+          <div className="pt-2 sm:pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
             <button
               id="btn-create-new-exercise"
               type="button"
               onClick={() => navigate('lab-exercise')}
-              className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#004AC6] dark:bg-[#8A6BFF] hover:bg-blue-700 dark:hover:bg-[#A18BFF] text-white rounded-xl shadow-xs transition-all flex items-center gap-2 cursor-pointer active:scale-[0.98]"
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-bold uppercase tracking-wider bg-[#004AC6] dark:bg-[#8A6BFF] hover:bg-blue-700 dark:hover:bg-[#A18BFF] text-white rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
             >
               <span className="material-symbols-outlined text-base">add_circle</span>
               <span>Create New Lab Exercise</span>
@@ -221,7 +221,7 @@ export const Dashboard = () => {
             <button
               type="button"
               onClick={() => navigate('history')}
-              className="px-5 py-2.5 text-xs font-semibold bg-white dark:bg-[#171B25] hover:bg-slate-100 dark:hover:bg-[#1F2536] text-slate-700 dark:text-[#C9D2DC] border border-slate-200 dark:border-[#292E3A] rounded-xl shadow-xs transition-all flex items-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 text-xs font-semibold bg-white dark:bg-[#171B25] hover:bg-slate-100 dark:hover:bg-[#1F2536] text-slate-700 dark:text-[#C9D2DC] border border-slate-200 dark:border-[#292E3A] rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
             >
               <span className="material-symbols-outlined text-base">history</span>
               <span>View Saved History</span>
@@ -233,19 +233,19 @@ export const Dashboard = () => {
       {/* Quick Problem Entry Card */}
       <div className="bg-white dark:bg-[#11141D] rounded-xl border border-slate-200 dark:border-[#292E3A] shadow-xs overflow-hidden">
         {/* Card Header Strip */}
-        <div className="px-5 py-3.5 bg-slate-50 dark:bg-[#151923] border-b border-slate-200 dark:border-[#292E3A] flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <label className="text-xs font-bold text-slate-700 dark:text-[#C9D2DC] uppercase tracking-wider font-mono flex items-center gap-1.5">
+        <div className="px-3.5 sm:px-5 py-3 bg-slate-50 dark:bg-[#151923] border-b border-slate-200 dark:border-[#292E3A] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
+            <label className="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-[#C9D2DC] uppercase tracking-wider font-mono flex items-center gap-1.5 shrink-0">
               <span className="material-symbols-outlined text-sm text-[#004AC6] dark:text-[#8A6BFF]">terminal</span>
               <span>Quick Problem Entry</span>
             </label>
-            <span className="text-slate-300 dark:text-[#292E3A]">|</span>
-            <div className="flex items-center gap-2">
-              <label className="text-xs text-slate-500 dark:text-[#C9D2DC]">Language:</label>
+            <span className="hidden sm:inline text-slate-300 dark:text-[#292E3A]">|</span>
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <label className="text-xs text-slate-500 dark:text-[#C9D2DC] shrink-0">Language:</label>
               <select
                 value={selectedLanguage}
                 onChange={(e) => setSelectedLanguage(e.target.value)}
-                className="text-xs font-mono font-medium bg-white dark:bg-[#171B25] border border-slate-300 dark:border-[#292E3A] rounded-md px-2.5 py-1 text-slate-800 dark:text-[#F4F6FA] focus:outline-none focus:ring-1 focus:ring-[#004AC6] dark:focus:ring-[#8A6BFF]"
+                className="flex-1 sm:flex-none min-w-0 max-w-full text-xs font-mono font-medium bg-white dark:bg-[#171B25] border border-slate-300 dark:border-[#292E3A] rounded-md px-2.5 py-1 text-slate-800 dark:text-[#F4F6FA] focus:outline-none focus:ring-1 focus:ring-[#004AC6] dark:focus:ring-[#8A6BFF]"
               >
                 {languages.map((lang) => (
                   <option key={lang.id} value={lang.id}>
@@ -256,7 +256,7 @@ export const Dashboard = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-mono text-slate-500 dark:text-[#C9D2DC]">
+          <div className="flex items-center justify-between sm:justify-end gap-3 text-[11px] sm:text-xs font-mono text-slate-500 dark:text-[#C9D2DC]">
             <span className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>Normal Mode Active</span>
@@ -267,11 +267,11 @@ export const Dashboard = () => {
         </div>
 
         {/* Textarea */}
-        <div className="p-5">
+        <div className="p-3.5 sm:p-5">
           <textarea
             id="dashboard-statement-textarea"
             ref={textareaRef}
-            rows={10}
+            rows={7}
             value={statement}
             onChange={(e) => setStatement(e.target.value)}
             placeholder="Paste your programming problem statement here...
